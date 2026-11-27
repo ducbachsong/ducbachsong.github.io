@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#e8590c"/>
+    </marker>
+    <pattern id="stripes" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="6" height="6" fill="#f8f9fa"/><line x1="0" y1="0" x2="0" y2="6" stroke="#dee2e6" stroke-width="3"/>
+    </pattern>
+  </defs>
+  <rect width="860" height="470" fill="#ffffff"/>
+  <text x="20" y="26" font-size="15" fill="#212529" font-weight="600">One head's scores, cut into tiles of 64 x 64: which tiles the kernels visit</text>
+  <text x="20" y="44" fill="#495057">Row i is query tile i, column j key tile j. Blue: worked out. Diagonal: half masked inside the tile. Grey: after the diagonal, never loaded.</text>
+  <text x="222.0" y="76" text-anchor="middle" font-weight="600" fill="#212529">forward, and query_grad</text>
+  <text x="222.0" y="94" text-anchor="middle" font-size="12" fill="#495057">one block per query tile: walks the key tiles 0 .. i</text>
+  <text x="112.0" y="112" text-anchor="middle" font-size="11" fill="#868e96">K0</text>
+  <text x="156.0" y="112" text-anchor="middle" font-size="11" fill="#868e96">K1</text>
+  <text x="200.0" y="112" text-anchor="middle" font-size="11" fill="#868e96">K2</text>
+  <text x="244.0" y="112" text-anchor="middle" font-size="11" fill="#868e96">K3</text>
+  <text x="288.0" y="112" text-anchor="middle" font-size="11" fill="#868e96">K4</text>
+  <text x="332.0" y="112" text-anchor="middle" font-size="11" fill="#868e96">K5</text>
+  <text x="82" y="146.0" text-anchor="end" font-size="11" fill="#868e96">Q0</text>
+  <rect x="90" y="120" width="44" height="44" fill="url(#stripes)" stroke="#ffffff" stroke-width="2"/>
+  <path d="M 91 121 L 91 163 L 133 163 Z" fill="#1971c2" fill-opacity="0.55"/>
+  <rect x="134" y="120" width="44" height="44" fill="#f1f3f5" stroke="#ffffff" stroke-width="2"/>
+  <rect x="178" y="120" width="44" height="44" fill="#f1f3f5" stroke="#ffffff" stroke-width="2"/>
+  <rect x="222" y="120" width="44" height="44" fill="#f1f3f5" stroke="#ffffff" stroke-width="2"/>
+  <rect x="266" y="120" width="44" height="44" fill="#f1f3f5" stroke="#ffffff" stroke-width="2"/>
+  <rect x="310" y="120" width="44" height="44" fill="#f1f3f5" stroke="#ffffff" stroke-width="2"/>
+  <text x="82" y="190.0" text-anchor="end" font-size="11" fill="#868e96">Q1</text>
+  <rect x="90" y="164" width="44" height="44" fill="#1971c2" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"/>
+  <rect x="134" y="164" width="44" height="44" fill="url(#stripes)" stroke="#ffffff" stroke-width="2"/>
+  <path d="M 135 165 L 135 207 L 177 207 Z" fill="#1971c2" fill-opacity="0.55"/>
+  <rect x="178" y="164" width="44" height="44" fill="#f1f3f5" stroke="#ffffff" stroke-width="2"/>
+  <rect x="222" y="164" width="44" height="44" fill="#f1f3f5" stroke="#ffffff" stroke-width="2"/>
+  <rect x="266" y="164" width="44" height="44" fill="#f1f3f5" stroke="#ffffff" stroke-width="2"/>
+  <rect x="310" y="164" width="44" height="44" fill="#f1f3f5" stroke="#ffffff" stroke-width="2"/>
+  <text x="82" y="234.0" text-anchor="end" font-size="11" fill="#868e96">Q2</text>
+  <rect x="90" y="208" width="44" height="44" fill="#1971c2" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"/>
+  <rect x="134" y="208" width="44" height="44" fill="#1971c2" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"/>
+  <rect x="178" y="208" width="44" height="44" fill="url(#stripes)" stroke="#ffffff" stroke-width="2"/>
+  <path d="M 179 209 L 179 251 L 221 251 Z" fill="#1971c2" fill-opacity="0.55"/>
+  <rect x="222" y="208" width="44" height="44" fill="#f1f3f5" stroke="#ffffff" stroke-width="2"/>
+  <rect x="266" y="208" width="44" height="44" fill="#f1f3f5" stroke="#ffffff" stroke-width="2"/>
+  <rect x="310" y="208" width="44" height="44" fill="#f1f3f5" stroke="#ffffff" stroke-width="2"/>
+  <text x="82" y="278.0" text-anchor="end" font-size="11" fill="#868e96">Q3</text>
+  <rect x="90" y="252" width="44" height="44" fill="#1971c2" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"/>
+  <rect x="134" y="252" width="44" height="44" fill="#1971c2" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"/>
+  <rect x="178" y="252" width="44" height="44" fill="#1971c2" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"/>
+  <rect x="222" y="252" width="44" height="44" fill="url(#stripes)" stroke="#ffffff" stroke-width="2"/>
+  <path d="M 223 253 L 223 295 L 265 295 Z" fill="#1971c2" fill-opacity="0.55"/>
+  <rect x="266" y="252" width="44" height="44" fill="#f1f3f5" stroke="#ffffff" stroke-width="2"/>
+  <rect x="310" y="252" width="44" height="44" fill="#f1f3f5" stroke="#ffffff" stroke-width="2"/>
+  <text x="82" y="322.0" text-anchor="end" font-size="11" fill="#868e96">Q4</text>
+  <rect x="90" y="296" width="44" height="44" fill="#1971c2" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"/>
+  <rect x="134" y="296" width="44" height="44" fill="#1971c2" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"/>
+  <rect x="178" y="296" width="44" height="44" fill="#1971c2" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"/>
+  <rect x="222" y="296" width="44" height="44" fill="#1971c2" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"/>
+  <rect x="266" y="296" width="44" height="44" fill="url(#stripes)" stroke="#ffffff" stroke-width="2"/>
+  <path d="M 267 297 L 267 339 L 309 339 Z" fill="#1971c2" fill-opacity="0.55"/>
+  <rect x="310" y="296" width="44" height="44" fill="#f1f3f5" stroke="#ffffff" stroke-width="2"/>
+  <text x="82" y="366.0" text-anchor="end" font-size="11" fill="#868e96">Q5</text>
+  <rect x="90" y="340" width="44" height="44" fill="#1971c2" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"/>
+  <rect x="134" y="340" width="44" height="44" fill="#1971c2" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"/>
+  <rect x="178" y="340" width="44" height="44" fill="#1971c2" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"/>
+  <rect x="222" y="340" width="44" height="44" fill="#1971c2" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"/>
+  <rect x="266" y="340" width="44" height="44" fill="#1971c2" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"/>
+  <rect x="310" y="340" width="44" height="44" fill="url(#stripes)" stroke="#ffffff" stroke-width="2"/>
+  <path d="M 311 341 L 311 383 L 353 383 Z" fill="#1971c2" fill-opacity="0.55"/>
+  <rect x="90" y="252" width="176" height="44" fill="none" stroke="#e8590c" stroke-width="3"/>
+  <line x1="98" y1="274.0" x2="258" y2="274.0" stroke="#e8590c" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="662.0" y="76" text-anchor="middle" font-weight="600" fill="#212529">key_grad and value_grad</text>
+  <text x="662.0" y="94" text-anchor="middle" font-size="12" fill="#495057">one block per key tile: walks the query tiles j .. last</text>
+  <text x="552.0" y="112" text-anchor="middle" font-size="11" fill="#868e96">K0</text>
+  <text x="596.0" y="112" text-anchor="middle" font-size="11" fill="#868e96">K1</text>
+  <text x="640.0" y="112" text-anchor="middle" font-size="11" fill="#868e96">K2</text>
+  <text x="684.0" y="112" text-anchor="middle" font-size="11" fill="#868e96">K3</text>
+  <text x="728.0" y="112" text-anchor="middle" font-size="11" fill="#868e96">K4</text>
+  <text x="772.0" y="112" text-anchor="middle" font-size="11" fill="#868e96">K5</text>
+  <text x="522" y="146.0" text-anchor="end" font-size="11" fill="#868e96">Q0</text>
+  <rect x="530" y="120" width="44" height="44" fill="url(#stripes)" stroke="#ffffff" stroke-width="2"/>
+  <path d="M 531 121 L 531 163 L 573 163 Z" fill="#1971c2" fill-opacity="0.55"/>
+  <rect x="574" y="120" width="44" height="44" fill="#f1f3f5" stroke="#ffffff" stroke-width="2"/>
+  <rect x="618" y="120" width="44" height="44" fill="#f1f3f5" stroke="#ffffff" stroke-width="2"/>
+  <rect x="662" y="120" width="44" height="44" fill="#f1f3f5" stroke="#ffffff" stroke-width="2"/>
+  <rect x="706" y="120" width="44" height="44" fill="#f1f3f5" stroke="#ffffff" stroke-width="2"/>
+  <rect x="750" y="120" width="44" height="44" fill="#f1f3f5" stroke="#ffffff" stroke-width="2"/>
+  <text x="522" y="190.0" text-anchor="end" font-size="11" fill="#868e96">Q1</text>
+  <rect x="530" y="164" width="44" height="44" fill="#1971c2" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"/>
+  <rect x="574" y="164" width="44" height="44" fill="url(#stripes)" stroke="#ffffff" stroke-width="2"/>
+  <path d="M 575 165 L 575 207 L 617 207 Z" fill="#1971c2" fill-opacity="0.55"/>
+  <rect x="618" y="164" width="44" height="44" fill="#f1f3f5" stroke="#ffffff" stroke-width="2"/>
+  <rect x="662" y="164" width="44" height="44" fill="#f1f3f5" stroke="#ffffff" stroke-width="2"/>
+  <rect x="706" y="164" width="44" height="44" fill="#f1f3f5" stroke="#ffffff" stroke-width="2"/>
+  <rect x="750" y="164" width="44" height="44" fill="#f1f3f5" stroke="#ffffff" stroke-width="2"/>
+  <text x="522" y="234.0" text-anchor="end" font-size="11" fill="#868e96">Q2</text>
+  <rect x="530" y="208" width="44" height="44" fill="#1971c2" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"/>
+  <rect x="574" y="208" width="44" height="44" fill="#1971c2" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"/>
+  <rect x="618" y="208" width="44" height="44" fill="url(#stripes)" stroke="#ffffff" stroke-width="2"/>
+  <path d="M 619 209 L 619 251 L 661 251 Z" fill="#1971c2" fill-opacity="0.55"/>
+  <rect x="662" y="208" width="44" height="44" fill="#f1f3f5" stroke="#ffffff" stroke-width="2"/>
+  <rect x="706" y="208" width="44" height="44" fill="#f1f3f5" stroke="#ffffff" stroke-width="2"/>
+  <rect x="750" y="208" width="44" height="44" fill="#f1f3f5" stroke="#ffffff" stroke-width="2"/>
+  <text x="522" y="278.0" text-anchor="end" font-size="11" fill="#868e96">Q3</text>
+  <rect x="530" y="252" width="44" height="44" fill="#1971c2" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"/>
+  <rect x="574" y="252" width="44" height="44" fill="#1971c2" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"/>
+  <rect x="618" y="252" width="44" height="44" fill="#1971c2" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"/>
+  <rect x="662" y="252" width="44" height="44" fill="url(#stripes)" stroke="#ffffff" stroke-width="2"/>
+  <path d="M 663 253 L 663 295 L 705 295 Z" fill="#1971c2" fill-opacity="0.55"/>
+  <rect x="706" y="252" width="44" height="44" fill="#f1f3f5" stroke="#ffffff" stroke-width="2"/>
+  <rect x="750" y="252" width="44" height="44" fill="#f1f3f5" stroke="#ffffff" stroke-width="2"/>
+  <text x="522" y="322.0" text-anchor="end" font-size="11" fill="#868e96">Q4</text>
+  <rect x="530" y="296" width="44" height="44" fill="#1971c2" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"/>
+  <rect x="574" y="296" width="44" height="44" fill="#1971c2" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"/>
+  <rect x="618" y="296" width="44" height="44" fill="#1971c2" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"/>
+  <rect x="662" y="296" width="44" height="44" fill="#1971c2" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"/>
+  <rect x="706" y="296" width="44" height="44" fill="url(#stripes)" stroke="#ffffff" stroke-width="2"/>
+  <path d="M 707 297 L 707 339 L 749 339 Z" fill="#1971c2" fill-opacity="0.55"/>
+  <rect x="750" y="296" width="44" height="44" fill="#f1f3f5" stroke="#ffffff" stroke-width="2"/>
+  <text x="522" y="366.0" text-anchor="end" font-size="11" fill="#868e96">Q5</text>
+  <rect x="530" y="340" width="44" height="44" fill="#1971c2" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"/>
+  <rect x="574" y="340" width="44" height="44" fill="#1971c2" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"/>
+  <rect x="618" y="340" width="44" height="44" fill="#1971c2" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"/>
+  <rect x="662" y="340" width="44" height="44" fill="#1971c2" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"/>
+  <rect x="706" y="340" width="44" height="44" fill="#1971c2" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"/>
+  <rect x="750" y="340" width="44" height="44" fill="url(#stripes)" stroke="#ffffff" stroke-width="2"/>
+  <path d="M 751 341 L 751 383 L 793 383 Z" fill="#1971c2" fill-opacity="0.55"/>
+  <rect x="618" y="208" width="44" height="176" fill="none" stroke="#e8590c" stroke-width="3"/>
+  <line x1="640.0" y1="216" x2="640.0" y2="376" stroke="#e8590c" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="222.0" y="418" text-anchor="middle" font-size="12" fill="#495057">block Q3 (orange): keeps Q3 in shared memory, brings K0..K3 and V0..V3 in turn;</text>
+  <text x="222.0" y="435" text-anchor="middle" font-size="12" fill="#495057">sums over its row of tiles: y, or dq</text>
+  <text x="662.0" y="418" text-anchor="middle" font-size="12" fill="#495057">block K2 (orange): keeps K2, V2 in shared memory, brings Q2..Q5 and dY2..dY5;</text>
+  <text x="662.0" y="435" text-anchor="middle" font-size="12" fill="#495057">sums down its column of tiles: dk and dv</text>
+  <text x="430.0" y="456" text-anchor="middle" font-size="12" fill="#868e96">6 tiles a side here; GPT-2 small has 1024 / 64 = 16: 136 of the 256 tiles are visited, 16 of them diagonal.</text>
+</svg>
