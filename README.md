@@ -1,101 +1,115 @@
-# Academic Pages
-**Academic Pages is a GitHub Pages template for personal and professional portfolio-oriented websites.**
+# Duc Bach Song
 
-![Academic Pages template example](images/themes/homepage-light.png "Academic Pages template example")
+**My personal website: research reports, and posts about what I learn along the way.**
 
-# Getting Started
+**[ducbachsong.github.io](https://ducbachsong.github.io)**
 
-1. Register a GitHub account if you don't have one and confirm your e-mail (required!)
-1. Click the "Use this template" button in the top right.
-1. On the "New repository" page, enter your public repository name as "[your GitHub username].github.io", which will also be your website's URL.
-1. Edit site-wide configuration in `_config.yml` and double check that the `url` is the one that you just selected in the previous step and that `repository` reflects the correct path for your repository.
-1. Add your site content, upload any files (like PDFs, .zip files, etc.) to the `files/` directory. They will appear at https://[your GitHub username].github.io/files/example.pdf.
-1. Check status by going to the repository settings, in the "GitHub pages" section
-1. (Optional) Use the Jupyter notebooks or python scripts in the `markdown_generator` folder to generate markdown files for publications and talks from a TSV file.
+I am a software engineer in Tokyo. I work out how to train small language models fast, mostly by writing the
+GPU code myself and measuring it. This site is where that work ends up:
 
-See more info at https://academicpages.github.io/
+- **[Research](https://ducbachsong.github.io/research/).** Reports with my own measurements: what I built, how I
+  measured it, and what the numbers say, for example a fused AdamW kernel, a one-kernel gradient norm, launch
+  sizes for GPT-2's kernels, and when the H100's Tensor Memory Accelerator pays.
+- **[Posts](https://ducbachsong.github.io/posts/).** Notes on what I learn from experience, shorter and less
+  formal, each one worked out from small examples with figures. They are grouped by topic: CUDA kernels,
+  backward passes, tensor cores, mixed precision, distributed training, GPU hardware, and optimizers.
+- **[CV](https://ducbachsong.github.io/cv/)** and **[Contact](https://ducbachsong.github.io/contact/)**.
 
-### Additional Tutorials
-
-Additional tutorials for working with the Academic Pages template can be found at the following sites:
-- https://jayrobwilliams.com/posts/2020/06/academic-website/
-
-## Running locally
-
-When you are initially working on your website, it is very useful to be able to preview the changes locally before pushing them to GitHub. To work locally you will need to:
-
-1. Clone the repository and made updates as detailed above.
-
-### Using a different IDE
-1. Make sure you have ruby-dev, bundler, and nodejs installed
-    
-    On most Linux distributions and [Windows Subsystem Linux](https://learn.microsoft.com/en-us/windows/wsl/about) the command is:
-    ```bash
-    sudo apt install ruby-dev ruby-bundler nodejs
-    ```
-    If you see error `Unable to locate package ruby-bundler`, `Unable to locate package nodejs `, run the following:
-    ```bash
-    sudo apt update && sudo apt upgrade -y
-    ```
-    then try running `sudo apt install ruby-dev ruby-bundler nodejs` again.
-
-    On MacOS the commands are:
-    ```bash
-    brew install ruby
-    brew install node
-    gem install bundler
-    ```
-1. Run `bundle install` to install ruby dependencies. If you get errors, delete Gemfile.lock and try again.
-
-    If you see file permission error like `Fetching bundler-2.6.3.gem ERROR:  While executing gem (Gem::FilePermissionError) You don't have write permissions for the /var/lib/gems/3.2.0 directory.` or `Bundler::PermissionError: There was an error while trying to write to /usr/local/bin.`
-    Install Gems Locally (Recommended):
-    ```bash
-    bundle config set --local path 'vendor/bundle'
-    ```
-    then try run `bundle install` again. If succeeded, you should see a folder called `vendor` and `.bundle`.
-
-1. Run `jekyll serve -l -H localhost` to generate the HTML and serve it from `localhost:4000` the local server will automatically rebuild and refresh the pages on change to Markdown (*.md) and HTML files, while changes to the core template and configuration (i.e., `_config.yml`) will require stopping and restarting Jekyll.
-    You may also try `bundle exec jekyll serve -l -H localhost` to ensure jekyll to use specific dependencies on your own local machine.
-
-If you are running on Linux it may be necessary to install some additional dependencies prior to being able to run locally: `sudo apt install build-essential gcc make`
-
-## Using Docker
-
-Working from a different OS, or just want to avoid installing dependencies? You can use the provided `Dockerfile` to build a container that will run the site for you if you have [Docker](https://www.docker.com/) installed.
-
-You can build and execute the container by running the following command in the repository:
-
-```bash
-chmod -R 777 .
-docker compose up
-```
-
-You should now be able to access the website from `localhost:4000`.
-
-### Using the DevContainer in VS Code
-
-If you are using [Visual Studio Code](https://code.visualstudio.com/) you can use the [Dev Container](https://code.visualstudio.com/docs/devcontainers/containers) that comes with this Repository. Normally VS Code detects that a development container configuration is available and asks you if you want to use the container. If this doesn't happen you can manually start the container by **F1->DevContainer: Reopen in Container**. This restarts your VS Code in the container and automatically hosts your academic page locally on http://localhost:4000. All changes will be updated live to that page after a few seconds.
-
-# Maintenance
-
-Bug reports and feature requests to the template should be [submitted via GitHub](https://github.com/academicpages/academicpages.github.io/issues/new/choose). For questions concerning how to style the template, please feel free to start a [new discussion on GitHub](https://github.com/academicpages/academicpages.github.io/discussions).
-
-This repository was forked (then detached) by [Stuart Geiger](https://github.com/staeiou) from the [Minimal Mistakes Jekyll Theme](https://mmistakes.github.io/minimal-mistakes/), which is © 2016 Michael Rose and released under the MIT License (see LICENSE.md). It is currently being maintained by [Robert Zupko](https://github.com/rjzupkoii), and additional maintainers would be welcome.
-
-## Bugfixes and enhancements
-
-If you have bugfixes and enhancements that you would like to submit as a pull request, you will need to [fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo) this repository as opposed to using it as a template. This will also allow you to [synchronize your copy](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork) of the template to your fork as well.
-
-Unfortunately, one logistical issue with a template theme like Academic Pages that makes it a little tricky to get bug fixes and updates to the core theme. If you use this template and customize it, you will probably get merge conflicts if you attempt to synchronize, although [rebasing](https://git-scm.com/docs/git-rebase) the changes from this template will work along with manually [cherry picking](https://git-scm.com/docs/git-cherry-pick) the relevant commits. If you are not comfortable with the Git command line, you can save your various `.yml` configuration files and Markdown files, delete the repository, and fork it again. 
+| The posts, by topic | A post, with its "On this page" rail |
+|---|---|
+| ![The posts page](images/readme/posts.png) | ![A post](images/readme/post.png) |
+| **Dark mode** | **Contact** |
+| ![A post in dark mode](images/readme/post-dark.png) | ![The contact page](images/readme/contact.png) |
 
 ---
-<div align="center">
-    
-![pages-build-deployment](https://github.com/academicpages/academicpages.github.io/actions/workflows/pages/pages-build-deployment/badge.svg)
-[![GitHub contributors](https://img.shields.io/github/contributors/academicpages/academicpages.github.io.svg)](https://github.com/academicpages/academicpages.github.io/graphs/contributors)
-[![GitHub release](https://img.shields.io/github/v/release/academicpages/academicpages.github.io)](https://github.com/academicpages/academicpages.github.io/releases/latest)
-[![GitHub license](https://img.shields.io/github/license/academicpages/academicpages.github.io?color=blue)](https://github.com/academicpages/academicpages.github.io/blob/master/LICENSE)
 
-[![GitHub stars](https://img.shields.io/github/stars/academicpages/academicpages.github.io)](https://github.com/academicpages/academicpages.github.io)
-[![GitHub forks](https://img.shields.io/github/forks/academicpages/academicpages.github.io)](https://github.com/academicpages/academicpages.github.io/fork)
-</div>
+## What changed in the November 2026 redesign
+
+The site started from the Academic Pages template. This redesign makes long technical posts easier to read and
+find your way around, and gives the site a cleaner, more modern look.
+
+### Easier to read and use
+
+- **An "On this page" rail.** On wide screens, a post's contents sit beside the text and highlight the section
+  you are reading.
+- **A Contents box.** The long list of sections at the top of each post now folds into one line, "Contents · N
+  sections". It opens when you want it, and it is the way around a post on a phone.
+- **Reading aids.** A thin progress bar at the top of the page, and a back-to-top button once you have
+  scrolled. Each heading gets a `#` link on hover, so you can share a section.
+- **Copy buttons** on code blocks, always visible on touch screens.
+- **Figures** are framed cards with their caption underneath. Click one to see it full screen.
+- **Phones.** Wide tables, code and equations scroll sideways inside their own box, so the page itself stays
+  as wide as the screen.
+
+### A cleaner look
+
+- System fonts, darker text for contrast, and a clearer scale of heading sizes.
+- Links in the deeper teal of the site's accent colour, underlined only inside the text.
+- A header that stays at the top as you scroll, with a frosted background.
+- Tables with a header band, alternating rows and a highlight on the row under the mouse.
+- Square corners throughout: no pill or circle shapes.
+- A darker, more neutral dark mode.
+
+### Pages
+
+- **Posts.** Each post is a card you can click anywhere on, with one meta line (date · reading time · topic)
+  and a three-line summary. The topics are a menu row, like the header, each with its post count.
+- **A post's header.** The date, an Updated date if there is one, and the reading time share one line.
+- **Contact.** Email is the main card, with a button that copies the address. GitHub, Hugging Face and
+  LinkedIn are cards below it. All of them come from `author` in `_config.yml`.
+
+## Bugs fixed
+
+- **The sidebar slid under the footer** at the bottom of long pages, and when it was taller than the window its
+  last links could not be reached. It is now sticky inside the page, with its own scrollbar.
+- **The footer was pinned over the window** and covered the end of the content. It now comes after the content.
+- **Post summaries were invalid HTML** (a paragraph inside a paragraph), which browsers split apart, so styling
+  could not reach them. They are now in a `div`.
+- **The local preview did not pick up edits** made from Windows to a site served from WSL. Serving with
+  `--force_polling` fixes it (see below).
+
+## Running it locally
+
+You need Ruby, Bundler and Node.js. On Linux or WSL: `sudo apt install ruby-dev ruby-bundler nodejs`, then:
+
+```bash
+bundle install
+bundle exec jekyll serve -l -H localhost
+```
+
+The site is then at `http://localhost:4000`, and it rebuilds when a page changes. Changes to `_config.yml` need
+a restart.
+
+**From WSL, with the files on the Windows side** (`/mnt/c/...`), Jekyll's file watcher does not see edits made
+in Windows. Add `--force_polling`. If `bundle` is not found, add the gem folder to your `PATH`:
+
+```bash
+export PATH="$HOME/.local/share/gem/ruby/3.2.0/bin:$PATH"
+bundle exec jekyll serve --port 4001 --livereload --livereload-port 35730 --force_polling
+```
+
+A full build takes 30 to 80 seconds.
+
+There is also a `Dockerfile`: `docker compose up` serves the site at `http://localhost:4000`.
+
+## Where things are
+
+| path | what it holds |
+|---|---|
+| `_posts/` | the posts, one Markdown file each |
+| `_publications/` | the research reports (shown under `/research/`) |
+| `_pages/` | the other pages: posts, research, CV, contact, categories |
+| `images/<post>/` | each post's figures, as SVG |
+| `_sass/layout/_modern.scss` | the redesign's styles, loaded last over the theme's |
+| `assets/js/reader.js` | the reading aids: contents, rail, progress bar, heading links, copy buttons, figures |
+| `_layouts/single.html`, `_includes/archive-single.html` | a post's page and a post's card in lists |
+| `_config.yml` | the site's settings and the author's details |
+
+To undo the redesign's look, remove the `"layout/modern"` line from `assets/css/main.scss` and the `reader.js`
+line from `_includes/scripts.html`.
+
+## Credits and license
+
+Built with [Jekyll](https://jekyllrb.com/) on [Academic Pages](https://github.com/academicpages/academicpages.github.io),
+a fork of the [Minimal Mistakes](https://mmistakes.github.io/minimal-mistakes/) theme (© 2016 Michael Rose),
+both released under the MIT License: see [LICENSE](LICENSE). The posts, reports and figures are my own work.
