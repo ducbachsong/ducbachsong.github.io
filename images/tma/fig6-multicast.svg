@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">
+<defs>
+<marker id="a-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#495057"/></marker>
+<marker id="a-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1c7ed6"/></marker>
+<marker id="a-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ae3ec9"/></marker>
+<marker id="a-gr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2f9e44"/></marker>
+</defs>
+<rect width="920" height="500" fill="#ffffff"/>
+<text x="20" y="26" font-size="15" font-weight="600" fill="#212529">Out of the SM again: three ways to put one tile into 4 SMs of a cluster</text>
+<text x="20" y="44" fill="#495057">Same bytes from GPU memory in all three. What differs is who asks, how often L2 is asked, and who must wait for whom.</text>
+<rect x="20" y="60" width="280" height="290" fill="#f8f9fa" stroke="#495057"/>
+<text x="30" y="78" font-weight="600" fill="#212529">(a) each SM asks for itself</text>
+<text x="30" y="94" font-size="10" fill="#495057" font-family="Consolas, Menlo, monospace">4 × cp.async.bulk.tensor</text>
+<rect x="90" y="104" width="140" height="28" fill="#e7f5ff" stroke="#495057"/>
+<text x="160" y="122" text-anchor="middle" fill="#212529">L2</text>
+<rect x="320" y="60" width="280" height="290" fill="#f8f9fa" stroke="#495057"/>
+<text x="330" y="78" font-weight="600" fill="#212529">(b) one SM asks, TMA multicasts</text>
+<text x="330" y="94" font-size="10" fill="#495057" font-family="Consolas, Menlo, monospace">cp.async.bulk.tensor .multicast::cluster</text>
+<rect x="390" y="104" width="140" height="28" fill="#e7f5ff" stroke="#495057"/>
+<text x="460" y="122" text-anchor="middle" fill="#212529">L2</text>
+<rect x="620" y="60" width="280" height="290" fill="#f8f9fa" stroke="#495057"/>
+<text x="630" y="78" font-weight="600" fill="#212529">(c) one SM loads, the others read it</text>
+<text x="630" y="94" font-size="10" fill="#495057" font-family="Consolas, Menlo, monospace">cp.async.bulk.tensor + ld.shared::cluster</text>
+<rect x="690" y="104" width="140" height="28" fill="#e7f5ff" stroke="#495057"/>
+<text x="760" y="122" text-anchor="middle" fill="#212529">L2</text>
+<rect x="28" y="290" width="60" height="46" fill="#fff4e6" stroke="#495057"/>
+<text x="58" y="308" text-anchor="middle" font-size="11" fill="#212529">SM 0</text>
+<rect x="34" y="314" width="48" height="16" fill="#ffffff" stroke="#adb5bd"/>
+<text x="58" y="326" text-anchor="middle" font-size="9" fill="#495057">shared</text>
+<rect x="96" y="290" width="60" height="46" fill="#fff4e6" stroke="#495057"/>
+<text x="126" y="308" text-anchor="middle" font-size="11" fill="#212529">SM 1</text>
+<rect x="102" y="314" width="48" height="16" fill="#ffffff" stroke="#adb5bd"/>
+<text x="126" y="326" text-anchor="middle" font-size="9" fill="#495057">shared</text>
+<rect x="164" y="290" width="60" height="46" fill="#fff4e6" stroke="#495057"/>
+<text x="194" y="308" text-anchor="middle" font-size="11" fill="#212529">SM 2</text>
+<rect x="170" y="314" width="48" height="16" fill="#ffffff" stroke="#adb5bd"/>
+<text x="194" y="326" text-anchor="middle" font-size="9" fill="#495057">shared</text>
+<rect x="232" y="290" width="60" height="46" fill="#fff4e6" stroke="#495057"/>
+<text x="262" y="308" text-anchor="middle" font-size="11" fill="#212529">SM 3</text>
+<rect x="238" y="314" width="48" height="16" fill="#ffffff" stroke="#adb5bd"/>
+<text x="262" y="326" text-anchor="middle" font-size="9" fill="#495057">shared</text>
+<rect x="90" y="176" width="140" height="28" fill="#f1f3f5" stroke="#868e96"/>
+<text x="160" y="194" text-anchor="middle" font-size="11" fill="#212529">LRC: merges equal reads</text>
+<line x1="58" y1="288" x2="124.3" y2="206" stroke="#1c7ed6" stroke-width="1.3" marker-end="url(#a-b)"/>
+<line x1="126" y1="288" x2="148.1" y2="206" stroke="#1c7ed6" stroke-width="1.3" marker-end="url(#a-b)"/>
+<line x1="194" y1="288" x2="171.9" y2="206" stroke="#1c7ed6" stroke-width="1.3" marker-end="url(#a-b)"/>
+<line x1="262" y1="288" x2="195.7" y2="206" stroke="#1c7ed6" stroke-width="1.3" marker-end="url(#a-b)"/>
+<line x1="160" y1="174" x2="160" y2="134" stroke="#1c7ed6" stroke-width="1.6" marker-end="url(#a-b)"/>
+<text x="168" y="152" font-size="10" fill="#1c7ed6">1 read, if the 4</text>
+<text x="168" y="164" font-size="10" fill="#1c7ed6">come close together</text>
+<rect x="328" y="290" width="60" height="46" fill="#ffd8a8" stroke="#495057"/>
+<text x="358" y="308" text-anchor="middle" font-size="11" fill="#212529">SM 0</text>
+<rect x="334" y="314" width="48" height="16" fill="#ffffff" stroke="#adb5bd"/>
+<text x="358" y="326" text-anchor="middle" font-size="9" fill="#495057">shared</text>
+<rect x="396" y="290" width="60" height="46" fill="#fff4e6" stroke="#495057"/>
+<text x="426" y="308" text-anchor="middle" font-size="11" fill="#212529">SM 1</text>
+<rect x="402" y="314" width="48" height="16" fill="#ffffff" stroke="#adb5bd"/>
+<text x="426" y="326" text-anchor="middle" font-size="9" fill="#495057">shared</text>
+<rect x="464" y="290" width="60" height="46" fill="#fff4e6" stroke="#495057"/>
+<text x="494" y="308" text-anchor="middle" font-size="11" fill="#212529">SM 2</text>
+<rect x="470" y="314" width="48" height="16" fill="#ffffff" stroke="#adb5bd"/>
+<text x="494" y="326" text-anchor="middle" font-size="9" fill="#495057">shared</text>
+<rect x="532" y="290" width="60" height="46" fill="#fff4e6" stroke="#495057"/>
+<text x="562" y="308" text-anchor="middle" font-size="11" fill="#212529">SM 3</text>
+<rect x="538" y="314" width="48" height="16" fill="#ffffff" stroke="#adb5bd"/>
+<text x="562" y="326" text-anchor="middle" font-size="9" fill="#495057">shared</text>
+<rect x="328" y="236" width="264" height="18" fill="#f3d9fa" stroke="#ae3ec9"/>
+<text x="460" y="249" text-anchor="middle" font-size="10" fill="#212529">SM-to-SM network</text>
+<path d="M 344 288 L 344 160 L 420 160 L 420 134" stroke="#1c7ed6" stroke-width="1.4" fill="none" marker-end="url(#a-b)"/>
+<text x="348" y="182" font-size="10" fill="#1c7ed6">mask 1111</text>
+<line x1="500" y1="134" x2="500" y2="234" stroke="#2f9e44" stroke-width="1.6" marker-end="url(#a-gr)"/>
+<text x="506" y="180" font-size="10" fill="#2f9e44">1 read, always</text>
+<line x1="358" y1="254" x2="358" y2="288" stroke="#2f9e44" stroke-width="1.4" marker-end="url(#a-gr)"/>
+<line x1="426" y1="254" x2="426" y2="288" stroke="#2f9e44" stroke-width="1.4" marker-end="url(#a-gr)"/>
+<line x1="494" y1="254" x2="494" y2="288" stroke="#2f9e44" stroke-width="1.4" marker-end="url(#a-gr)"/>
+<line x1="562" y1="254" x2="562" y2="288" stroke="#2f9e44" stroke-width="1.4" marker-end="url(#a-gr)"/>
+<text x="506" y="196" font-size="10" fill="#2f9e44">copied to all 4,</text>
+<text x="506" y="208" font-size="10" fill="#2f9e44">bytes counted at</text>
+<text x="506" y="220" font-size="10" fill="#2f9e44">each one's mbarrier</text>
+<rect x="628" y="290" width="60" height="46" fill="#ffd8a8" stroke="#495057"/>
+<text x="658" y="308" text-anchor="middle" font-size="11" fill="#212529">SM 0</text>
+<rect x="634" y="314" width="48" height="16" fill="#ffffff" stroke="#adb5bd"/>
+<text x="658" y="326" text-anchor="middle" font-size="9" fill="#495057">shared</text>
+<rect x="696" y="290" width="60" height="46" fill="#fff4e6" stroke="#495057"/>
+<text x="726" y="308" text-anchor="middle" font-size="11" fill="#212529">SM 1</text>
+<rect x="702" y="314" width="48" height="16" fill="#ffffff" stroke="#adb5bd"/>
+<text x="726" y="326" text-anchor="middle" font-size="9" fill="#495057">shared</text>
+<rect x="764" y="290" width="60" height="46" fill="#fff4e6" stroke="#495057"/>
+<text x="794" y="308" text-anchor="middle" font-size="11" fill="#212529">SM 2</text>
+<rect x="770" y="314" width="48" height="16" fill="#ffffff" stroke="#adb5bd"/>
+<text x="794" y="326" text-anchor="middle" font-size="9" fill="#495057">shared</text>
+<rect x="832" y="290" width="60" height="46" fill="#fff4e6" stroke="#495057"/>
+<text x="862" y="308" text-anchor="middle" font-size="11" fill="#212529">SM 3</text>
+<rect x="838" y="314" width="48" height="16" fill="#ffffff" stroke="#adb5bd"/>
+<text x="862" y="326" text-anchor="middle" font-size="9" fill="#495057">shared</text>
+<rect x="628" y="236" width="264" height="18" fill="#f3d9fa" stroke="#ae3ec9"/>
+<text x="820" y="249" text-anchor="middle" font-size="10" fill="#212529">SM-to-SM network</text>
+<path d="M 644 288 L 644 160 L 720 160 L 720 134" stroke="#1c7ed6" stroke-width="1.4" fill="none" marker-end="url(#a-b)"/>
+<line x1="740" y1="134" x2="664" y2="288" stroke="#2f9e44" stroke-width="1.4" marker-end="url(#a-gr)"/>
+<text x="750" y="160" font-size="10" fill="#2f9e44">1 read, into SM 0 only</text>
+<text x="750" y="196" font-size="10" fill="#ae3ec9">cluster barrier, then SM 1–3</text>
+<text x="750" y="208" font-size="10" fill="#ae3ec9">pull the tile from SM 0</text>
+<path d="M 726 288 L 726 272 L 672 272 L 672 288" stroke="#ae3ec9" stroke-width="1.2" fill="none" marker-start="url(#a-v)"/>
+<path d="M 794 288 L 794 272 L 672 272 L 672 288" stroke="#ae3ec9" stroke-width="1.2" fill="none" marker-start="url(#a-v)"/>
+<path d="M 862 288 L 862 272 L 672 272 L 672 288" stroke="#ae3ec9" stroke-width="1.2" fill="none" marker-start="url(#a-v)"/>
+<rect x="20" y="362" width="280" height="92" fill="#ffffff" stroke="#ced4da"/>
+<text x="30" y="380" font-size="11" fill="#212529">Runtime: 1.3 to 2.2 times faster than (b)</text>
+<text x="30" y="396" font-size="11" fill="#212529">for 2 to 16 blocks: no cluster-wide wait.</text>
+<text x="30" y="412" font-size="11" fill="#212529">L2 reads: the same as (b) up to 4 blocks;</text>
+<text x="30" y="428" font-size="11" fill="#212529">2.1× (b)'s at 8 and 4.4× at 16, when the</text>
+<text x="30" y="444" font-size="11" fill="#212529">requests drift too far apart to merge.</text>
+<rect x="320" y="362" width="280" height="92" fill="#ffffff" stroke="#ced4da"/>
+<text x="330" y="380" font-size="11" fill="#212529">L2 reads: 1 per tile, whatever the size.</text>
+<text x="330" y="396" font-size="11" fill="#212529">Runtime: the multicast needs the cluster</text>
+<text x="330" y="412" font-size="11" fill="#212529">to wait together, and that wait is on the</text>
+<text x="330" y="428" font-size="11" fill="#212529">critical path. Wins when L2 bandwidth</text>
+<text x="330" y="444" font-size="11" fill="#212529">is the limit.</text>
+<rect x="620" y="362" width="280" height="92" fill="#ffffff" stroke="#ced4da"/>
+<text x="630" y="380" font-size="11" fill="#212529">Runtime: 1.8 to 35.8 times slower than (b);</text>
+<text x="630" y="396" font-size="11" fill="#212529">the gap grows with the cluster and the tile.</text>
+<text x="630" y="412" font-size="11" fill="#212529">Keeps only 1 copy in shared memory: right</text>
+<text x="630" y="428" font-size="11" fill="#212529">when shared memory is short, or the tile</text>
+<text x="630" y="444" font-size="11" fill="#212529">is already there.</text>
+<text x="20" y="476" fill="#495057">Measured by Bose, Avalos Baddouh, Pan and Rogers on an H100 SXM5 (IISWC 2026), clusters of 2 to 16 blocks, tiles of 1 to 56 KiB.</text>
+<text x="20" y="492" fill="#495057">LRC: the L2 request coalescer, which merges equal read requests on their way to L2.</text>
+</svg>

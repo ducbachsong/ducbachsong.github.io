@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">
+<defs><pattern id="wait" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f8f9fa"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ced4da" stroke-width="3"/></pattern></defs>
+<rect width="920" height="440" fill="#ffffff"/>
+<text x="20" y="26" font-size="15" font-weight="600" fill="#212529">Knowing the box is in: two counts, one at the mbarrier and one inside the unit</text>
+<text x="20" y="44" fill="#495057">Box A of Figure 3 (8,192 bytes, 64 requests of 128 bytes). Time runs right; not to scale. Ticks: 16 of the 64 requests and replies.</text>
+<text x="20" y="100" font-weight="600" fill="#212529">producer thread</text>
+<line x1="170" y1="96" x2="890" y2="96" stroke="#e9ecef"/>
+<text x="20" y="170" font-weight="600" fill="#212529">TMA unit</text>
+<line x1="170" y1="166" x2="890" y2="166" stroke="#e9ecef"/>
+<text x="20" y="266" font-weight="600" fill="#212529">mbarrier</text>
+<line x1="170" y1="262" x2="890" y2="262" stroke="#e9ecef"/>
+<text x="20" y="364" font-weight="600" fill="#212529">consumer warps</text>
+<line x1="170" y1="360" x2="890" y2="360" stroke="#e9ecef"/>
+<rect x="180" y="84" width="60" height="24" fill="#d0ebff" stroke="#1c7ed6"/>
+<text x="210" y="100" text-anchor="middle" font-size="11" fill="#212529">2 instr.</text>
+<text x="250" y="80" font-size="11" fill="#1c7ed6" font-family="Consolas, Menlo, monospace">mbarrier.arrive.expect_tx 8192 ; cp.async.bulk.tensor</text>
+<rect x="250" y="88" width="470" height="16" fill="#ffffff" stroke="#adb5bd" stroke-dasharray="3 3"/>
+<text x="260" y="100" font-size="11" fill="#495057">free at once: goes on to ask for the next box</text>
+<line x1="220.0" y1="152" x2="220.0" y2="166" stroke="#1c7ed6" stroke-width="1.5"/>
+<line x1="430.0" y1="166" x2="430.0" y2="180" stroke="#2f9e44" stroke-width="1.5"/>
+<line x1="227.3" y1="152" x2="227.3" y2="166" stroke="#1c7ed6" stroke-width="1.5"/>
+<line x1="449.3" y1="166" x2="449.3" y2="180" stroke="#2f9e44" stroke-width="1.5"/>
+<line x1="234.7" y1="152" x2="234.7" y2="166" stroke="#1c7ed6" stroke-width="1.5"/>
+<line x1="468.7" y1="166" x2="468.7" y2="180" stroke="#2f9e44" stroke-width="1.5"/>
+<line x1="242.0" y1="152" x2="242.0" y2="166" stroke="#1c7ed6" stroke-width="1.5"/>
+<line x1="488.0" y1="166" x2="488.0" y2="180" stroke="#2f9e44" stroke-width="1.5"/>
+<line x1="249.3" y1="152" x2="249.3" y2="166" stroke="#1c7ed6" stroke-width="1.5"/>
+<line x1="507.3" y1="166" x2="507.3" y2="180" stroke="#2f9e44" stroke-width="1.5"/>
+<line x1="256.7" y1="152" x2="256.7" y2="166" stroke="#1c7ed6" stroke-width="1.5"/>
+<line x1="526.7" y1="166" x2="526.7" y2="180" stroke="#2f9e44" stroke-width="1.5"/>
+<line x1="264.0" y1="152" x2="264.0" y2="166" stroke="#1c7ed6" stroke-width="1.5"/>
+<line x1="546.0" y1="166" x2="546.0" y2="180" stroke="#2f9e44" stroke-width="1.5"/>
+<line x1="271.3" y1="152" x2="271.3" y2="166" stroke="#1c7ed6" stroke-width="1.5"/>
+<line x1="565.3" y1="166" x2="565.3" y2="180" stroke="#2f9e44" stroke-width="1.5"/>
+<line x1="278.7" y1="152" x2="278.7" y2="166" stroke="#1c7ed6" stroke-width="1.5"/>
+<line x1="584.7" y1="166" x2="584.7" y2="180" stroke="#2f9e44" stroke-width="1.5"/>
+<line x1="286.0" y1="152" x2="286.0" y2="166" stroke="#1c7ed6" stroke-width="1.5"/>
+<line x1="604.0" y1="166" x2="604.0" y2="180" stroke="#2f9e44" stroke-width="1.5"/>
+<line x1="293.3" y1="152" x2="293.3" y2="166" stroke="#1c7ed6" stroke-width="1.5"/>
+<line x1="623.3" y1="166" x2="623.3" y2="180" stroke="#2f9e44" stroke-width="1.5"/>
+<line x1="300.7" y1="152" x2="300.7" y2="166" stroke="#1c7ed6" stroke-width="1.5"/>
+<line x1="642.7" y1="166" x2="642.7" y2="180" stroke="#2f9e44" stroke-width="1.5"/>
+<line x1="308.0" y1="152" x2="308.0" y2="166" stroke="#1c7ed6" stroke-width="1.5"/>
+<line x1="662.0" y1="166" x2="662.0" y2="180" stroke="#2f9e44" stroke-width="1.5"/>
+<line x1="315.3" y1="152" x2="315.3" y2="166" stroke="#1c7ed6" stroke-width="1.5"/>
+<line x1="681.3" y1="166" x2="681.3" y2="180" stroke="#2f9e44" stroke-width="1.5"/>
+<line x1="322.7" y1="152" x2="322.7" y2="166" stroke="#1c7ed6" stroke-width="1.5"/>
+<line x1="700.7" y1="166" x2="700.7" y2="180" stroke="#2f9e44" stroke-width="1.5"/>
+<line x1="330.0" y1="152" x2="330.0" y2="166" stroke="#1c7ed6" stroke-width="1.5"/>
+<line x1="720.0" y1="166" x2="720.0" y2="180" stroke="#2f9e44" stroke-width="1.5"/>
+<text x="270.0" y="146" text-anchor="middle" font-size="11" fill="#1c7ed6">64 requests out (+1 each)</text>
+<text x="575.0" y="196" text-anchor="middle" font-size="11" fill="#2f9e44">64 replies back (−1 each); 0 = the box is in</text>
+<text x="380.0" y="170" text-anchor="middle" font-size="11" fill="#868e96">L2 / memory</text>
+<text x="162" y="226" text-anchor="end" font-size="10" fill="#868e96">8,192</text>
+<text x="162" y="304" text-anchor="end" font-size="10" fill="#868e96">0</text>
+<line x1="170" y1="300" x2="890" y2="300" stroke="#ced4da"/>
+<polyline points="170.0,300.0 210.0,300.0 210.0,222.0 430.0,222.0 430.0,226.9 449.3,226.9 449.3,231.8 468.7,231.8 468.7,236.6 488.0,236.6 488.0,241.5 507.3,241.5 507.3,246.4 526.7,246.4 526.7,251.2 546.0,251.2 546.0,256.1 565.3,256.1 565.3,261.0 584.7,261.0 584.7,265.9 604.0,265.9 604.0,270.8 623.3,270.8 623.3,275.6 642.7,275.6 642.7,280.5 662.0,280.5 662.0,285.4 681.3,285.4 681.3,290.2 700.7,290.2 700.7,295.1 720.0,295.1 720.0,300.0 890.0,300.0" fill="none" stroke="#e8590c" stroke-width="2"/>
+<text x="218" y="216" font-size="11" fill="#e8590c">byte count: +8,192 from expect_tx</text>
+<text x="440" y="318" font-size="11" fill="#e8590c">−128 as each reply lands (complete_tx)</text>
+<text x="218" y="292" font-size="11" fill="#495057">arrivals: 1 → 0 here</text>
+<line x1="720" y1="210" x2="720" y2="385" stroke="#2f9e44" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="726" y="316" font-size="11" font-weight="600" fill="#2f9e44">both 0: phase 0 → 1</text>
+<rect x="170" y="350" width="550" height="20" fill="url(#wait)" stroke="#adb5bd"/>
+<text x="178" y="364" font-size="11" fill="#495057" font-family="Consolas, Menlo, monospace">mbarrier.try_wait.parity 0  (waiting, nothing else to do)</text>
+<rect x="720" y="350" width="170" height="20" fill="#ffd8a8" stroke="#e8590c"/>
+<text x="728" y="364" font-size="11" fill="#212529">read the box</text>
+<text x="20" y="410" fill="#495057">The count inside the unit is the patent's (+1 a request, −1 a reply). The byte count at the mbarrier (tx-count) is the one PTX shows the programmer.</text>
+<text x="20" y="426" fill="#495057">The patent: each request to L2 carries the barrier’s address, and the barrier is updated as the data lands in the SM.</text>
+</svg>

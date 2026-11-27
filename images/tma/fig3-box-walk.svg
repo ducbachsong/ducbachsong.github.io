@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 540" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#495057"/>
+    </marker>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff5f5"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ffa8a8" stroke-width="3"/>
+    </pattern>
+  </defs>
+  <rect width="920" height="540" fill="#ffffff"/>
+  <text x="20" y="26" font-size="15" font-weight="600" fill="#212529">The request generator at work: one box of GPT-2's qkv becomes requests of at most one L2 line</text>
+  <text x="20" y="44" fill="#495057">qkv: 4 sequences × 1,024 tokens = 4,096 rows; 3 × 768 = 2,304 columns of bfloat16. Box: 64 columns × 64 rows = 8,192 bytes.</text>
+
+  <!-- ===== left: the matrix ===== -->
+  <text x="30" y="72" font-weight="600" fill="#212529">qkv in GPU memory</text>
+  <rect x="30" y="80" width="93" height="360" fill="#f8f9fa" stroke="#495057"/>
+  <rect x="123" y="80" width="94" height="360" fill="#e7f5ff" stroke="#495057"/>
+  <rect x="217" y="80" width="93" height="360" fill="#f8f9fa" stroke="#495057"/>
+  <text x="76" y="96" text-anchor="middle" font-size="11" fill="#495057">query</text>
+  <text x="170" y="96" text-anchor="middle" font-size="11" fill="#495057">key</text>
+  <text x="263" y="96" text-anchor="middle" font-size="11" fill="#495057">value</text>
+  <text x="30" y="456" font-size="11" fill="#495057">0</text>
+  <text x="123" y="456" font-size="11" fill="#495057" text-anchor="middle">768</text>
+  <text x="217" y="456" font-size="11" fill="#495057" text-anchor="middle">1536</text>
+  <text x="310" y="456" font-size="11" fill="#495057" text-anchor="end">2304</text>
+  <text x="170" y="472" text-anchor="middle" font-size="11" fill="#868e96">columns → (to scale)</text>
+  <!-- box A at col 896, row 1216 -->
+  <rect x="139" y="187" width="8" height="6" fill="#ffa94d" stroke="#e8590c" stroke-width="1.5"/>
+  <text x="152" y="194" font-size="11" font-weight="600" fill="#e8590c">A</text>
+  <!-- box B at col 904 (same rows, drawn just below for clarity) -->
+  <rect x="140" y="205" width="8" height="6" fill="#d0bfff" stroke="#7048e8" stroke-width="1.5"/>
+  <text x="152" y="212" font-size="11" font-weight="600" fill="#7048e8">B</text>
+  <!-- box C at the bottom edge -->
+  <rect x="124" y="437" width="8" height="6" fill="#ffc9c9" stroke="#e03131" stroke-width="1.5"/>
+  <text x="136" y="436" font-size="11" font-weight="600" fill="#e03131">C</text>
+
+  <!-- ===== middle: box A up close ===== -->
+  <rect x="340" y="60" width="270" height="420" fill="#fff4e6" stroke="#e8590c" stroke-width="1.5"/>
+  <text x="352" y="80" font-weight="600" fill="#212529">A · corner (896, 1216): key head 2</text>
+  <text x="352" y="97" font-size="11" fill="#495057">each row = 64 values = 128 bytes = 1 line</text>
+  <g stroke="#495057">
+    <rect x="352" y="112" width="240" height="22" fill="#ffd8a8"/>
+    <rect x="352" y="140" width="240" height="22" fill="#ffd8a8"/>
+    <rect x="352" y="168" width="240" height="22" fill="#ffd8a8"/>
+    <rect x="352" y="232" width="240" height="22" fill="#ffd8a8"/>
+  </g>
+  <g stroke="#ffffff" stroke-width="1">
+    <line x1="412" y1="113" x2="412" y2="133"/><line x1="472" y1="113" x2="472" y2="133"/><line x1="532" y1="113" x2="532" y2="133"/>
+    <line x1="412" y1="141" x2="412" y2="161"/><line x1="472" y1="141" x2="472" y2="161"/><line x1="532" y1="141" x2="532" y2="161"/>
+    <line x1="412" y1="169" x2="412" y2="189"/><line x1="472" y1="169" x2="472" y2="189"/><line x1="532" y1="169" x2="532" y2="189"/>
+    <line x1="412" y1="233" x2="412" y2="253"/><line x1="472" y1="233" x2="472" y2="253"/><line x1="532" y1="233" x2="532" y2="253"/>
+  </g>
+  <g font-size="11" fill="#212529">
+    <text x="358" y="127">row 1216 · request 1</text>
+    <text x="358" y="155">row 1217 · request 2</text>
+    <text x="358" y="183">row 1218 · request 3</text>
+    <text x="472" y="215" text-anchor="middle" fill="#868e96">⋮</text>
+    <text x="358" y="247">row 1279 · request 64</text>
+  </g>
+  <text x="472" y="270" text-anchor="middle" font-size="10" fill="#868e96">white ticks: the line's four 32-byte sectors</text>
+  <g font-size="11" fill="#212529">
+    <text x="352" y="300">row 1216 starts at byte</text>
+    <text x="352" y="316">(1,216 × 2,304 + 896) × 2 = 5,605,120</text>
+    <text x="352" y="332">= 43,790 × 128: on a line's start.</text>
+    <text x="352" y="356">each next row: 2,304 × 2 = 4,608 bytes</text>
+    <text x="352" y="372">= 36 lines on, again on a start.</text>
+  </g>
+  <rect x="352" y="390" width="246" height="76" fill="#ffffff" stroke="#e8590c"/>
+  <text x="362" y="410" font-weight="600" fill="#212529">64 requests, every one a full line</text>
+  <text x="362" y="428" font-size="11" fill="#495057">The patent caps a request at one L2 line;</text>
+  <text x="362" y="443" font-size="11" fill="#495057">one request per row is my reading.</text>
+  <text x="362" y="458" font-size="11" fill="#495057">The threads did none of this arithmetic.</text>
+
+  <!-- ===== right top: box B ===== -->
+  <rect x="630" y="60" width="270" height="200" fill="#f3f0ff" stroke="#7048e8" stroke-width="1.5"/>
+  <text x="642" y="80" font-weight="600" fill="#212529">B · corner (904, 1216)</text>
+  <text x="642" y="97" font-size="11" fill="#495057">8 values right: each row starts 16 bytes</text>
+  <text x="642" y="111" font-size="11" fill="#495057">into a line, so it ends 16 bytes into the next</text>
+  <rect x="642" y="124" width="120" height="22" fill="#e9ecef" stroke="#495057"/>
+  <rect x="762" y="124" width="120" height="22" fill="#e9ecef" stroke="#495057"/>
+  <text x="702" y="160" text-anchor="middle" font-size="10" fill="#868e96">line n</text>
+  <text x="822" y="160" text-anchor="middle" font-size="10" fill="#868e96">line n + 1</text>
+  <rect x="657" y="124" width="105" height="22" fill="#d0bfff" stroke="#7048e8" stroke-width="1.5"/>
+  <rect x="762" y="124" width="15" height="22" fill="#d0bfff" stroke="#7048e8" stroke-width="1.5"/>
+  <text x="709" y="139" text-anchor="middle" font-size="11" fill="#212529">112 bytes</text>
+  <text x="796" y="139" font-size="11" fill="#212529">← 16 bytes</text>
+  <rect x="642" y="176" width="246" height="72" fill="#ffffff" stroke="#7048e8"/>
+  <text x="652" y="196" font-weight="600" fill="#212529">128 requests for the same 8 KB</text>
+  <text x="652" y="213" font-size="11" fill="#495057">64 of 112 bytes + 64 of 16 bytes,</text>
+  <text x="652" y="228" font-size="11" fill="#495057">if a request cannot cross a line (my reading).</text>
+  <text x="652" y="242" font-size="11" fill="#495057">Same bytes, twice the requests.</text>
+
+  <!-- ===== right bottom: box C ===== -->
+  <rect x="630" y="280" width="270" height="200" fill="#fff5f5" stroke="#e03131" stroke-width="1.5"/>
+  <text x="642" y="300" font-weight="600" fill="#212529">C · corner (768, 4064): past the end</text>
+  <text x="642" y="317" font-size="11" fill="#495057">rows 4064–4127; the matrix stops at 4095</text>
+  <rect x="642" y="328" width="140" height="44" fill="#ffc9c9" stroke="#495057"/>
+  <text x="712" y="347" text-anchor="middle" font-size="11" fill="#212529">32 rows inside:</text>
+  <text x="712" y="362" text-anchor="middle" font-size="11" fill="#212529">read from memory</text>
+  <rect x="642" y="372" width="140" height="44" fill="url(#hatch)" stroke="#495057"/>
+  <text x="712" y="391" text-anchor="middle" font-size="11" fill="#212529">32 rows outside:</text>
+  <text x="712" y="406" text-anchor="middle" font-size="11" fill="#212529">0s, written by TMA</text>
+  <line x1="636" y1="372" x2="790" y2="372" stroke="#e03131" stroke-width="2"/>
+  <text x="794" y="376" font-size="11" fill="#e03131">row 4095</text>
+  <text x="642" y="438" font-size="11" fill="#495057">The generator checks the edges, and writes</text>
+  <text x="642" y="453" font-size="11" fill="#495057">0 or NaN past them (patent). The barrier still</text>
+  <text x="642" y="468" font-size="11" fill="#495057">expects all 8,192 bytes: no special case.</text>
+
+  <!-- callouts from the matrix -->
+  <line x1="148" y1="190" x2="338" y2="120" stroke="#e8590c" stroke-dasharray="4 3"/>
+
+  <text x="20" y="510" fill="#495057">A and B sit on the same rows; B is drawn a little lower to be seen. The matrix is to scale, so each box is a speck: 64 of 2,304 columns, 64 of 4,096 rows.</text>
+  <text x="20" y="528" fill="#495057">Only "at most one line per request" and "checks the edges" are the patent's words; the request counts are worked out from them.</text>
+</svg>

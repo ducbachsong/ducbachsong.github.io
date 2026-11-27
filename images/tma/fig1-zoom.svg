@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 660" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#495057"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1c7ed6"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#e03131"/>
+    </marker>
+  </defs>
+  <rect width="920" height="660" fill="#ffffff"/>
+  <text x="20" y="26" font-size="15" font-weight="600" fill="#212529">Zooming in on an H100 SXM5, from the chip to the TMA unit</text>
+  <text x="20" y="44" fill="#495057">A schematic, not a die photo: where the parts sit on the silicon is not public. Counts from NVIDIA's H100 whitepaper; the unit's parts from its patent.</text>
+
+  <!-- ================= Panel 1: the chip ================= -->
+  <rect x="20" y="60" width="430" height="282" fill="#f8f9fa" stroke="#495057"/>
+  <text x="32" y="80" font-weight="600" fill="#212529">1 · The chip</text>
+  <text x="438" y="80" text-anchor="end" fill="#495057">132 SMs on, of 144 · 1 TMA unit each</text>
+  <!-- HBM -->
+  <rect x="32" y="94" width="34" height="200" fill="#f1f3f5" stroke="#868e96"/>
+  <text x="49" y="196" text-anchor="middle" fill="#495057" transform="rotate(-90 49 196)">HBM3</text>
+  <rect x="404" y="94" width="34" height="200" fill="#f1f3f5" stroke="#868e96"/>
+  <text x="421" y="196" text-anchor="middle" fill="#495057" transform="rotate(-90 421 196)">HBM3</text>
+  <!-- GPCs top row -->
+  <rect x="76" y="94" width="76" height="70" fill="#ffd8a8" stroke="#e8590c" stroke-width="2"/>
+  <text x="114" y="127" text-anchor="middle" fill="#212529">GPC 0</text>
+  <text x="114" y="143" text-anchor="middle" font-size="10" fill="#e8590c">→ panel 2</text>
+  <rect x="158" y="94" width="76" height="70" fill="#fff4e6" stroke="#495057"/>
+  <text x="196" y="133" text-anchor="middle" fill="#212529">GPC 1</text>
+  <rect x="240" y="94" width="76" height="70" fill="#fff4e6" stroke="#495057"/>
+  <text x="278" y="133" text-anchor="middle" fill="#212529">GPC 2</text>
+  <rect x="322" y="94" width="76" height="70" fill="#fff4e6" stroke="#495057"/>
+  <text x="360" y="133" text-anchor="middle" fill="#212529">GPC 3</text>
+  <!-- L2 -->
+  <rect x="76" y="172" width="159" height="40" fill="#e7f5ff" stroke="#495057"/>
+  <text x="155" y="190" text-anchor="middle" fill="#212529">L2, half A</text>
+  <text x="155" y="204" text-anchor="middle" font-size="11" fill="#495057">25 MB</text>
+  <rect x="239" y="172" width="159" height="40" fill="#e7f5ff" stroke="#495057"/>
+  <text x="318" y="190" text-anchor="middle" fill="#212529">L2, half B</text>
+  <text x="318" y="204" text-anchor="middle" font-size="11" fill="#495057">25 MB</text>
+  <!-- GPCs bottom row -->
+  <rect x="76" y="220" width="76" height="70" fill="#fff4e6" stroke="#495057"/>
+  <text x="114" y="259" text-anchor="middle" fill="#212529">GPC 4</text>
+  <rect x="158" y="220" width="76" height="70" fill="#fff4e6" stroke="#495057"/>
+  <text x="196" y="259" text-anchor="middle" fill="#212529">GPC 5</text>
+  <rect x="240" y="220" width="76" height="70" fill="#fff4e6" stroke="#495057"/>
+  <text x="278" y="259" text-anchor="middle" fill="#212529">GPC 6</text>
+  <rect x="322" y="220" width="76" height="70" fill="#fff4e6" stroke="#495057"/>
+  <text x="360" y="259" text-anchor="middle" fill="#212529">GPC 7</text>
+  <text x="32" y="316" fill="#495057">L2: 50 MB in two halves. Near half 258 cycles, far half 414</text>
+  <text x="32" y="332" fill="#495057">(Luo et al., H800). HBM3: 80 GB at 3.35 TB/s.</text>
+
+  <!-- zoom 1 -> 2 -->
+
+  <!-- ================= Panel 2: one GPC ================= -->
+  <rect x="470" y="60" width="430" height="282" fill="#fff4e6" stroke="#e8590c" stroke-width="2"/>
+  <text x="482" y="80" font-weight="600" fill="#212529">2 · One GPC: 9 TPCs of 2 SMs</text>
+  <!-- 9 TPCs, 3 x 3 -->
+  <g fill="#ffffff" stroke="#495057">
+    <rect x="482" y="92" width="122" height="52"/>
+    <rect x="614" y="92" width="122" height="52"/>
+    <rect x="746" y="92" width="122" height="52"/>
+    <rect x="482" y="152" width="122" height="52"/>
+    <rect x="614" y="152" width="122" height="52"/>
+    <rect x="746" y="152" width="122" height="52"/>
+    <rect x="482" y="212" width="122" height="52"/>
+    <rect x="614" y="212" width="122" height="52"/>
+    <rect x="746" y="212" width="122" height="52"/>
+  </g>
+  <g fill="#ffd8a8" stroke="#495057">
+    <rect x="488" y="104" width="52" height="34"/><rect x="546" y="104" width="52" height="34"/>
+    <rect x="620" y="104" width="52" height="34"/><rect x="678" y="104" width="52" height="34"/>
+    <rect x="752" y="104" width="52" height="34"/><rect x="810" y="104" width="52" height="34"/>
+    <rect x="488" y="164" width="52" height="34"/><rect x="546" y="164" width="52" height="34"/>
+    <rect x="620" y="164" width="52" height="34"/><rect x="678" y="164" width="52" height="34"/>
+    <rect x="752" y="164" width="52" height="34"/><rect x="810" y="164" width="52" height="34"/>
+    <rect x="488" y="224" width="52" height="34"/><rect x="546" y="224" width="52" height="34"/>
+    <rect x="620" y="224" width="52" height="34"/><rect x="678" y="224" width="52" height="34"/>
+    <rect x="752" y="224" width="52" height="34"/><rect x="810" y="224" width="52" height="34"/>
+  </g>
+  <rect x="488" y="224" width="52" height="34" fill="#ffc078" stroke="#1c7ed6" stroke-width="2.5"/>
+  <g font-size="11" fill="#212529" text-anchor="middle">
+    <text x="514" y="125">SM</text><text x="572" y="125">SM</text><text x="646" y="125">SM</text><text x="704" y="125">SM</text><text x="778" y="125">SM</text><text x="836" y="125">SM</text>
+    <text x="514" y="185">SM</text><text x="572" y="185">SM</text><text x="646" y="185">SM</text><text x="704" y="185">SM</text><text x="778" y="185">SM</text><text x="836" y="185">SM</text>
+    <text x="514" y="245">SM</text><text x="572" y="245">SM</text><text x="646" y="245">SM</text><text x="704" y="245">SM</text><text x="778" y="245">SM</text><text x="836" y="245">SM</text>
+  </g>
+  <g font-size="10" fill="#868e96">
+    <text x="600" y="100" text-anchor="end">TPC</text>
+  </g>
+  <!-- SM-to-SM network -->
+  <rect x="482" y="272" width="386" height="22" fill="#f3d9fa" stroke="#ae3ec9"/>
+  <text x="675" y="287" text-anchor="middle" fill="#212529">SM-to-SM network: a cluster of up to 16 blocks lives here</text>
+  <text x="482" y="316" fill="#495057">A full GPC has 18 SMs; an H100 SXM5 turns some off (132 of 144).</text>
+  <text x="514" y="221" text-anchor="middle" font-size="10" fill="#1c7ed6">panel 3 ↓</text>
+  <text x="482" y="332" fill="#495057">Multicast and distributed shared memory travel on this network.</text>
+
+  <!-- zoom 2 -> 3 -->
+
+  <!-- ================= Panel 3: one SM ================= -->
+  <rect x="20" y="364" width="430" height="282" fill="#f8f9fa" stroke="#1c7ed6" stroke-width="2"/>
+  <text x="32" y="384" font-weight="600" fill="#212529">3 · One SM: two roads into shared memory</text>
+  <!-- 4 sub-partitions -->
+  <g stroke="#495057">
+    <rect x="32" y="394" width="94" height="84" fill="#fff4e6"/>
+    <rect x="132" y="394" width="94" height="84" fill="#fff4e6"/>
+    <rect x="232" y="394" width="94" height="84" fill="#fff4e6"/>
+    <rect x="332" y="394" width="94" height="84" fill="#fff4e6"/>
+  </g>
+  <g font-size="10" fill="#212529">
+    <text x="38" y="408">scheduler</text><text x="138" y="408">scheduler</text><text x="238" y="408">scheduler</text><text x="338" y="408">scheduler</text>
+    <text x="38" y="422">16,384 registers</text><text x="138" y="422">16,384 registers</text><text x="238" y="422">16,384 registers</text><text x="338" y="422">16,384 registers</text>
+    <text x="38" y="436">tensor core</text><text x="138" y="436">tensor core</text><text x="238" y="436">tensor core</text><text x="338" y="436">tensor core</text>
+    <text x="38" y="450">32 FP32 units</text><text x="138" y="450">32 FP32 units</text><text x="238" y="450">32 FP32 units</text><text x="338" y="450">32 FP32 units</text>
+    <text x="38" y="464">8 load/store</text><text x="138" y="464">8 load/store</text><text x="238" y="464">8 load/store</text><text x="338" y="464">8 load/store</text>
+  </g>
+  <!-- L1/shared -->
+  <rect x="32" y="520" width="250" height="44" fill="#ffd8a8" stroke="#495057"/>
+  <text x="157" y="538" text-anchor="middle" fill="#212529">L1 + shared memory: 256 KB</text>
+  <text x="157" y="554" text-anchor="middle" font-size="11" fill="#495057">(up to 228 KB of it shared)</text>
+  <!-- TMA -->
+  <rect x="314" y="508" width="112" height="56" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2.5"/>
+  <text x="370" y="532" text-anchor="middle" font-weight="600" fill="#212529">TMA unit</text>
+  <text x="370" y="548" text-anchor="middle" font-size="11" fill="#495057">one per SM</text>
+  <!-- road 1: threads -> L1 -> L2 -->
+  <line x1="79" y1="478" x2="79" y2="518" stroke="#e03131" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+  <text x="86" y="500" font-size="11" fill="#e03131">road 1: every thread asks</text>
+  <text x="86" y="512" font-size="11" fill="#e03131">(ld, cp.async) through L1</text>
+  <!-- road 2: one thread -> TMA -> shared -->
+  <path d="M 379 478 L 379 506" stroke="#1c7ed6" stroke-width="1.8" fill="none" marker-end="url(#arrow-blue)"/>
+  <text x="372" y="488" text-anchor="end" font-size="11" fill="#1c7ed6">road 2: one thread</text>
+  <text x="372" y="500" text-anchor="end" font-size="11" fill="#1c7ed6">asks the TMA</text>
+  <line x1="314" y1="542" x2="284" y2="542" stroke="#1c7ed6" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <!-- to L2 -->
+  <line x1="157" y1="566" x2="157" y2="600" stroke="#495057" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <line x1="370" y1="566" x2="370" y2="600" stroke="#1c7ed6" stroke-width="1.5" marker-start="url(#arrow-blue)" marker-end="url(#arrow-blue)"/>
+  <rect x="32" y="602" width="394" height="26" fill="#e7f5ff" stroke="#495057"/>
+  <text x="229" y="619" text-anchor="middle" fill="#212529">to L2 and GPU memory (TMA's road skips L1)</text>
+
+  <!-- zoom 3 -> 4 -->
+  <line x1="426" y1="508" x2="470" y2="364" stroke="#1c7ed6" stroke-dasharray="4 3"/>
+  <line x1="426" y1="564" x2="470" y2="646" stroke="#1c7ed6" stroke-dasharray="4 3"/>
+
+  <!-- ================= Panel 4: the unit ================= -->
+  <rect x="470" y="364" width="430" height="282" fill="#e7f5ff" stroke="#1c7ed6" stroke-width="2"/>
+  <text x="482" y="384" font-weight="600" fill="#212529">4 · The TMA unit (as NVIDIA's patent draws it)</text>
+  <g stroke="#495057" fill="#ffffff">
+    <rect x="482" y="398" width="120" height="34"/>
+    <rect x="482" y="444" width="120" height="34"/>
+    <rect x="482" y="490" width="120" height="34"/>
+    <rect x="482" y="536" width="120" height="34"/>
+    <rect x="640" y="536" width="120" height="34"/>
+    <rect x="640" y="490" width="120" height="34"/>
+    <rect x="640" y="444" width="120" height="34"/>
+    <rect x="780" y="444" width="108" height="80" fill="#ffd8a8"/>
+  </g>
+  <g fill="#212529" text-anchor="middle">
+    <text x="542" y="420">request queue</text>
+    <text x="542" y="466">descriptor cache</text>
+    <text x="542" y="512">setup</text>
+    <text x="542" y="558">request generator</text>
+    <text x="700" y="558">to L2: ≤ 1 line each</text>
+    <text x="700" y="512">replies from L2</text>
+    <text x="700" y="466">completion tracking</text>
+    <text x="834" y="478">shared</text>
+    <text x="834" y="494">memory +</text>
+    <text x="834" y="510">mbarrier</text>
+  </g>
+  <g stroke="#495057" stroke-width="1.4">
+    <line x1="542" y1="432" x2="542" y2="442" marker-end="url(#arrow)"/>
+    <line x1="542" y1="478" x2="542" y2="488" marker-end="url(#arrow)"/>
+    <line x1="542" y1="524" x2="542" y2="534" marker-end="url(#arrow)"/>
+    <line x1="602" y1="553" x2="638" y2="553" marker-end="url(#arrow)"/>
+    <line x1="700" y1="536" x2="700" y2="526" marker-end="url(#arrow)"/>
+    <line x1="700" y1="490" x2="700" y2="480" marker-end="url(#arrow)"/>
+    <line x1="760" y1="507" x2="778" y2="507" marker-end="url(#arrow)"/>
+    <line x1="760" y1="461" x2="778" y2="461" marker-end="url(#arrow)"/>
+  </g>
+  <text x="482" y="598" fill="#495057">Requests go down the left, replies come up the right.</text>
+  <text x="482" y="614" fill="#495057">Figure 2 opens each box.</text>
+  <text x="482" y="634" font-size="11" fill="#868e96">Parts and order: US 12,141,082, FIG. 6.</text>
+</svg>
