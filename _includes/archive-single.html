@@ -34,6 +34,14 @@
       {% endif %}
     </h2>
     
+    {% if post.collection == 'posts' and post.date %}
+      <p class="archive__item-meta">
+        <span><i class="fa fa-calendar" aria-hidden="true"></i><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time></span>
+        {% if post.modified %}<span><i class="fa fa-clock-rotate-left" aria-hidden="true"></i>Updated {{ post.modified | date: "%b %-d, %Y" }}</span>{% endif %}
+        {% if post.read_time %}<span><i class="fa fa-clock" aria-hidden="true"></i>{% include read-time.html %}</span>{% endif %}
+        {% if post.categories[0] %}<span><i class="fa fa-folder-open" aria-hidden="true"></i>{% for name in post.categories %}<a href="{{ base_path }}{{ site.category_archive.path }}#{{ name | slugify }}">{{ name }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</span>{% endif %}
+      </p>
+    {% else %}
     {% if post.read_time %}
       <p class="page__meta"><i class="fa fa-clock" aria-hidden="true"></i> {% include read-time.html %}</p>
     {% endif %}
@@ -46,14 +54,11 @@
          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ post.date | default: "1900-01-01" | date_to_xmlschema }}">{{ post.date | default: "1900-01-01" | date: "%B %d, %Y" }}</time>{% if post.modified %} &middot; <strong><i class="fa fa-fw fa-clock-rotate-left" aria-hidden="true"></i> Updated:</strong> <time datetime="{{ post.modified | date_to_xmlschema }}">{{ post.modified | date: "%B %d, %Y" }}</time>{% if post.version %} (version {{ post.version }}){% endif %}{% endif %}</p>
         {% endif %}
 
-    {% if post.collection == 'posts' and post.categories[0] %}
-      <p class="archive__item-topics"><i class="fa fa-fw fa-folder-open" aria-hidden="true"></i>
-      {% for name in post.categories %}<a href="{{ base_path }}{{ site.category_archive.path }}#{{ name | slugify }}">{{ name }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}
-      </p>
     {% endif %}
 
+
     {% if post.excerpt and site.read_more != 'enabled' %}
-    <p class="archive__item-excerpt" itemprop="description">{{ post.excerpt | markdownify }}</p>
+    <div class="archive__item-excerpt" itemprop="description">{{ post.excerpt | markdownify }}</div>
     {% elsif post.excerpt and site.read_more == 'enabled' %}
     <p class="archive__item-excerpt" itemprop="description"><p>{{ post.excerpt | markdownify | remove: '<p>' | remove: '</p>' }}<strong><a href="{{ base_path }}{{ post.url }}" rel="permalink"> Read more</a></strong></p></p>
     {% endif %}

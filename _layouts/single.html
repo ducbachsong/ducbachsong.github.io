@@ -27,6 +27,13 @@ layout: default
       {% unless page.header.overlay_color or page.header.overlay_image %}
         <header>
           {% if page.title %}<h1 class="page__title" itemprop="headline">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</h1>{% endif %}
+        {% if page.collection == 'posts' and page.date %}
+          <p class="page__meta-line">
+            <span><i class="fa fa-calendar" aria-hidden="true"></i><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time></span>
+            {% if page.modified %}<span><i class="fa fa-clock-rotate-left" aria-hidden="true"></i>Updated <time datetime="{{ page.modified | date_to_xmlschema }}">{{ page.modified | date: "%B %-d, %Y" }}</time>{% if page.version %} (version {{ page.version }}){% endif %}</span>{% endif %}
+            {% if page.read_time %}<span><i class="fa fa-clock" aria-hidden="true"></i>{% include read-time.html %}</span>{% endif %}
+          </p>
+        {% else %}
           {% if page.read_time %}
             <p class="page__meta"><i class="fa fa-clock" aria-hidden="true"></i> {% include read-time.html %}</p>
           {% endif %}
@@ -40,6 +47,7 @@ layout: default
         {% comment %}<!-- date stays the first publication; modified and version say when and how far it was revised -->{% endcomment %}
         {% if page.modified %}
           <p class="page__date"><strong><i class="fa fa-fw fa-clock-rotate-left" aria-hidden="true"></i> Updated:</strong> <time datetime="{{ page.modified | date_to_xmlschema }}">{{ page.modified | date: "%B %d, %Y" }}</time>{% if page.version %} (version {{ page.version }}){% endif %}</p>
+        {% endif %}
         {% endif %}
         {% include post-series.html position="top" %}
         </header>

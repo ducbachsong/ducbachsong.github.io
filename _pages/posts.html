@@ -11,11 +11,14 @@ author_profile: true
 <a href="{{ base_path }}/research/">research</a> entries, with no new measurements.</p>
 
 {% include category-order.html %}
-<p class="topic-bar"><strong>Follow a topic:</strong>
-{% for name in category_names %}
-  <a class="page__taxonomy-item" href="{{ base_path }}/categories/#{{ name | slugify }}">{{ name }} <span class="topic-index__count">{{ site.categories[name].size }}</span></a>
-{% endfor %}
-</p>
+<nav class="topic-nav" aria-label="Follow a topic">
+  <span class="topic-nav__label">Follow a topic</span>
+  <div class="topic-nav__items">
+  {% for name in category_names %}
+    <a class="topic-nav__item" href="{{ base_path }}/categories/#{{ name | slugify }}">{{ name }}<span class="topic-nav__count">{{ site.categories[name].size }}</span></a>
+  {% endfor %}
+  </div>
+</nav>
 
 {% capture written_year %}'None'{% endcapture %}
 {% for post in site.posts %}
