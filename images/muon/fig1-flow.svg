@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">
+  <rect width="900" height="400" fill="#ffffff"/>
+  <text x="20" y="26" font-size="15" font-weight="600" fill="#212529">One Muon step for one weight matrix W of shape {m, n}</text>
+  <text x="20" y="44" fill="#495057">The first row is SGD's momentum. The second row is what is new: scale the direction so its singular values fit in [0, 1],</text>
+  <text x="20" y="60" fill="#495057">then push every singular value to about 1 with five rounds of matrix products, and step along that, scaled for the shape.</text>
+  <rect x="20.0" y="85.0" width="135.0" height="74.0" rx="6" fill="#f8f9fa" stroke="#adb5bd"/>
+  <text x="87.5" y="109.0" text-anchor="middle" font-size="13" fill="#212529" font-weight="600">gradient G</text>
+  <text x="87.5" y="126.0" text-anchor="middle" font-size="12.5" fill="#495057">a matrix {m, n}</text>
+  <text x="87.5" y="143.0" text-anchor="middle" font-size="12.5" fill="#495057">from the backward</text>
+  <rect x="190.0" y="85.0" width="200.0" height="74.0" rx="6" fill="#ffe8cc" stroke="#ffa94d"/>
+  <text x="290.0" y="109.0" text-anchor="middle" font-size="13" fill="#212529" font-weight="600">momentum M</text>
+  <text x="290.0" y="126.0" text-anchor="middle" font-size="12.5" fill="#495057">M = μ·M + (1 − μ)·G</text>
+  <text x="290.0" y="143.0" text-anchor="middle" font-size="12.5" fill="#e8590c">average of gradients</text>
+  <rect x="425.0" y="85.0" width="210.0" height="74.0" rx="6" fill="#ffe8cc" stroke="#ffa94d"/>
+  <text x="530.0" y="109.0" text-anchor="middle" font-size="13" fill="#212529" font-weight="600">Nesterov look-ahead D</text>
+  <text x="530.0" y="126.0" text-anchor="middle" font-size="12.5" fill="#495057">D = (1 − μ)·G + μ·M</text>
+  <text x="530.0" y="143.0" text-anchor="middle" font-size="12.5" fill="#e8590c">lean toward where M goes</text>
+  <rect x="670.0" y="85.0" width="210.0" height="74.0" rx="6" fill="#dbe4ff" stroke="#748ffc"/>
+  <text x="775.0" y="109.0" text-anchor="middle" font-size="13" fill="#212529" font-weight="600">normalize X</text>
+  <text x="775.0" y="126.0" text-anchor="middle" font-size="12.5" fill="#495057">X = D / ‖D‖_F</text>
+  <text x="775.0" y="143.0" text-anchor="middle" font-size="12.5" fill="#1971c2">singular values now ≤ 1</text>
+  <rect x="100.0" y="215.0" width="330.0" height="84.0" rx="6" fill="#dbe4ff" stroke="#748ffc"/>
+  <text x="265.0" y="244.0" text-anchor="middle" font-size="13" fill="#212529" font-weight="600">Newton–Schulz, 5 rounds</text>
+  <text x="265.0" y="261.0" text-anchor="middle" font-size="12.5" fill="#495057">X ← a·X + b·(XXᵀ)X + c·(XXᵀ)²X</text>
+  <text x="265.0" y="278.0" text-anchor="middle" font-size="12.5" fill="#1971c2">same singular vectors, every singular value → about 1</text>
+  <rect x="470.0" y="215.0" width="170.0" height="84.0" rx="6" fill="#d3f9d8" stroke="#69db7c"/>
+  <text x="555.0" y="244.0" text-anchor="middle" font-size="13" fill="#212529" font-weight="600">O ≈ U Vᵀ</text>
+  <text x="555.0" y="261.0" text-anchor="middle" font-size="12.5" fill="#495057">the direction, with</text>
+  <text x="555.0" y="278.0" text-anchor="middle" font-size="12.5" fill="#2f9e44">all strengths equal</text>
+  <rect x="680.0" y="215.0" width="200.0" height="84.0" rx="6" fill="#d3f9d8" stroke="#69db7c"/>
+  <text x="780.0" y="244.0" text-anchor="middle" font-size="13" fill="#212529" font-weight="600">the step</text>
+  <text x="780.0" y="261.0" text-anchor="middle" font-size="12.5" fill="#495057">W ← W − η·(s·O + λ·W)</text>
+  <text x="780.0" y="278.0" text-anchor="middle" font-size="12.5" fill="#2f9e44">s: a factor for the shape</text>
+  <line x1="155.0" y1="122.0" x2="190.0" y2="122.0" stroke="#868e96" stroke-width="1.5"/>
+  <polygon points="190.0,122.0 182.6,125.1 182.6,118.9" fill="#868e96"/>
+  <line x1="390.0" y1="122.0" x2="425.0" y2="122.0" stroke="#e8590c" stroke-width="1.5"/>
+  <polygon points="425.0,122.0 417.6,125.1 417.6,118.9" fill="#e8590c"/>
+  <line x1="635.0" y1="122.0" x2="670.0" y2="122.0" stroke="#e8590c" stroke-width="1.5"/>
+  <polygon points="670.0,122.0 662.6,125.1 662.6,118.9" fill="#e8590c"/>
+  <path d="M 775 159 L 775 187 L 265 187 L 265 213" fill="none" stroke="#1971c2" stroke-width="1.5"/>
+  <line x1="265.0" y1="205.0" x2="265.0" y2="215.0" stroke="#1971c2" stroke-width="1.5"/>
+  <polygon points="265.0,215.0 261.9,207.6 268.1,207.6" fill="#1971c2"/>
+  <line x1="430.0" y1="257.0" x2="470.0" y2="257.0" stroke="#1971c2" stroke-width="1.5"/>
+  <polygon points="470.0,257.0 462.6,260.1 462.6,253.9" fill="#1971c2"/>
+  <line x1="640.0" y1="257.0" x2="680.0" y2="257.0" stroke="#2f9e44" stroke-width="1.5"/>
+  <polygon points="680.0,257.0 672.6,260.1 672.6,253.9" fill="#2f9e44"/>
+  <rect x="20.0" y="325.0" width="860.0" height="44.0" rx="6" fill="#e9ecef" stroke="#adb5bd"/>
+  <text x="450.0" y="351.0" text-anchor="middle" font-size="13" fill="#212529" font-weight="600">Only for the hidden layers' 2-D weight matrices. Embeddings, the output head, norms and biases use AdamW.</text>
+  <text x="20.0" y="390.0" text-anchor="start" font-size="12" fill="#868e96">State kept between steps: M, one matrix per weight matrix, one number per weight (AdamW keeps two).</text>
+</svg>

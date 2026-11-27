@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">
+  <rect width="900" height="420" fill="#ffffff"/>
+  <text x="20" y="26" font-size="15" font-weight="600" fill="#212529">The singular values of a {128, 64} direction, before and after orthogonalizing</text>
+  <text x="20" y="44" fill="#495057">A made-up direction whose strengths fall off as 1/i^1.5, close to low rank: the first carries 83% of its squared size.</text>
+  <text x="20" y="60" fill="#495057">Newton–Schulz keeps all 64 directions and lifts every strength into about [0.7, 1.2], weak ones included.</text>
+  <line x1="80.0" y1="350.0" x2="440.0" y2="350.0" stroke="#adb5bd" stroke-width="1"/>
+  <text x="72.0" y="354.0" text-anchor="end" font-size="11" fill="#868e96">0</text>
+  <line x1="80.0" y1="301.9" x2="440.0" y2="301.9" stroke="#e9ecef" stroke-width="1"/>
+  <text x="72.0" y="305.9" text-anchor="end" font-size="11" fill="#868e96">0.25</text>
+  <line x1="80.0" y1="253.8" x2="440.0" y2="253.8" stroke="#e9ecef" stroke-width="1"/>
+  <text x="72.0" y="257.8" text-anchor="end" font-size="11" fill="#868e96">0.5</text>
+  <line x1="80.0" y1="205.8" x2="440.0" y2="205.8" stroke="#e9ecef" stroke-width="1"/>
+  <text x="72.0" y="209.8" text-anchor="end" font-size="11" fill="#868e96">0.75</text>
+  <line x1="80.0" y1="157.7" x2="440.0" y2="157.7" stroke="#e9ecef" stroke-width="1"/>
+  <text x="72.0" y="161.7" text-anchor="end" font-size="11" fill="#868e96">1</text>
+  <line x1="80.0" y1="109.6" x2="440.0" y2="109.6" stroke="#e9ecef" stroke-width="1"/>
+  <text x="72.0" y="113.6" text-anchor="end" font-size="11" fill="#868e96">1.25</text>
+  <line x1="85.6" y1="100.0" x2="85.6" y2="350.0" stroke="#e9ecef" stroke-width="1"/>
+  <text x="85.6" y="366.0" text-anchor="middle" font-size="11" fill="#868e96">1</text>
+  <line x1="170.0" y1="100.0" x2="170.0" y2="350.0" stroke="#e9ecef" stroke-width="1"/>
+  <text x="170.0" y="366.0" text-anchor="middle" font-size="11" fill="#868e96">16</text>
+  <line x1="260.0" y1="100.0" x2="260.0" y2="350.0" stroke="#e9ecef" stroke-width="1"/>
+  <text x="260.0" y="366.0" text-anchor="middle" font-size="11" fill="#868e96">32</text>
+  <line x1="350.0" y1="100.0" x2="350.0" y2="350.0" stroke="#e9ecef" stroke-width="1"/>
+  <text x="350.0" y="366.0" text-anchor="middle" font-size="11" fill="#868e96">48</text>
+  <line x1="440.0" y1="100.0" x2="440.0" y2="350.0" stroke="#e9ecef" stroke-width="1"/>
+  <text x="440.0" y="366.0" text-anchor="middle" font-size="11" fill="#868e96">64</text>
+  <text x="260.0" y="384.0" text-anchor="middle" font-size="12" fill="#495057">singular value number i</text>
+  <text x="36.0" y="225.0" text-anchor="middle" font-size="12" fill="#495057" transform="rotate(-90 36.0 225.0)">strength</text>
+  <text x="80.0" y="92.0" text-anchor="start" font-size="12.5" fill="#212529" font-weight="600">before: D / ‖D‖_F, what SGD would step along</text>
+  <rect x="80.6" y="174.6" width="4.4" height="175.4" rx="0" fill="#e8590c"/>
+  <rect x="86.2" y="288.0" width="4.4" height="62.0" rx="0" fill="#e8590c"/>
+  <rect x="91.8" y="316.2" width="4.4" height="33.8" rx="0" fill="#e8590c"/>
+  <rect x="97.5" y="328.1" width="4.4" height="21.9" rx="0" fill="#e8590c"/>
+  <rect x="103.1" y="334.3" width="4.4" height="15.7" rx="0" fill="#e8590c"/>
+  <rect x="108.7" y="338.1" width="4.4" height="11.9" rx="0" fill="#e8590c"/>
+  <rect x="114.3" y="340.5" width="4.4" height="9.5" rx="0" fill="#e8590c"/>
+  <rect x="120.0" y="342.2" width="4.4" height="7.8" rx="0" fill="#e8590c"/>
+  <rect x="125.6" y="343.5" width="4.4" height="6.5" rx="0" fill="#e8590c"/>
+  <rect x="131.2" y="344.5" width="4.4" height="5.5" rx="0" fill="#e8590c"/>
+  <rect x="136.8" y="345.2" width="4.4" height="4.8" rx="0" fill="#e8590c"/>
+  <rect x="142.5" y="345.8" width="4.4" height="4.2" rx="0" fill="#e8590c"/>
+  <rect x="148.1" y="346.3" width="4.4" height="3.7" rx="0" fill="#e8590c"/>
+  <rect x="153.7" y="346.7" width="4.4" height="3.3" rx="0" fill="#e8590c"/>
+  <rect x="159.3" y="347.0" width="4.4" height="3.0" rx="0" fill="#e8590c"/>
+  <rect x="165.0" y="347.3" width="4.4" height="2.7" rx="0" fill="#e8590c"/>
+  <rect x="170.6" y="347.5" width="4.4" height="2.5" rx="0" fill="#e8590c"/>
+  <rect x="176.2" y="347.7" width="4.4" height="2.3" rx="0" fill="#e8590c"/>
+  <rect x="181.8" y="347.9" width="4.4" height="2.1" rx="0" fill="#e8590c"/>
+  <rect x="187.5" y="348.0" width="4.4" height="2.0" rx="0" fill="#e8590c"/>
+  <rect x="193.1" y="348.2" width="4.4" height="1.8" rx="0" fill="#e8590c"/>
+  <rect x="198.7" y="348.3" width="4.4" height="1.7" rx="0" fill="#e8590c"/>
+  <rect x="204.3" y="348.4" width="4.4" height="1.6" rx="0" fill="#e8590c"/>
+  <rect x="210.0" y="348.5" width="4.4" height="1.5" rx="0" fill="#e8590c"/>
+  <rect x="215.6" y="348.6" width="4.4" height="1.4" rx="0" fill="#e8590c"/>
+  <rect x="221.2" y="348.7" width="4.4" height="1.3" rx="0" fill="#e8590c"/>
+  <rect x="226.8" y="348.7" width="4.4" height="1.3" rx="0" fill="#e8590c"/>
+  <rect x="232.5" y="348.8" width="4.4" height="1.2" rx="0" fill="#e8590c"/>
+  <rect x="238.1" y="348.9" width="4.4" height="1.1" rx="0" fill="#e8590c"/>
+  <rect x="243.7" y="348.9" width="4.4" height="1.1" rx="0" fill="#e8590c"/>
+  <rect x="249.3" y="349.0" width="4.4" height="1.0" rx="0" fill="#e8590c"/>
+  <rect x="255.0" y="349.0" width="4.4" height="1.0" rx="0" fill="#e8590c"/>
+  <rect x="260.6" y="349.1" width="4.4" height="0.9" rx="0" fill="#e8590c"/>
+  <rect x="266.2" y="349.1" width="4.4" height="0.9" rx="0" fill="#e8590c"/>
+  <rect x="271.9" y="349.2" width="4.4" height="0.8" rx="0" fill="#e8590c"/>
+  <rect x="277.5" y="349.2" width="4.4" height="0.8" rx="0" fill="#e8590c"/>
+  <rect x="283.1" y="349.2" width="4.4" height="0.8" rx="0" fill="#e8590c"/>
+  <rect x="288.7" y="349.3" width="4.4" height="0.7" rx="0" fill="#e8590c"/>
+  <rect x="294.4" y="349.3" width="4.4" height="0.7" rx="0" fill="#e8590c"/>
+  <rect x="300.0" y="349.3" width="4.4" height="0.7" rx="0" fill="#e8590c"/>
+  <rect x="305.6" y="349.3" width="4.4" height="0.7" rx="0" fill="#e8590c"/>
+  <rect x="311.2" y="349.4" width="4.4" height="0.6" rx="0" fill="#e8590c"/>
+  <rect x="316.9" y="349.4" width="4.4" height="0.6" rx="0" fill="#e8590c"/>
+  <rect x="322.5" y="349.4" width="4.4" height="0.6" rx="0" fill="#e8590c"/>
+  <rect x="328.1" y="349.4" width="4.4" height="0.6" rx="0" fill="#e8590c"/>
+  <rect x="333.7" y="349.4" width="4.4" height="0.6" rx="0" fill="#e8590c"/>
+  <rect x="339.4" y="349.5" width="4.4" height="0.5" rx="0" fill="#e8590c"/>
+  <rect x="345.0" y="349.5" width="4.4" height="0.5" rx="0" fill="#e8590c"/>
+  <rect x="350.6" y="349.5" width="4.4" height="0.5" rx="0" fill="#e8590c"/>
+  <rect x="356.2" y="349.5" width="4.4" height="0.5" rx="0" fill="#e8590c"/>
+  <rect x="361.9" y="349.5" width="4.4" height="0.5" rx="0" fill="#e8590c"/>
+  <rect x="367.5" y="349.5" width="4.4" height="0.5" rx="0" fill="#e8590c"/>
+  <rect x="373.1" y="349.5" width="4.4" height="0.5" rx="0" fill="#e8590c"/>
+  <rect x="378.7" y="349.6" width="4.4" height="0.4" rx="0" fill="#e8590c"/>
+  <rect x="384.4" y="349.6" width="4.4" height="0.4" rx="0" fill="#e8590c"/>
+  <rect x="390.0" y="349.6" width="4.4" height="0.4" rx="0" fill="#e8590c"/>
+  <rect x="395.6" y="349.6" width="4.4" height="0.4" rx="0" fill="#e8590c"/>
+  <rect x="401.2" y="349.6" width="4.4" height="0.4" rx="0" fill="#e8590c"/>
+  <rect x="406.9" y="349.6" width="4.4" height="0.4" rx="0" fill="#e8590c"/>
+  <rect x="412.5" y="349.6" width="4.4" height="0.4" rx="0" fill="#e8590c"/>
+  <rect x="418.1" y="349.6" width="4.4" height="0.4" rx="0" fill="#e8590c"/>
+  <rect x="423.7" y="349.6" width="4.4" height="0.4" rx="0" fill="#e8590c"/>
+  <rect x="429.4" y="349.6" width="4.4" height="0.4" rx="0" fill="#e8590c"/>
+  <rect x="435.0" y="349.7" width="4.4" height="0.3" rx="0" fill="#e8590c"/>
+  <line x1="500.0" y1="350.0" x2="860.0" y2="350.0" stroke="#adb5bd" stroke-width="1"/>
+  <text x="492.0" y="354.0" text-anchor="end" font-size="11" fill="#868e96">0</text>
+  <line x1="500.0" y1="301.9" x2="860.0" y2="301.9" stroke="#e9ecef" stroke-width="1"/>
+  <text x="492.0" y="305.9" text-anchor="end" font-size="11" fill="#868e96">0.25</text>
+  <line x1="500.0" y1="253.8" x2="860.0" y2="253.8" stroke="#e9ecef" stroke-width="1"/>
+  <text x="492.0" y="257.8" text-anchor="end" font-size="11" fill="#868e96">0.5</text>
+  <line x1="500.0" y1="205.8" x2="860.0" y2="205.8" stroke="#e9ecef" stroke-width="1"/>
+  <text x="492.0" y="209.8" text-anchor="end" font-size="11" fill="#868e96">0.75</text>
+  <line x1="500.0" y1="157.7" x2="860.0" y2="157.7" stroke="#e9ecef" stroke-width="1"/>
+  <text x="492.0" y="161.7" text-anchor="end" font-size="11" fill="#868e96">1</text>
+  <line x1="500.0" y1="109.6" x2="860.0" y2="109.6" stroke="#e9ecef" stroke-width="1"/>
+  <text x="492.0" y="113.6" text-anchor="end" font-size="11" fill="#868e96">1.25</text>
+  <line x1="505.6" y1="100.0" x2="505.6" y2="350.0" stroke="#e9ecef" stroke-width="1"/>
+  <text x="505.6" y="366.0" text-anchor="middle" font-size="11" fill="#868e96">1</text>
+  <line x1="590.0" y1="100.0" x2="590.0" y2="350.0" stroke="#e9ecef" stroke-width="1"/>
+  <text x="590.0" y="366.0" text-anchor="middle" font-size="11" fill="#868e96">16</text>
+  <line x1="680.0" y1="100.0" x2="680.0" y2="350.0" stroke="#e9ecef" stroke-width="1"/>
+  <text x="680.0" y="366.0" text-anchor="middle" font-size="11" fill="#868e96">32</text>
+  <line x1="770.0" y1="100.0" x2="770.0" y2="350.0" stroke="#e9ecef" stroke-width="1"/>
+  <text x="770.0" y="366.0" text-anchor="middle" font-size="11" fill="#868e96">48</text>
+  <line x1="860.0" y1="100.0" x2="860.0" y2="350.0" stroke="#e9ecef" stroke-width="1"/>
+  <text x="860.0" y="366.0" text-anchor="middle" font-size="11" fill="#868e96">64</text>
+  <text x="680.0" y="384.0" text-anchor="middle" font-size="12" fill="#495057">singular value number i</text>
+  <text x="500.0" y="92.0" text-anchor="start" font-size="12.5" fill="#212529" font-weight="600">after 5 Newton–Schulz rounds: what Muon steps along</text>
+  <rect x="500.6" y="118.8" width="4.4" height="231.2" rx="0" fill="#2f9e44"/>
+  <rect x="506.2" y="118.9" width="4.4" height="231.1" rx="0" fill="#2f9e44"/>
+  <rect x="511.9" y="119.4" width="4.4" height="230.6" rx="0" fill="#2f9e44"/>
+  <rect x="517.5" y="119.9" width="4.4" height="230.1" rx="0" fill="#2f9e44"/>
+  <rect x="523.1" y="120.6" width="4.4" height="229.4" rx="0" fill="#2f9e44"/>
+  <rect x="528.7" y="121.7" width="4.4" height="228.3" rx="0" fill="#2f9e44"/>
+  <rect x="534.4" y="122.3" width="4.4" height="227.7" rx="0" fill="#2f9e44"/>
+  <rect x="540.0" y="124.4" width="4.4" height="225.6" rx="0" fill="#2f9e44"/>
+  <rect x="545.6" y="124.7" width="4.4" height="225.3" rx="0" fill="#2f9e44"/>
+  <rect x="551.2" y="126.9" width="4.4" height="223.1" rx="0" fill="#2f9e44"/>
+  <rect x="556.9" y="128.8" width="4.4" height="221.2" rx="0" fill="#2f9e44"/>
+  <rect x="562.5" y="129.6" width="4.4" height="220.4" rx="0" fill="#2f9e44"/>
+  <rect x="568.1" y="132.2" width="4.4" height="217.8" rx="0" fill="#2f9e44"/>
+  <rect x="573.7" y="132.6" width="4.4" height="217.4" rx="0" fill="#2f9e44"/>
+  <rect x="579.4" y="133.8" width="4.4" height="216.2" rx="0" fill="#2f9e44"/>
+  <rect x="585.0" y="134.2" width="4.4" height="215.8" rx="0" fill="#2f9e44"/>
+  <rect x="590.6" y="135.8" width="4.4" height="214.2" rx="0" fill="#2f9e44"/>
+  <rect x="596.2" y="138.1" width="4.4" height="211.9" rx="0" fill="#2f9e44"/>
+  <rect x="601.9" y="139.1" width="4.4" height="210.9" rx="0" fill="#2f9e44"/>
+  <rect x="607.5" y="140.9" width="4.4" height="209.1" rx="0" fill="#2f9e44"/>
+  <rect x="613.1" y="142.5" width="4.4" height="207.5" rx="0" fill="#2f9e44"/>
+  <rect x="618.7" y="145.9" width="4.4" height="204.1" rx="0" fill="#2f9e44"/>
+  <rect x="624.4" y="146.0" width="4.4" height="204.0" rx="0" fill="#2f9e44"/>
+  <rect x="630.0" y="149.0" width="4.4" height="201.0" rx="0" fill="#2f9e44"/>
+  <rect x="635.6" y="149.5" width="4.4" height="200.5" rx="0" fill="#2f9e44"/>
+  <rect x="641.2" y="152.8" width="4.4" height="197.2" rx="0" fill="#2f9e44"/>
+  <rect x="646.9" y="153.0" width="4.4" height="197.0" rx="0" fill="#2f9e44"/>
+  <rect x="652.5" y="156.5" width="4.4" height="193.5" rx="0" fill="#2f9e44"/>
+  <rect x="658.1" y="158.5" width="4.4" height="191.5" rx="0" fill="#2f9e44"/>
+  <rect x="663.7" y="160.1" width="4.4" height="189.9" rx="0" fill="#2f9e44"/>
+  <rect x="669.4" y="163.6" width="4.4" height="186.4" rx="0" fill="#2f9e44"/>
+  <rect x="675.0" y="167.1" width="4.4" height="182.9" rx="0" fill="#2f9e44"/>
+  <rect x="680.6" y="168.0" width="4.4" height="182.0" rx="0" fill="#2f9e44"/>
+  <rect x="686.2" y="169.0" width="4.4" height="181.0" rx="0" fill="#2f9e44"/>
+  <rect x="691.9" y="169.4" width="4.4" height="180.6" rx="0" fill="#2f9e44"/>
+  <rect x="697.5" y="170.5" width="4.4" height="179.5" rx="0" fill="#2f9e44"/>
+  <rect x="703.1" y="170.5" width="4.4" height="179.5" rx="0" fill="#2f9e44"/>
+  <rect x="708.7" y="173.7" width="4.4" height="176.3" rx="0" fill="#2f9e44"/>
+  <rect x="714.4" y="173.9" width="4.4" height="176.1" rx="0" fill="#2f9e44"/>
+  <rect x="720.0" y="176.5" width="4.4" height="173.5" rx="0" fill="#2f9e44"/>
+  <rect x="725.6" y="177.3" width="4.4" height="172.7" rx="0" fill="#2f9e44"/>
+  <rect x="731.2" y="177.3" width="4.4" height="172.7" rx="0" fill="#2f9e44"/>
+  <rect x="736.9" y="180.4" width="4.4" height="169.6" rx="0" fill="#2f9e44"/>
+  <rect x="742.5" y="180.6" width="4.4" height="169.4" rx="0" fill="#2f9e44"/>
+  <rect x="748.1" y="183.8" width="4.4" height="166.2" rx="0" fill="#2f9e44"/>
+  <rect x="753.7" y="187.0" width="4.4" height="163.0" rx="0" fill="#2f9e44"/>
+  <rect x="759.4" y="187.8" width="4.4" height="162.2" rx="0" fill="#2f9e44"/>
+  <rect x="765.0" y="190.1" width="4.4" height="159.9" rx="0" fill="#2f9e44"/>
+  <rect x="770.6" y="191.9" width="4.4" height="158.1" rx="0" fill="#2f9e44"/>
+  <rect x="776.2" y="193.1" width="4.4" height="156.9" rx="0" fill="#2f9e44"/>
+  <rect x="781.9" y="196.1" width="4.4" height="153.9" rx="0" fill="#2f9e44"/>
+  <rect x="787.5" y="199.0" width="4.4" height="151.0" rx="0" fill="#2f9e44"/>
+  <rect x="793.1" y="199.6" width="4.4" height="150.4" rx="0" fill="#2f9e44"/>
+  <rect x="798.7" y="202.8" width="4.4" height="147.2" rx="0" fill="#2f9e44"/>
+  <rect x="804.4" y="202.8" width="4.4" height="147.2" rx="0" fill="#2f9e44"/>
+  <rect x="810.0" y="204.8" width="4.4" height="145.2" rx="0" fill="#2f9e44"/>
+  <rect x="815.6" y="206.7" width="4.4" height="143.3" rx="0" fill="#2f9e44"/>
+  <rect x="821.2" y="208.4" width="4.4" height="141.6" rx="0" fill="#2f9e44"/>
+  <rect x="826.9" y="211.8" width="4.4" height="138.2" rx="0" fill="#2f9e44"/>
+  <rect x="832.5" y="213.7" width="4.4" height="136.3" rx="0" fill="#2f9e44"/>
+  <rect x="838.1" y="216.4" width="4.4" height="133.6" rx="0" fill="#2f9e44"/>
+  <rect x="843.7" y="217.6" width="4.4" height="132.4" rx="0" fill="#2f9e44"/>
+  <rect x="849.4" y="218.0" width="4.4" height="132.0" rx="0" fill="#2f9e44"/>
+  <rect x="855.0" y="218.6" width="4.4" height="131.4" rx="0" fill="#2f9e44"/>
+  <polyline points="500.0,157.7 860.0,157.7" fill="none" stroke="#868e96" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 3"/>
+  <text x="20.0" y="406.0" text-anchor="start" font-size="12" fill="#868e96">Simulated in float64. Before: 0.91 down to 0.0018. After: 0.68 to 1.20.</text>
+</svg>

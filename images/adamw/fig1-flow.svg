@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">
+  <rect width="900" height="360" fill="#ffffff"/>
+  <text x="20" y="26" font-size="15" font-weight="600" fill="#212529">One AdamW step for one weight</text>
+  <text x="20" y="44" fill="#495057">The gradient feeds two running averages: one says which way, the other how big. Each is corrected for starting at 0,</text>
+  <text x="20" y="60" fill="#495057">their ratio is the step, and the decay is applied to the weight on its own, never through the averages.</text>
+  <rect x="20.0" y="155.0" width="120.0" height="64.0" rx="6" fill="#f8f9fa" stroke="#adb5bd"/>
+  <text x="80.0" y="177.0" text-anchor="middle" font-size="13" fill="#212529" font-weight="600">gradient g</text>
+  <text x="80.0" y="194.0" text-anchor="middle" font-size="12.5" fill="#495057">from the backward</text>
+  <text x="80.0" y="211.0" text-anchor="middle" font-size="12.5" fill="#495057">(this step only)</text>
+  <rect x="185.0" y="90.0" width="215.0" height="74.0" rx="6" fill="#dbe4ff" stroke="#748ffc"/>
+  <text x="292.5" y="112.0" text-anchor="middle" font-size="13" fill="#212529" font-weight="600">m: average gradient</text>
+  <text x="292.5" y="129.0" text-anchor="middle" font-size="12.5" fill="#495057">m = β₁·m + (1 − β₁)·g</text>
+  <text x="292.5" y="146.0" text-anchor="middle" font-size="12.5" fill="#1971c2">which way, on average</text>
+  <rect x="185.0" y="210.0" width="215.0" height="74.0" rx="6" fill="#ffe8cc" stroke="#ffa94d"/>
+  <text x="292.5" y="232.0" text-anchor="middle" font-size="13" fill="#212529" font-weight="600">v: average squared gradient</text>
+  <text x="292.5" y="249.0" text-anchor="middle" font-size="12.5" fill="#495057">v = β₂·v + (1 − β₂)·g²</text>
+  <text x="292.5" y="266.0" text-anchor="middle" font-size="12.5" fill="#e8590c">how big, typically</text>
+  <rect x="440.0" y="90.0" width="150.0" height="74.0" rx="6" fill="#dbe4ff" stroke="#748ffc"/>
+  <text x="515.0" y="112.0" text-anchor="middle" font-size="13" fill="#212529" font-weight="600">bias correction</text>
+  <text x="515.0" y="129.0" text-anchor="middle" font-size="12.5" fill="#495057">m̂ = m / (1 − β₁ᵗ)</text>
+  <text x="515.0" y="146.0" text-anchor="middle" font-size="12.5" fill="#495057">undo the start at 0</text>
+  <rect x="440.0" y="210.0" width="150.0" height="74.0" rx="6" fill="#ffe8cc" stroke="#ffa94d"/>
+  <text x="515.0" y="232.0" text-anchor="middle" font-size="13" fill="#212529" font-weight="600">bias correction</text>
+  <text x="515.0" y="249.0" text-anchor="middle" font-size="12.5" fill="#495057">v̂ = v / (1 − β₂ᵗ)</text>
+  <text x="515.0" y="266.0" text-anchor="middle" font-size="12.5" fill="#495057">undo the start at 0</text>
+  <rect x="630.0" y="150.0" width="125.0" height="74.0" rx="6" fill="#d3f9d8" stroke="#69db7c"/>
+  <text x="692.5" y="172.0" text-anchor="middle" font-size="13" fill="#212529" font-weight="600">the step</text>
+  <text x="692.5" y="189.0" text-anchor="middle" font-size="12.5" fill="#495057">η · m̂ / (√v̂ + ε)</text>
+  <text x="692.5" y="206.0" text-anchor="middle" font-size="12.5" fill="#2f9e44">≈ η when steady</text>
+  <rect x="790.0" y="150.0" width="95.0" height="74.0" rx="6" fill="#f8f9fa" stroke="#adb5bd"/>
+  <text x="837.5" y="172.0" text-anchor="middle" font-size="13" fill="#212529" font-weight="600">weight θ</text>
+  <text x="837.5" y="189.0" text-anchor="middle" font-size="12.5" fill="#495057">θ − decay</text>
+  <text x="837.5" y="206.0" text-anchor="middle" font-size="12.5" fill="#495057">− step</text>
+  <rect x="630.0" y="270.0" width="255.0" height="60.0" rx="6" fill="#e9ecef" stroke="#adb5bd"/>
+  <text x="757.5" y="292.0" text-anchor="middle" font-size="13" fill="#212529" font-weight="600">decoupled weight decay (AdamW)</text>
+  <text x="757.5" y="309.0" text-anchor="middle" font-size="12.5" fill="#495057">decay = η·λ·θ, the same for every weight</text>
+  <line x1="140.0" y1="180.0" x2="185.0" y2="127.0" stroke="#1971c2" stroke-width="1.5"/>
+  <polygon points="185.0,127.0 182.6,134.6 177.9,130.6" fill="#1971c2"/>
+  <line x1="140.0" y1="194.0" x2="185.0" y2="247.0" stroke="#e8590c" stroke-width="1.5"/>
+  <polygon points="185.0,247.0 177.9,243.4 182.6,239.4" fill="#e8590c"/>
+  <line x1="400.0" y1="127.0" x2="440.0" y2="127.0" stroke="#1971c2" stroke-width="1.5"/>
+  <polygon points="440.0,127.0 432.6,130.1 432.6,123.9" fill="#1971c2"/>
+  <line x1="400.0" y1="247.0" x2="440.0" y2="247.0" stroke="#e8590c" stroke-width="1.5"/>
+  <polygon points="440.0,247.0 432.6,250.1 432.6,243.9" fill="#e8590c"/>
+  <line x1="590.0" y1="127.0" x2="630.0" y2="175.0" stroke="#1971c2" stroke-width="1.5"/>
+  <polygon points="630.0,175.0 622.9,171.3 627.7,167.3" fill="#1971c2"/>
+  <line x1="590.0" y1="247.0" x2="630.0" y2="200.0" stroke="#e8590c" stroke-width="1.5"/>
+  <polygon points="630.0,200.0 627.6,207.6 622.9,203.6" fill="#e8590c"/>
+  <line x1="755.0" y1="187.0" x2="790.0" y2="187.0" stroke="#2f9e44" stroke-width="1.5"/>
+  <polygon points="790.0,187.0 782.6,190.1 782.6,183.9" fill="#2f9e44"/>
+  <line x1="837.0" y1="270.0" x2="837.0" y2="224.0" stroke="#868e96" stroke-width="1.5"/>
+  <polygon points="837.0,224.0 840.1,231.4 833.9,231.4" fill="#868e96"/>
+  <text x="20.0" y="345.0" text-anchor="start" font-size="12" fill="#868e96">State kept between steps: m and v, two numbers per weight. Everything else is recomputed each step.</text>
+</svg>

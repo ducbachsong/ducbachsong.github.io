@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 542" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">
+  <rect width="900" height="542" fill="#ffffff"/>
+  <text x="20" y="26" font-size="15" font-weight="600" fill="#212529">A long valley: curvature 1 along x, 25 along y (condition number κ = 25), 40 steps from the same start</text>
+  <text x="20" y="44" fill="#495057">One step size has to stay under 2/25 for the steep y direction, so along the flat x direction each step covers little.</text>
+  <text x="20" y="60" fill="#495057">Momentum adds up the steady pull along x and cancels the back-and-forth along y.</text>
+  <text x="60.0" y="96.0" text-anchor="start" font-size="12.5" fill="#212529" font-weight="600">Gradient descent, best η = 2/(1 + 25) = 0.077</text>
+  <ellipse cx="460.0" cy="186.5" rx="36.4" ry="7.3" fill="none" stroke="#e9ecef" stroke-width="1.2"/>
+  <ellipse cx="460.0" cy="186.5" rx="72.7" ry="14.5" fill="none" stroke="#e9ecef" stroke-width="1.2"/>
+  <ellipse cx="460.0" cy="186.5" rx="145.5" ry="29.1" fill="none" stroke="#e9ecef" stroke-width="1.2"/>
+  <ellipse cx="460.0" cy="186.5" rx="230.0" ry="46.0" fill="none" stroke="#e9ecef" stroke-width="1.2"/>
+  <ellipse cx="460.0" cy="186.5" rx="325.2" ry="65.0" fill="none" stroke="#e9ecef" stroke-width="1.2"/>
+  <ellipse cx="460.0" cy="186.5" rx="398.3" ry="79.7" fill="none" stroke="#e9ecef" stroke-width="1.2"/>
+  <line x1="60.0" y1="186.5" x2="860.0" y2="186.5" stroke="#e9ecef" stroke-width="1"/>
+  <circle cx="460.0" cy="186.5" r="4" fill="#212529"/>
+  <polyline points="96.4,150.2 124.3,220.1 150.2,155.6 174.0,215.1 196.0,160.1 216.3,210.9 235.0,164.0 252.3,207.3 268.3,167.4 283.1,204.2 296.7,170.2 309.2,201.6 320.8,172.6 331.5,199.4 341.4,174.7 350.5,197.5 359.0,176.4 366.7,195.9 373.9,177.9 380.5,194.5 386.6,179.2 392.3,193.3 397.5,180.3 402.3,192.3 406.7,181.2 410.8,191.5 414.6,182.0 418.1,190.7 421.3,182.7 424.3,190.1 427.1,183.2 429.6,189.6 431.9,183.7 434.1,189.1 436.1,184.1 437.9,188.7 439.6,184.5 441.2,188.4 442.6,184.8 444.0,188.1 445.2,185.1" fill="none" stroke="#e8590c" stroke-width="1.6" stroke-linejoin="round"/>
+  <circle cx="96.4" cy="150.2" r="2.5" fill="#e8590c"/>
+  <circle cx="124.3" cy="220.1" r="2.5" fill="#e8590c"/>
+  <circle cx="150.2" cy="155.6" r="2.5" fill="#e8590c"/>
+  <circle cx="174.0" cy="215.1" r="2.5" fill="#e8590c"/>
+  <circle cx="196.0" cy="160.1" r="2.5" fill="#e8590c"/>
+  <circle cx="216.3" cy="210.9" r="2.5" fill="#e8590c"/>
+  <circle cx="235.0" cy="164.0" r="2.5" fill="#e8590c"/>
+  <circle cx="252.3" cy="207.3" r="2.5" fill="#e8590c"/>
+  <circle cx="268.3" cy="167.4" r="2.5" fill="#e8590c"/>
+  <circle cx="283.1" cy="204.2" r="2.5" fill="#e8590c"/>
+  <circle cx="296.7" cy="170.2" r="2.5" fill="#e8590c"/>
+  <circle cx="309.2" cy="201.6" r="2.5" fill="#e8590c"/>
+  <circle cx="320.8" cy="172.6" r="2.5" fill="#e8590c"/>
+  <circle cx="331.5" cy="199.4" r="2.5" fill="#e8590c"/>
+  <circle cx="341.4" cy="174.7" r="2.5" fill="#e8590c"/>
+  <circle cx="350.5" cy="197.5" r="2.5" fill="#e8590c"/>
+  <circle cx="359.0" cy="176.4" r="2.5" fill="#e8590c"/>
+  <circle cx="366.7" cy="195.9" r="2.5" fill="#e8590c"/>
+  <circle cx="373.9" cy="177.9" r="2.5" fill="#e8590c"/>
+  <circle cx="380.5" cy="194.5" r="2.5" fill="#e8590c"/>
+  <circle cx="386.6" cy="179.2" r="2.5" fill="#e8590c"/>
+  <circle cx="392.3" cy="193.3" r="2.5" fill="#e8590c"/>
+  <circle cx="397.5" cy="180.3" r="2.5" fill="#e8590c"/>
+  <circle cx="402.3" cy="192.3" r="2.5" fill="#e8590c"/>
+  <circle cx="406.7" cy="181.2" r="2.5" fill="#e8590c"/>
+  <circle cx="410.8" cy="191.5" r="2.5" fill="#e8590c"/>
+  <circle cx="414.6" cy="182.0" r="2.5" fill="#e8590c"/>
+  <circle cx="418.1" cy="190.7" r="2.5" fill="#e8590c"/>
+  <circle cx="421.3" cy="182.7" r="2.5" fill="#e8590c"/>
+  <circle cx="424.3" cy="190.1" r="2.5" fill="#e8590c"/>
+  <circle cx="427.1" cy="183.2" r="2.5" fill="#e8590c"/>
+  <circle cx="429.6" cy="189.6" r="2.5" fill="#e8590c"/>
+  <circle cx="431.9" cy="183.7" r="2.5" fill="#e8590c"/>
+  <circle cx="434.1" cy="189.1" r="2.5" fill="#e8590c"/>
+  <circle cx="436.1" cy="184.1" r="2.5" fill="#e8590c"/>
+  <circle cx="437.9" cy="188.7" r="2.5" fill="#e8590c"/>
+  <circle cx="439.6" cy="184.5" r="2.5" fill="#e8590c"/>
+  <circle cx="441.2" cy="188.4" r="2.5" fill="#e8590c"/>
+  <circle cx="442.6" cy="184.8" r="2.5" fill="#e8590c"/>
+  <circle cx="444.0" cy="188.1" r="2.5" fill="#e8590c"/>
+  <circle cx="445.2" cy="185.1" r="2.5" fill="#e8590c"/>
+  <circle cx="96.4" cy="150.2" r="4.5" fill="#212529"/>
+  <text x="88.4" y="154.2" text-anchor="end" font-size="12" fill="#212529">start</text>
+  <text x="860.0" y="96.0" text-anchor="end" font-size="12" fill="#e8590c">distance to the minimum after 40 steps: 0.41 (from 10.0)</text>
+  <text x="60.0" y="302.1" text-anchor="start" font-size="12.5" fill="#212529" font-weight="600">Heavy ball, best η = 0.111 and μ = 0.444</text>
+  <ellipse cx="460.0" cy="392.6" rx="36.4" ry="7.3" fill="none" stroke="#e9ecef" stroke-width="1.2"/>
+  <ellipse cx="460.0" cy="392.6" rx="72.7" ry="14.5" fill="none" stroke="#e9ecef" stroke-width="1.2"/>
+  <ellipse cx="460.0" cy="392.6" rx="145.5" ry="29.1" fill="none" stroke="#e9ecef" stroke-width="1.2"/>
+  <ellipse cx="460.0" cy="392.6" rx="230.0" ry="46.0" fill="none" stroke="#e9ecef" stroke-width="1.2"/>
+  <ellipse cx="460.0" cy="392.6" rx="325.2" ry="65.0" fill="none" stroke="#e9ecef" stroke-width="1.2"/>
+  <ellipse cx="460.0" cy="392.6" rx="398.3" ry="79.7" fill="none" stroke="#e9ecef" stroke-width="1.2"/>
+  <line x1="60.0" y1="392.6" x2="860.0" y2="392.6" stroke="#e9ecef" stroke-width="1"/>
+  <circle cx="460.0" cy="392.6" r="4" fill="#212529"/>
+  <polyline points="96.4,356.3 136.8,457.3 190.6,322.6 244.5,457.3 292.4,337.5 332.3,437.3 364.2,357.5 389.1,419.6 408.0,372.3 422.2,407.8 432.7,381.5 440.4,400.7 446.0,386.7 450.0,396.9 452.9,389.6 455.0,394.8 456.5,391.1 457.5,393.7 458.3,391.9 458.8,393.2 459.2,392.2 459.4,392.9 459.6,392.4 459.7,392.7 459.8,392.5 459.9,392.7 459.9,392.6 459.9,392.6 460.0,392.6 460.0,392.6 460.0,392.6 460.0,392.6 460.0,392.6 460.0,392.6 460.0,392.6 460.0,392.6 460.0,392.6 460.0,392.6 460.0,392.6 460.0,392.6 460.0,392.6" fill="none" stroke="#1971c2" stroke-width="1.6" stroke-linejoin="round"/>
+  <circle cx="96.4" cy="356.3" r="2.5" fill="#1971c2"/>
+  <circle cx="136.8" cy="457.3" r="2.5" fill="#1971c2"/>
+  <circle cx="190.6" cy="322.6" r="2.5" fill="#1971c2"/>
+  <circle cx="244.5" cy="457.3" r="2.5" fill="#1971c2"/>
+  <circle cx="292.4" cy="337.5" r="2.5" fill="#1971c2"/>
+  <circle cx="332.3" cy="437.3" r="2.5" fill="#1971c2"/>
+  <circle cx="364.2" cy="357.5" r="2.5" fill="#1971c2"/>
+  <circle cx="389.1" cy="419.6" r="2.5" fill="#1971c2"/>
+  <circle cx="408.0" cy="372.3" r="2.5" fill="#1971c2"/>
+  <circle cx="422.2" cy="407.8" r="2.5" fill="#1971c2"/>
+  <circle cx="432.7" cy="381.5" r="2.5" fill="#1971c2"/>
+  <circle cx="440.4" cy="400.7" r="2.5" fill="#1971c2"/>
+  <circle cx="446.0" cy="386.7" r="2.5" fill="#1971c2"/>
+  <circle cx="450.0" cy="396.9" r="2.5" fill="#1971c2"/>
+  <circle cx="452.9" cy="389.6" r="2.5" fill="#1971c2"/>
+  <circle cx="455.0" cy="394.8" r="2.5" fill="#1971c2"/>
+  <circle cx="456.5" cy="391.1" r="2.5" fill="#1971c2"/>
+  <circle cx="457.5" cy="393.7" r="2.5" fill="#1971c2"/>
+  <circle cx="458.3" cy="391.9" r="2.5" fill="#1971c2"/>
+  <circle cx="458.8" cy="393.2" r="2.5" fill="#1971c2"/>
+  <circle cx="459.2" cy="392.2" r="2.5" fill="#1971c2"/>
+  <circle cx="459.4" cy="392.9" r="2.5" fill="#1971c2"/>
+  <circle cx="459.6" cy="392.4" r="2.5" fill="#1971c2"/>
+  <circle cx="459.7" cy="392.7" r="2.5" fill="#1971c2"/>
+  <circle cx="459.8" cy="392.5" r="2.5" fill="#1971c2"/>
+  <circle cx="459.9" cy="392.7" r="2.5" fill="#1971c2"/>
+  <circle cx="459.9" cy="392.6" r="2.5" fill="#1971c2"/>
+  <circle cx="459.9" cy="392.6" r="2.5" fill="#1971c2"/>
+  <circle cx="460.0" cy="392.6" r="2.5" fill="#1971c2"/>
+  <circle cx="460.0" cy="392.6" r="2.5" fill="#1971c2"/>
+  <circle cx="460.0" cy="392.6" r="2.5" fill="#1971c2"/>
+  <circle cx="460.0" cy="392.6" r="2.5" fill="#1971c2"/>
+  <circle cx="460.0" cy="392.6" r="2.5" fill="#1971c2"/>
+  <circle cx="460.0" cy="392.6" r="2.5" fill="#1971c2"/>
+  <circle cx="460.0" cy="392.6" r="2.5" fill="#1971c2"/>
+  <circle cx="460.0" cy="392.6" r="2.5" fill="#1971c2"/>
+  <circle cx="460.0" cy="392.6" r="2.5" fill="#1971c2"/>
+  <circle cx="460.0" cy="392.6" r="2.5" fill="#1971c2"/>
+  <circle cx="460.0" cy="392.6" r="2.5" fill="#1971c2"/>
+  <circle cx="460.0" cy="392.6" r="2.5" fill="#1971c2"/>
+  <circle cx="460.0" cy="392.6" r="2.5" fill="#1971c2"/>
+  <circle cx="96.4" cy="356.3" r="4.5" fill="#212529"/>
+  <text x="88.4" y="360.3" text-anchor="end" font-size="12" fill="#212529">start</text>
+  <text x="860.0" y="302.1" text-anchor="end" font-size="12" fill="#1971c2">distance to the minimum after 40 steps: 1.4e-05 (from 10.0)</text>
+  <text x="20.0" y="528.0" text-anchor="start" font-size="12" fill="#868e96">Contours of the loss ½(x² + 25y²), drawn to scale. Worked out from the formulas, not measured.</text>
+</svg>
