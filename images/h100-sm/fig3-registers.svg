@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#495057"/></marker><marker id="ar-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2a78d6"/></marker><marker id="ar-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#eb6834"/></marker><marker id="ar-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ae3ec9"/></marker><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#f8f9fa"/><line x1="0" y1="0" x2="0" y2="7" stroke="#ced4da" stroke-width="3"/></pattern></defs>
+<rect width="920" height="380" fill="#ffffff"/>
+<text x="20" y="26" font-size="15" font-weight="600" fill="#212529">Registers decide how many warps an SM can hold</text>
+<text x="20" y="44" fill="#495057">65,536 registers an SM, 64 warps at most. Warps that fit = 65,536 / (32 × registers a thread), before the hardware's allocation steps.</text>
+<line x1="110" y1="296.0" x2="870" y2="296.0" stroke="#e9ecef" stroke-width="1"/>
+<text x="102" y="300.0" font-size="10" fill="#868e96" text-anchor="end" >0</text>
+<line x1="110" y1="246.0" x2="870" y2="246.0" stroke="#e9ecef" stroke-width="1"/>
+<text x="102" y="250.0" font-size="10" fill="#868e96" text-anchor="end" >16</text>
+<line x1="110" y1="196.0" x2="870" y2="196.0" stroke="#e9ecef" stroke-width="1"/>
+<text x="102" y="200.0" font-size="10" fill="#868e96" text-anchor="end" >32</text>
+<line x1="110" y1="146.0" x2="870" y2="146.0" stroke="#e9ecef" stroke-width="1"/>
+<text x="102" y="150.0" font-size="10" fill="#868e96" text-anchor="end" >48</text>
+<line x1="110" y1="96.0" x2="870" y2="96.0" stroke="#e9ecef" stroke-width="1"/>
+<text x="102" y="100.0" font-size="10" fill="#868e96" text-anchor="end" >64</text>
+<text x="20" y="78" font-size="10" fill="#868e96" text-anchor="start" >warps an SM can hold</text>
+<rect x="142.57142857142856" y="96.0" width="43.42857142857143" height="200.0" fill="#2a78d6" stroke="none" stroke-width="1" rx="2"/>
+<text x="164.28571428571428" y="90.0" font-size="12" fill="#212529" text-anchor="middle" font-weight="600" >64</text>
+<text x="164.28571428571428" y="312" font-size="12" fill="#212529" text-anchor="middle" >32</text>
+<rect x="251.1428571428571" y="136.625" width="43.42857142857143" height="159.375" fill="#2a78d6" stroke="none" stroke-width="1" rx="2"/>
+<text x="272.85714285714283" y="130.625" font-size="12" fill="#212529" text-anchor="middle" font-weight="600" >51</text>
+<text x="272.85714285714283" y="312" font-size="12" fill="#212529" text-anchor="middle" >40</text>
+<rect x="359.71428571428567" y="196.0" width="43.42857142857143" height="100.0" fill="#2a78d6" stroke="none" stroke-width="1" rx="2"/>
+<text x="381.4285714285714" y="190.0" font-size="12" fill="#212529" text-anchor="middle" font-weight="600" >32</text>
+<text x="381.4285714285714" y="312" font-size="12" fill="#212529" text-anchor="middle" >64</text>
+<rect x="468.2857142857143" y="230.375" width="43.42857142857143" height="65.625" fill="#2a78d6" stroke="none" stroke-width="1" rx="2"/>
+<text x="490.0" y="224.375" font-size="12" fill="#212529" text-anchor="middle" font-weight="600" >21</text>
+<text x="490.0" y="312" font-size="12" fill="#212529" text-anchor="middle" >96</text>
+<rect x="576.8571428571428" y="246.0" width="43.42857142857143" height="50.0" fill="#2a78d6" stroke="none" stroke-width="1" rx="2"/>
+<text x="598.5714285714284" y="240.0" font-size="12" fill="#212529" text-anchor="middle" font-weight="600" >16</text>
+<text x="598.5714285714284" y="312" font-size="12" fill="#212529" text-anchor="middle" >128</text>
+<rect x="685.4285714285714" y="258.5" width="43.42857142857143" height="37.5" fill="#2a78d6" stroke="none" stroke-width="1" rx="2"/>
+<text x="707.1428571428571" y="252.5" font-size="12" fill="#212529" text-anchor="middle" font-weight="600" >12</text>
+<text x="707.1428571428571" y="312" font-size="12" fill="#212529" text-anchor="middle" >168</text>
+<rect x="794.0" y="271.0" width="43.42857142857143" height="25.0" fill="#2a78d6" stroke="none" stroke-width="1" rx="2"/>
+<text x="815.7142857142857" y="265.0" font-size="12" fill="#212529" text-anchor="middle" font-weight="600" >8</text>
+<text x="815.7142857142857" y="312" font-size="12" fill="#212529" text-anchor="middle" >255</text>
+<line x1="110" y1="296" x2="870" y2="296" stroke="#868e96" stroke-width="1"/>
+<text x="490.0" y="330" font-size="11" fill="#495057" text-anchor="middle" >registers a thread (255 is the most a thread can have)</text>
+<text x="20" y="344" font-size="12" fill="#495057" text-anchor="start" >My arithmetic from the whitepaper's limits, with registers rounded up to a multiple of 8 a thread. The real count also steps with the block size.</text>
+</svg>

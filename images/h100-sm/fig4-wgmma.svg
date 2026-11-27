@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#495057"/></marker><marker id="ar-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2a78d6"/></marker><marker id="ar-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#eb6834"/></marker><marker id="ar-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ae3ec9"/></marker><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#f8f9fa"/><line x1="0" y1="0" x2="0" y2="7" stroke="#ced4da" stroke-width="3"/></pattern></defs>
+<rect width="920" height="420" fill="#ffffff"/>
+<text x="20" y="26" font-size="15" font-weight="600" fill="#212529">A tensor core instruction needs enough work: WGMMA m64nNk16 as N shrinks</text>
+<text x="20" y="44" fill="#495057">Throughput in TFLOPS, FP16 in, FP32 sums, inputs all 0 (so the 350 W limit never lowers the clock). Luo et al., H800 PCIe; its peak is 756.5 TFLOPS.</text>
+<line x1="90" y1="314.0" x2="870" y2="314.0" stroke="#e9ecef" stroke-width="1"/>
+<text x="82" y="318.0" font-size="10" fill="#868e96" text-anchor="end" >0</text>
+<line x1="90" y1="256.5" x2="870" y2="256.5" stroke="#e9ecef" stroke-width="1"/>
+<text x="82" y="260.5" font-size="10" fill="#868e96" text-anchor="end" >200</text>
+<line x1="90" y1="199.0" x2="870" y2="199.0" stroke="#e9ecef" stroke-width="1"/>
+<text x="82" y="203.0" font-size="10" fill="#868e96" text-anchor="end" >400</text>
+<line x1="90" y1="141.5" x2="870" y2="141.5" stroke="#e9ecef" stroke-width="1"/>
+<text x="82" y="145.5" font-size="10" fill="#868e96" text-anchor="end" >600</text>
+<line x1="90" y1="84.0" x2="870" y2="84.0" stroke="#e9ecef" stroke-width="1"/>
+<text x="82" y="88.0" font-size="10" fill="#868e96" text-anchor="end" >800</text>
+<line x1="90" y1="96.50625" x2="870" y2="96.50625" stroke="#495057" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="870" y="90.50625" font-size="11" fill="#495057" text-anchor="end" >peak 756.5</text>
+<rect x="120.0" y="104.55625" width="34" height="209.44375" fill="#2a78d6" stroke="none" stroke-width="1" rx="2"/>
+<rect x="156.0" y="103.57875000000001" width="34" height="210.42125" fill="#eb6834" stroke="none" stroke-width="1" rx="2"/>
+<text x="155.0" y="332" font-size="12" fill="#212529" text-anchor="middle" >N = 256</text>
+<rect x="250.0" y="104.55625" width="34" height="209.44375" fill="#2a78d6" stroke="none" stroke-width="1" rx="2"/>
+<rect x="286.0" y="105.44749999999999" width="34" height="208.5525" fill="#eb6834" stroke="none" stroke-width="1" rx="2"/>
+<text x="285.0" y="332" font-size="12" fill="#212529" text-anchor="middle" >N = 128</text>
+<rect x="380.0" y="107.11500000000001" width="34" height="206.885" fill="#2a78d6" stroke="none" stroke-width="1" rx="2"/>
+<rect x="416.0" y="107.08625" width="34" height="206.91375" fill="#eb6834" stroke="none" stroke-width="1" rx="2"/>
+<text x="415.0" y="332" font-size="12" fill="#212529" text-anchor="middle" >N = 64</text>
+<rect x="510.0" y="176.77625" width="34" height="137.22375" fill="#2a78d6" stroke="none" stroke-width="1" rx="2"/>
+<rect x="546.0" y="109.78875" width="34" height="204.21125" fill="#eb6834" stroke="none" stroke-width="1" rx="2"/>
+<text x="545.0" y="332" font-size="12" fill="#212529" text-anchor="middle" >N = 32</text>
+<rect x="640.0" y="231.4875" width="34" height="82.5125" fill="#2a78d6" stroke="none" stroke-width="1" rx="2"/>
+<rect x="676.0" y="189.16750000000002" width="34" height="124.8325" fill="#eb6834" stroke="none" stroke-width="1" rx="2"/>
+<text x="675.0" y="332" font-size="12" fill="#212529" text-anchor="middle" >N = 16</text>
+<rect x="770.0" y="268.5175" width="34" height="45.4825" fill="#2a78d6" stroke="none" stroke-width="1" rx="2"/>
+<rect x="806.0" y="251.69875" width="34" height="62.30125" fill="#eb6834" stroke="none" stroke-width="1" rx="2"/>
+<text x="805.0" y="332" font-size="12" fill="#212529" text-anchor="middle" >N = 8</text>
+<line x1="90" y1="314" x2="870" y2="314" stroke="#868e96" stroke-width="1"/>
+<rect x="90" y="56" width="12" height="12" fill="#2a78d6" stroke="none" stroke-width="1" />
+<text x="108" y="66" font-size="11" fill="#212529" text-anchor="start" >SS: A and B both read from shared memory</text>
+<rect x="390" y="56" width="12" height="12" fill="#eb6834" stroke="none" stroke-width="1" />
+<text x="408" y="66" font-size="11" fill="#212529" text-anchor="start" >RS: A from registers, B from shared memory</text>
+<text x="20" y="356" font-size="12" fill="#495057" text-anchor="start" >Each step to the right halves one instruction's work. Both forms stay near the peak down to N = 64; below it, SS falls first:</text>
+<text x="20" y="372" font-size="12" fill="#495057" text-anchor="start" >the instruction is too short to hide its reads of shared memory (Luo et al.'s explanation). TFLOPS values from their Table 9.</text>
+</svg>

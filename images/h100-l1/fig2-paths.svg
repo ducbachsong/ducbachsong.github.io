@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#495057"/></marker><marker id="ar-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2a78d6"/></marker><marker id="ar-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#eb6834"/></marker><marker id="ar-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ae3ec9"/></marker><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#f8f9fa"/><line x1="0" y1="0" x2="0" y2="7" stroke="#ced4da" stroke-width="3"/></pattern></defs>
+<rect width="920" height="520" fill="#ffffff"/>
+<text x="20" y="26" font-size="15" font-weight="600" fill="#212529">The roads through one SM's 256 KB</text>
+<text x="20" y="44" fill="#495057">Who reads and writes the block, and which part they use. Sources under each road.</text>
+<rect x="250" y="250" width="420" height="120" fill="#f8f9fa" stroke="#495057" stroke-width="1.5" />
+<text x="460" y="390" font-size="12" fill="#212529" text-anchor="middle" font-weight="600" >256 KB: one block of SRAM</text>
+<rect x="262" y="282" width="190" height="76" fill="#d0ebff" stroke="#2a78d6" stroke-width="1" />
+<text x="357" y="312" font-size="12" fill="#212529" text-anchor="middle" font-weight="600" >L1 data cache</text>
+<text x="357" y="330" font-size="11" fill="#212529" text-anchor="middle" >+ texture cache</text>
+<text x="357" y="346" font-size="10" fill="#495057" text-anchor="middle" >tags, lines, eviction</text>
+<rect x="468" y="282" width="190" height="76" fill="#ffd8a8" stroke="#eb6834" stroke-width="1" />
+<text x="563" y="312" font-size="12" fill="#212529" text-anchor="middle" font-weight="600" >shared memory</text>
+<text x="563" y="330" font-size="11" fill="#212529" text-anchor="middle" >32 banks of 4 bytes</text>
+<text x="563" y="346" font-size="10" fill="#495057" text-anchor="middle" >no tags: addressed directly</text>
+<rect x="330" y="60" width="260" height="40" fill="#fff4e6" stroke="#495057" stroke-width="1" />
+<text x="460" y="85" font-size="12" fill="#212529" text-anchor="middle" font-weight="600" >the SM's threads (4 partitions)</text>
+<line x1="357" y1="102" x2="357" y2="280" stroke="#2a78d6" stroke-width="1.8" marker-end="url(#ar-b)"/>
+<text x="350" y="160" font-size="11" fill="#212529" text-anchor="end" font-family="Consolas, Menlo, monospace" >ld.global (ld.ca: L1 and L2)</text>
+<text x="350" y="176" font-size="11" fill="#212529" text-anchor="end" font-family="Consolas, Menlo, monospace" >ld.global.nc: read-only path</text>
+<text x="350" y="192" font-size="10" fill="#868e96" text-anchor="end" >PTX</text>
+<line x1="563" y1="102" x2="563" y2="280" stroke="#eb6834" stroke-width="1.8" marker-end="url(#ar-o)"/>
+<text x="571" y="160" font-size="11" fill="#212529" text-anchor="start" font-family="Consolas, Menlo, monospace" >ld.shared / st.shared</text>
+<text x="571" y="176" font-size="11" fill="#212529" text-anchor="start" >wgmma reads A and B from here</text>
+<text x="571" y="192" font-size="10" fill="#868e96" text-anchor="start" >PTX, Luo et al.</text>
+<path d="M 440 102 L 440 230 L 520 230 L 520 280" stroke="#2f9e44" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>
+<text x="446" y="216" font-size="10" fill="#2f9e44" text-anchor="start" >cp.async: through L1</text>
+<rect x="250" y="440" width="420" height="30" fill="#d0ebff" stroke="#495057" stroke-width="1" />
+<text x="460" y="460" font-size="12" fill="#212529" text-anchor="middle" >L2 (50 MB, shared by every SM)</text>
+<line x1="357" y1="372" x2="357" y2="438" stroke="#2a78d6" stroke-width="1.8" marker-end="url(#ar-b)"/>
+<line x1="330" y1="438" x2="330" y2="372" stroke="#2a78d6" stroke-width="1.8" marker-end="url(#ar-b)"/>
+<text x="320" y="412" font-size="10" fill="#495057" text-anchor="end" >misses</text>
+<path d="M 200 455 L 248 455" stroke="#495057" stroke-width="1.4" fill="none"/>
+<text x="195" y="452" font-size="11" fill="#212529" text-anchor="end" font-family="Consolas, Menlo, monospace" >ld.cg skips L1,</text>
+<text x="195" y="467" font-size="11" fill="#212529" text-anchor="end" >goes straight to L2</text>
+<rect x="700" y="300" width="180" height="50" fill="#b2f2bb" stroke="#2f9e44" stroke-width="1" />
+<text x="790" y="322" font-size="12" fill="#212529" text-anchor="middle" font-weight="600" >TMA unit</text>
+<text x="790" y="338" font-size="11" fill="#212529" text-anchor="middle" >L2 → shared, no L1</text>
+<line x1="700" y1="325" x2="660" y2="325" stroke="#2f9e44" stroke-width="1.8" marker-end="url(#ar)"/>
+<path d="M 790 352 L 790 455 L 672 455" stroke="#2f9e44" stroke-width="1.4" fill="none" stroke-dasharray="4 3"/>
+<rect x="700" y="200" width="180" height="50" fill="#f3d9fa" stroke="#ae3ec9" stroke-width="1" />
+<text x="790" y="222" font-size="11" fill="#212529" text-anchor="middle" font-weight="600" >other SMs of the cluster</text>
+<text x="790" y="238" font-size="11" fill="#212529" text-anchor="middle" >loads, stores, atomics</text>
+<path d="M 700 225 L 640 225 L 640 280" stroke="#ae3ec9" stroke-width="1.8" fill="none" marker-end="url(#ar-v)"/>
+<rect x="20" y="250" width="210" height="120" fill="#ffffff" stroke="#ced4da" stroke-width="1" />
+<text x="30" y="270" font-size="11" fill="#495057" text-anchor="start" >L1 is not coherent with other</text>
+<text x="30" y="285" font-size="11" fill="#495057" text-anchor="start" >SMs' L1s (PTX). For non-graphics</text>
+<text x="30" y="300" font-size="11" fill="#495057" text-anchor="start" >code, the texture path brings</text>
+<text x="30" y="315" font-size="11" fill="#495057" text-anchor="start" >"no performance advantage"</text>
+<text x="30" y="330" font-size="11" fill="#495057" text-anchor="start" >on any current GPU (CUDA guide).</text>
+<text x="30" y="345" font-size="11" fill="#495057" text-anchor="start" >The L1 also gathers a warp's</text>
+<text x="30" y="360" font-size="11" fill="#495057" text-anchor="start" >accesses (Hopper tuning guide).</text>
+<text x="20" y="496" font-size="12" fill="#495057" text-anchor="start" >cp.async (LDGSTS) goes through the L1/texture pipe, each thread filling its own bytes (Bose et al.); TMA skips L1 (Luo et al., Bose et al.).</text>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#495057"/></marker><marker id="ar-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2a78d6"/></marker><marker id="ar-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#eb6834"/></marker><marker id="ar-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ae3ec9"/></marker><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#f8f9fa"/><line x1="0" y1="0" x2="0" y2="7" stroke="#ced4da" stroke-width="3"/></pattern></defs>
+<rect width="920" height="430" fill="#ffffff"/>
+<text x="20" y="26" font-size="15" font-weight="600" fill="#212529">Two halves of L2: near and far are not the same distance</text>
+<text x="20" y="44" fill="#495057">Read latency from one SM, measured with a pointer chase by Luo et al. on an H800 PCIe (same die), in cycles at up to 1,755 MHz.</text>
+<rect x="60" y="70" width="330" height="60" fill="#fff4e6" stroke="#495057" stroke-width="1" />
+<text x="225" y="92" font-size="12" fill="#212529" text-anchor="middle" font-weight="600" >GPCs wired to half A</text>
+<rect x="80" y="100" width="44" height="22" fill="#ffc078" stroke="#2a78d6" stroke-width="2" />
+<text x="102" y="115" font-size="11" fill="#212529" text-anchor="middle" >SM</text>
+<rect x="530" y="70" width="330" height="60" fill="#fff4e6" stroke="#495057" stroke-width="1" />
+<text x="695" y="92" font-size="12" fill="#212529" text-anchor="middle" font-weight="600" >GPCs wired to half B</text>
+<rect x="60" y="180" width="330" height="60" fill="#d0ebff" stroke="#495057" stroke-width="1" />
+<text x="225" y="215" font-size="12" fill="#212529" text-anchor="middle" font-weight="600" >L2, half A (25 MB)</text>
+<rect x="530" y="180" width="330" height="60" fill="#d0ebff" stroke="#495057" stroke-width="1" />
+<text x="695" y="215" font-size="12" fill="#212529" text-anchor="middle" font-weight="600" >L2, half B (25 MB)</text>
+<line x1="390" y1="200" x2="530" y2="200" stroke="#495057" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="530" y1="222" x2="390" y2="222" stroke="#495057" stroke-width="2" marker-end="url(#ar)"/>
+<text x="460" y="192" font-size="10" fill="#495057" text-anchor="middle" >link between halves</text>
+<rect x="60" y="300" width="330" height="44" fill="#f1f3f5" stroke="#868e96" stroke-width="1" />
+<text x="225" y="327" font-size="12" fill="#212529" text-anchor="middle" >HBM behind half A</text>
+<rect x="530" y="300" width="330" height="44" fill="#f1f3f5" stroke="#868e96" stroke-width="1" />
+<text x="695" y="327" font-size="12" fill="#212529" text-anchor="middle" >HBM behind half B</text>
+<line x1="102" y1="124" x2="102" y2="178" stroke="#2a78d6" stroke-width="2" marker-end="url(#ar-b)"/>
+<text x="110" y="160" font-size="12" fill="#212529" text-anchor="start" font-weight="600" >hit, near: 258</text>
+<path d="M 124 111 L 470 111 L 470 160 L 640 160 L 640 178" stroke="#eb6834" stroke-width="2" fill="none" marker-end="url(#ar-o)"/>
+<text x="648" y="166" font-size="12" fill="#212529" text-anchor="start" font-weight="600" >hit, far: 414</text>
+<path d="M 150 240 L 150 298" stroke="#2a78d6" stroke-width="2" fill="none" marker-end="url(#ar-b)" stroke-dasharray="5 3"/>
+<text x="158" y="278" font-size="12" fill="#212529" text-anchor="start" font-weight="600" >miss, near: 556</text>
+<path d="M 760 240 L 760 298" stroke="#eb6834" stroke-width="2" fill="none" marker-end="url(#ar-o)" stroke-dasharray="5 3"/>
+<text x="768" y="278" font-size="12" fill="#212529" text-anchor="start" font-weight="600" >miss, far: 744</text>
+<text x="20" y="372" font-size="12" fill="#495057" text-anchor="start" >Chips and Cheese (H100 PCIe) saw the same shape: the far half takes nearly twice as long, and reads that fit the near half get over 5.5 TB/s,</text>
+<text x="20" y="388" font-size="12" fill="#495057" text-anchor="start" >while reads spread over all 50 MB get 3.8 TB/s. The whitepaper: each half caches the accesses of the SMs in the GPCs wired to it.</text>
+<text x="20" y="404" font-size="12" fill="#495057" text-anchor="start" >Which GPCs are wired to which half is not published; the drawing shows the idea, not the wiring.</text>
+</svg>

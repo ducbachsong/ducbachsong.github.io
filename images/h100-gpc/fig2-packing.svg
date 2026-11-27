@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#495057"/></marker><marker id="ar-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2a78d6"/></marker><marker id="ar-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#eb6834"/></marker><marker id="ar-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ae3ec9"/></marker><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#f8f9fa"/><line x1="0" y1="0" x2="0" y2="7" stroke="#ced4da" stroke-width="3"/></pattern></defs>
+<rect width="920" height="420" fill="#ffffff"/>
+<text x="20" y="26" font-size="15" font-weight="600" fill="#212529">Why big clusters leave SMs idle: a cluster must fit inside one GPC</text>
+<text x="20" y="44" fill="#495057">An illustration with made-up GPC sizes; switched-off SMs make real GPCs uneven. Measured numbers are in the box below.</text>
+<text x="150" y="82" font-size="12" fill="#212529" text-anchor="start" font-weight="600" >clusters of 16 blocks</text>
+<text x="560" y="82" font-size="12" fill="#212529" text-anchor="start" font-weight="600" >clusters of 2 blocks</text>
+<text x="20" y="112" font-size="12" fill="#212529" text-anchor="start" >a GPC with 18 SMs on</text>
+<rect x="150" y="100" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="167" y="100" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="184" y="100" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="201" y="100" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="218" y="100" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="235" y="100" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="252" y="100" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="269" y="100" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="286" y="100" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="303" y="100" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="320" y="100" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="337" y="100" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="354" y="100" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="371" y="100" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="388" y="100" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="405" y="100" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="422" y="100" width="14" height="14" fill="url(#hatch)" stroke="#adb5bd" stroke-width="1" />
+<rect x="439" y="100" width="14" height="14" fill="url(#hatch)" stroke="#adb5bd" stroke-width="1" />
+<text x="460" y="112" font-size="11" fill="#495057" text-anchor="start" >2 idle</text>
+<rect x="560" y="100" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="577" y="100" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="594" y="100" width="14" height="14" fill="#ffa94d" stroke="#adb5bd" stroke-width="1" />
+<rect x="611" y="100" width="14" height="14" fill="#ffa94d" stroke="#adb5bd" stroke-width="1" />
+<rect x="628" y="100" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="645" y="100" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="662" y="100" width="14" height="14" fill="#ffa94d" stroke="#adb5bd" stroke-width="1" />
+<rect x="679" y="100" width="14" height="14" fill="#ffa94d" stroke="#adb5bd" stroke-width="1" />
+<rect x="696" y="100" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="713" y="100" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="730" y="100" width="14" height="14" fill="#ffa94d" stroke="#adb5bd" stroke-width="1" />
+<rect x="747" y="100" width="14" height="14" fill="#ffa94d" stroke="#adb5bd" stroke-width="1" />
+<rect x="764" y="100" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="781" y="100" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="798" y="100" width="14" height="14" fill="#ffa94d" stroke="#adb5bd" stroke-width="1" />
+<rect x="815" y="100" width="14" height="14" fill="#ffa94d" stroke="#adb5bd" stroke-width="1" />
+<rect x="832" y="100" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="849" y="100" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<text x="870" y="112" font-size="11" fill="#495057" text-anchor="start" >0 idle</text>
+<text x="20" y="160" font-size="12" fill="#212529" text-anchor="start" >a GPC with 16 SMs on</text>
+<rect x="150" y="148" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="167" y="148" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="184" y="148" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="201" y="148" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="218" y="148" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="235" y="148" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="252" y="148" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="269" y="148" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="286" y="148" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="303" y="148" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="320" y="148" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="337" y="148" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="354" y="148" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="371" y="148" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="388" y="148" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="405" y="148" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<text x="460" y="160" font-size="11" fill="#495057" text-anchor="start" >0 idle</text>
+<rect x="560" y="148" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="577" y="148" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="594" y="148" width="14" height="14" fill="#ffa94d" stroke="#adb5bd" stroke-width="1" />
+<rect x="611" y="148" width="14" height="14" fill="#ffa94d" stroke="#adb5bd" stroke-width="1" />
+<rect x="628" y="148" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="645" y="148" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="662" y="148" width="14" height="14" fill="#ffa94d" stroke="#adb5bd" stroke-width="1" />
+<rect x="679" y="148" width="14" height="14" fill="#ffa94d" stroke="#adb5bd" stroke-width="1" />
+<rect x="696" y="148" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="713" y="148" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="730" y="148" width="14" height="14" fill="#ffa94d" stroke="#adb5bd" stroke-width="1" />
+<rect x="747" y="148" width="14" height="14" fill="#ffa94d" stroke="#adb5bd" stroke-width="1" />
+<rect x="764" y="148" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="781" y="148" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="798" y="148" width="14" height="14" fill="#ffa94d" stroke="#adb5bd" stroke-width="1" />
+<rect x="815" y="148" width="14" height="14" fill="#ffa94d" stroke="#adb5bd" stroke-width="1" />
+<text x="870" y="160" font-size="11" fill="#495057" text-anchor="start" >0 idle</text>
+<text x="20" y="208" font-size="12" fill="#212529" text-anchor="start" >a GPC with 14 SMs on</text>
+<rect x="150" y="196" width="14" height="14" fill="url(#hatch)" stroke="#adb5bd" stroke-width="1" />
+<rect x="167" y="196" width="14" height="14" fill="url(#hatch)" stroke="#adb5bd" stroke-width="1" />
+<rect x="184" y="196" width="14" height="14" fill="url(#hatch)" stroke="#adb5bd" stroke-width="1" />
+<rect x="201" y="196" width="14" height="14" fill="url(#hatch)" stroke="#adb5bd" stroke-width="1" />
+<rect x="218" y="196" width="14" height="14" fill="url(#hatch)" stroke="#adb5bd" stroke-width="1" />
+<rect x="235" y="196" width="14" height="14" fill="url(#hatch)" stroke="#adb5bd" stroke-width="1" />
+<rect x="252" y="196" width="14" height="14" fill="url(#hatch)" stroke="#adb5bd" stroke-width="1" />
+<rect x="269" y="196" width="14" height="14" fill="url(#hatch)" stroke="#adb5bd" stroke-width="1" />
+<rect x="286" y="196" width="14" height="14" fill="url(#hatch)" stroke="#adb5bd" stroke-width="1" />
+<rect x="303" y="196" width="14" height="14" fill="url(#hatch)" stroke="#adb5bd" stroke-width="1" />
+<rect x="320" y="196" width="14" height="14" fill="url(#hatch)" stroke="#adb5bd" stroke-width="1" />
+<rect x="337" y="196" width="14" height="14" fill="url(#hatch)" stroke="#adb5bd" stroke-width="1" />
+<rect x="354" y="196" width="14" height="14" fill="url(#hatch)" stroke="#adb5bd" stroke-width="1" />
+<rect x="371" y="196" width="14" height="14" fill="url(#hatch)" stroke="#adb5bd" stroke-width="1" />
+<text x="460" y="208" font-size="11" fill="#495057" text-anchor="start" >14 idle</text>
+<rect x="560" y="196" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="577" y="196" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="594" y="196" width="14" height="14" fill="#ffa94d" stroke="#adb5bd" stroke-width="1" />
+<rect x="611" y="196" width="14" height="14" fill="#ffa94d" stroke="#adb5bd" stroke-width="1" />
+<rect x="628" y="196" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="645" y="196" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="662" y="196" width="14" height="14" fill="#ffa94d" stroke="#adb5bd" stroke-width="1" />
+<rect x="679" y="196" width="14" height="14" fill="#ffa94d" stroke="#adb5bd" stroke-width="1" />
+<rect x="696" y="196" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="713" y="196" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="730" y="196" width="14" height="14" fill="#ffa94d" stroke="#adb5bd" stroke-width="1" />
+<rect x="747" y="196" width="14" height="14" fill="#ffa94d" stroke="#adb5bd" stroke-width="1" />
+<rect x="764" y="196" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<rect x="781" y="196" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<text x="870" y="208" font-size="11" fill="#495057" text-anchor="start" >0 idle</text>
+<rect x="150" y="250" width="14" height="14" fill="#ffc078" stroke="#adb5bd" stroke-width="1" />
+<text x="170" y="262" font-size="11" fill="#495057" text-anchor="start" >SM running a block of a cluster</text>
+<rect x="380" y="250" width="14" height="14" fill="url(#hatch)" stroke="#adb5bd" stroke-width="1" />
+<text x="400" y="262" font-size="11" fill="#495057" text-anchor="start" >SM left idle: no whole cluster fits</text>
+<rect x="20" y="284" width="880" height="120" fill="#f8f9fa" stroke="#ced4da" stroke-width="1" />
+<text x="32" y="304" font-size="12" fill="#212529" text-anchor="start" font-weight="600" >Measured by Lühnen, Marschner and Lal on an H100 PCIe (114 SMs), every block sleeping 100,000 cycles:</text>
+<text x="32" y="326" font-size="12" fill="#212529" text-anchor="start" >clusters of 2: every SM used · clusters of 4: SMs 110 to 113 idle · clusters of 8: 4 SMs idle · clusters of 16: 18 SMs idle</text>
+<text x="32" y="346" font-size="12" fill="#212529" text-anchor="start" >a block's rank in its cluster always landed on the same physical SM, e.g. rank 2 of cluster 0 on SM 16</text>
+<text x="32" y="366" font-size="12" fill="#212529" text-anchor="start" >time to run a large grid, against no clusters: 2 blocks no change; 4 and 8 up to 5% longer; 16 up to 22% longer</text>
+<text x="32" y="386" font-size="12" fill="#212529" text-anchor="start" >Luo et al.: the Default and Spread policies put a cluster's blocks on different SMs; LoadBalancing may put two on one SM.</text>
+</svg>

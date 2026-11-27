@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 490" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#495057"/></marker><marker id="ar-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2a78d6"/></marker><marker id="ar-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#eb6834"/></marker><marker id="ar-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ae3ec9"/></marker><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#f8f9fa"/><line x1="0" y1="0" x2="0" y2="7" stroke="#ced4da" stroke-width="3"/></pattern></defs>
+<rect width="920" height="490" fill="#ffffff"/>
+<text x="20" y="26" font-size="15" font-weight="600" fill="#212529">One 256 KB block, split two ways: the ten shared-memory sizes of an H100 SM</text>
+<text x="20" y="44" fill="#495057">Shared memory sizes from the CUDA guide and the Hopper tuning guide. The rest stays with the L1 / texture cache.</text>
+<rect x="150" y="58" width="12" height="12" fill="#eb6834" stroke="none" stroke-width="1" />
+<text x="168" y="68" font-size="11" fill="#212529" text-anchor="start" >shared memory</text>
+<rect x="290" y="58" width="12" height="12" fill="#2a78d6" stroke="none" stroke-width="1" />
+<text x="308" y="68" font-size="11" fill="#212529" text-anchor="start" >the rest: L1 data cache and texture cache</text>
+<line x1="150.0" y1="78" x2="150.0" y2="404" stroke="#e9ecef" stroke-width="1"/>
+<text x="150.0" y="418" font-size="10" fill="#868e96" text-anchor="middle" >0 KB</text>
+<line x1="310.0" y1="78" x2="310.0" y2="404" stroke="#e9ecef" stroke-width="1"/>
+<text x="310.0" y="418" font-size="10" fill="#868e96" text-anchor="middle" >64 KB</text>
+<line x1="470.0" y1="78" x2="470.0" y2="404" stroke="#e9ecef" stroke-width="1"/>
+<text x="470.0" y="418" font-size="10" fill="#868e96" text-anchor="middle" >128 KB</text>
+<line x1="630.0" y1="78" x2="630.0" y2="404" stroke="#e9ecef" stroke-width="1"/>
+<text x="630.0" y="418" font-size="10" fill="#868e96" text-anchor="middle" >192 KB</text>
+<line x1="790.0" y1="78" x2="790.0" y2="404" stroke="#e9ecef" stroke-width="1"/>
+<text x="790.0" y="418" font-size="10" fill="#868e96" text-anchor="middle" >256 KB</text>
+<text x="140" y="99" font-size="12" fill="#212529" text-anchor="end" >0 KB shared</text>
+<rect x="151.0" y="84" width="639.0" height="20" fill="#2a78d6" stroke="none" stroke-width="1" rx="2"/>
+<text x="798" y="99" font-size="12" fill="#212529" text-anchor="start" font-weight="600" >256 KB</text>
+<text x="140" y="131" font-size="12" fill="#212529" text-anchor="end" >8 KB shared</text>
+<rect x="150" y="116" width="19.0" height="20" fill="#eb6834" stroke="none" stroke-width="1" rx="2"/>
+<rect x="171.0" y="116" width="619.0" height="20" fill="#2a78d6" stroke="none" stroke-width="1" rx="2"/>
+<text x="798" y="131" font-size="12" fill="#212529" text-anchor="start" font-weight="600" >248 KB</text>
+<text x="140" y="163" font-size="12" fill="#212529" text-anchor="end" >16 KB shared</text>
+<rect x="150" y="148" width="39.0" height="20" fill="#eb6834" stroke="none" stroke-width="1" rx="2"/>
+<rect x="191.0" y="148" width="599.0" height="20" fill="#2a78d6" stroke="none" stroke-width="1" rx="2"/>
+<text x="798" y="163" font-size="12" fill="#212529" text-anchor="start" font-weight="600" >240 KB</text>
+<text x="140" y="195" font-size="12" fill="#212529" text-anchor="end" >32 KB shared</text>
+<rect x="150" y="180" width="79.0" height="20" fill="#eb6834" stroke="none" stroke-width="1" rx="2"/>
+<rect x="231.0" y="180" width="559.0" height="20" fill="#2a78d6" stroke="none" stroke-width="1" rx="2"/>
+<text x="798" y="195" font-size="12" fill="#212529" text-anchor="start" font-weight="600" >224 KB</text>
+<text x="140" y="227" font-size="12" fill="#212529" text-anchor="end" >64 KB shared</text>
+<rect x="150" y="212" width="159.0" height="20" fill="#eb6834" stroke="none" stroke-width="1" rx="2"/>
+<rect x="311.0" y="212" width="479.0" height="20" fill="#2a78d6" stroke="none" stroke-width="1" rx="2"/>
+<text x="798" y="227" font-size="12" fill="#212529" text-anchor="start" font-weight="600" >192 KB</text>
+<text x="140" y="259" font-size="12" fill="#212529" text-anchor="end" >100 KB shared</text>
+<rect x="150" y="244" width="249.0" height="20" fill="#eb6834" stroke="none" stroke-width="1" rx="2"/>
+<rect x="401.0" y="244" width="389.0" height="20" fill="#2a78d6" stroke="none" stroke-width="1" rx="2"/>
+<text x="798" y="259" font-size="12" fill="#212529" text-anchor="start" font-weight="600" >156 KB</text>
+<text x="140" y="291" font-size="12" fill="#212529" text-anchor="end" >132 KB shared</text>
+<rect x="150" y="276" width="329.0" height="20" fill="#eb6834" stroke="none" stroke-width="1" rx="2"/>
+<rect x="481.0" y="276" width="309.0" height="20" fill="#2a78d6" stroke="none" stroke-width="1" rx="2"/>
+<text x="798" y="291" font-size="12" fill="#212529" text-anchor="start" font-weight="600" >124 KB</text>
+<text x="140" y="323" font-size="12" fill="#212529" text-anchor="end" >164 KB shared</text>
+<rect x="150" y="308" width="409.0" height="20" fill="#eb6834" stroke="none" stroke-width="1" rx="2"/>
+<rect x="561.0" y="308" width="229.0" height="20" fill="#2a78d6" stroke="none" stroke-width="1" rx="2"/>
+<text x="798" y="323" font-size="12" fill="#212529" text-anchor="start" font-weight="600" >92 KB</text>
+<text x="140" y="355" font-size="12" fill="#212529" text-anchor="end" >196 KB shared</text>
+<rect x="150" y="340" width="489.0" height="20" fill="#eb6834" stroke="none" stroke-width="1" rx="2"/>
+<rect x="641.0" y="340" width="149.0" height="20" fill="#2a78d6" stroke="none" stroke-width="1" rx="2"/>
+<text x="798" y="355" font-size="12" fill="#212529" text-anchor="start" font-weight="600" >60 KB</text>
+<text x="140" y="387" font-size="12" fill="#212529" text-anchor="end" >228 KB shared</text>
+<rect x="150" y="372" width="569.0" height="20" fill="#eb6834" stroke="none" stroke-width="1" rx="2"/>
+<rect x="721.0" y="372" width="69.0" height="20" fill="#2a78d6" stroke="none" stroke-width="1" rx="2"/>
+<text x="798" y="387" font-size="12" fill="#212529" text-anchor="start" font-weight="600" >28 KB</text>
+<text x="798" y="76" font-size="10" fill="#868e96" text-anchor="start" >the rest</text>
+<text x="20" y="446" font-size="12" fill="#495057" text-anchor="start" >The rest is my arithmetic (256 minus the shared size). Chips and Cheese, with CUDA set to prefer L1, measured at most 208 KB of L1:</text>
+<text x="20" y="462" font-size="12" fill="#495057" text-anchor="start" >not every byte of the rest acts as cache. A block can use at most 227 KB, because CUDA keeps 1 KB of shared memory per block.</text>
+</svg>

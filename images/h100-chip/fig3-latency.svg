@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 372" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#495057"/></marker><marker id="ar-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2a78d6"/></marker><marker id="ar-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#eb6834"/></marker><marker id="ar-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ae3ec9"/></marker><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#f8f9fa"/><line x1="0" y1="0" x2="0" y2="7" stroke="#ced4da" stroke-width="3"/></pattern></defs>
+<rect width="920" height="372" fill="#ffffff"/>
+<text x="20" y="26" font-size="15" font-weight="600" fill="#212529">How far each level is: read latency from one SM</text>
+<text x="20" y="44" fill="#495057">Luo et al., H800 PCIe, pointer chase, cycles. L1 and shared memory from their Table 3; L2 and memory from their finer Table 4.</text>
+<line x1="320.0" y1="70" x2="320.0" y2="280" stroke="#e9ecef" stroke-width="1"/>
+<text x="320.0" y="296" font-size="10" fill="#868e96" text-anchor="middle" >0</text>
+<line x1="440.0" y1="70" x2="440.0" y2="280" stroke="#e9ecef" stroke-width="1"/>
+<text x="440.0" y="296" font-size="10" fill="#868e96" text-anchor="middle" >200</text>
+<line x1="560.0" y1="70" x2="560.0" y2="280" stroke="#e9ecef" stroke-width="1"/>
+<text x="560.0" y="296" font-size="10" fill="#868e96" text-anchor="middle" >400</text>
+<line x1="680.0" y1="70" x2="680.0" y2="280" stroke="#e9ecef" stroke-width="1"/>
+<text x="680.0" y="296" font-size="10" fill="#868e96" text-anchor="middle" >600</text>
+<line x1="800.0" y1="70" x2="800.0" y2="280" stroke="#e9ecef" stroke-width="1"/>
+<text x="800.0" y="296" font-size="10" fill="#868e96" text-anchor="middle" >800</text>
+<text x="800" y="312" font-size="10" fill="#868e96" text-anchor="end" >cycles</text>
+<text x="310" y="89" font-size="12" fill="#212529" text-anchor="end" >shared memory</text>
+<rect x="320" y="76" width="17.4" height="16" fill="#2a78d6" stroke="none" stroke-width="1" rx="2"/>
+<text x="343.4" y="89" font-size="12" fill="#212529" text-anchor="start" font-weight="600" >29</text>
+<text x="310" y="123" font-size="12" fill="#212529" text-anchor="end" >L1 hit</text>
+<rect x="320" y="110" width="19.2" height="16" fill="#2a78d6" stroke="none" stroke-width="1" rx="2"/>
+<text x="345.2" y="123" font-size="12" fill="#212529" text-anchor="start" font-weight="600" >32</text>
+<text x="310" y="157" font-size="12" fill="#212529" text-anchor="end" >L2 hit, near half</text>
+<rect x="320" y="144" width="154.8" height="16" fill="#2a78d6" stroke="none" stroke-width="1" rx="2"/>
+<text x="480.8" y="157" font-size="12" fill="#212529" text-anchor="start" font-weight="600" >258</text>
+<text x="310" y="191" font-size="12" fill="#212529" text-anchor="end" >L2 hit, far half</text>
+<rect x="320" y="178" width="248.4" height="16" fill="#2a78d6" stroke="none" stroke-width="1" rx="2"/>
+<text x="574.4" y="191" font-size="12" fill="#212529" text-anchor="start" font-weight="600" >414</text>
+<text x="310" y="225" font-size="12" fill="#212529" text-anchor="end" >GPU memory, missed in the near half</text>
+<rect x="320" y="212" width="333.6" height="16" fill="#2a78d6" stroke="none" stroke-width="1" rx="2"/>
+<text x="659.6" y="225" font-size="12" fill="#212529" text-anchor="start" font-weight="600" >556</text>
+<text x="310" y="259" font-size="12" fill="#212529" text-anchor="end" >GPU memory, missed in the far half</text>
+<rect x="320" y="246" width="446.4" height="16" fill="#2a78d6" stroke="none" stroke-width="1" rx="2"/>
+<text x="772.4" y="259" font-size="12" fill="#212529" text-anchor="start" font-weight="600" >744</text>
+<line x1="320" y1="70" x2="320" y2="280" stroke="#868e96" stroke-width="1"/>
+<text x="20" y="330" font-size="12" fill="#495057" text-anchor="start" >Rounded from 555.5 and 743.7. A plain pointer chase over memory (their Table 3) averages the two: 656 cycles.</text>
+<text x="20" y="346" font-size="12" fill="#495057" text-anchor="start" >At 1,755 MHz, 1 cycle is 0.57 ns: L1 is about 18 ns away, GPU memory about 320 to 420 ns.</text>
+</svg>

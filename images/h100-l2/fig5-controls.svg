@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 490" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#495057"/></marker><marker id="ar-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2a78d6"/></marker><marker id="ar-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#eb6834"/></marker><marker id="ar-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ae3ec9"/></marker><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#f8f9fa"/><line x1="0" y1="0" x2="0" y2="7" stroke="#ced4da" stroke-width="3"/></pattern></defs>
+<rect width="920" height="490" fill="#ffffff"/>
+<text x="20" y="26" font-size="15" font-weight="600" fill="#212529">Steering L2 from software: three places to say what should stay</text>
+<text x="20" y="44" fill="#495057">None of these change what a program computes; they are hints and reservations. Names from PTX 8.5, the CUDA guide and the driver API.</text>
+<rect x="20" y="64" width="287" height="222" fill="#f8f9fa" stroke="#ced4da" stroke-width="1" />
+<text x="30" y="84" font-size="12" fill="#212529" text-anchor="start" font-weight="600" >per instruction (PTX)</text>
+<text x="30" y="108" font-size="11" fill="#212529" text-anchor="start" font-family="Consolas, Menlo, monospace" >ld.ca / ld.cg / ld.cs:</text>
+<text x="30" y="129" font-size="11" fill="#212529" text-anchor="start" >  L1 and L2, L2 only, or evict-first</text>
+<text x="30" y="150" font-size="11" fill="#212529" text-anchor="start" >eviction hints: evict_first, evict_last,</text>
+<text x="30" y="171" font-size="11" fill="#212529" text-anchor="start" >  evict_normal, evict_unchanged, no_allocate</text>
+<text x="30" y="192" font-size="11" fill="#212529" text-anchor="start" font-family="Consolas, Menlo, monospace" >createpolicy: a priority for a fraction of</text>
+<text x="30" y="213" font-size="11" fill="#212529" text-anchor="start" >  accesses, or for an address range (≤ 4 GB)</text>
+<text x="30" y="234" font-size="11" fill="#212529" text-anchor="start" font-family="Consolas, Menlo, monospace" >ld ... .L2::64B / 128B / 256B: fetch more</text>
+<text x="30" y="255" font-size="11" fill="#212529" text-anchor="start" font-family="Consolas, Menlo, monospace" >discard.L2, applypriority:</text>
+<text x="30" y="276" font-size="11" fill="#212529" text-anchor="start" >  128 bytes at a time</text>
+<line x1="163" y1="288" x2="163" y2="316" stroke="#495057" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="317" y="64" width="287" height="222" fill="#f8f9fa" stroke="#ced4da" stroke-width="1" />
+<text x="327" y="84" font-size="12" fill="#212529" text-anchor="start" font-weight="600" >per stream or graph node (CUDA)</text>
+<text x="327" y="108" font-size="11" fill="#212529" text-anchor="start" >set aside part of L2 for persisting data:</text>
+<text x="327" y="129" font-size="11" fill="#212529" text-anchor="start" >  cudaLimitPersistingL2CacheSize</text>
+<text x="327" y="150" font-size="11" fill="#212529" text-anchor="start" >  (at most persistingL2CacheMaxSize)</text>
+<text x="327" y="171" font-size="11" fill="#212529" text-anchor="start" >an access policy window: base_ptr, num_bytes,</text>
+<text x="327" y="192" font-size="11" fill="#212529" text-anchor="start" >  hitRatio, hitProp, missProp</text>
+<text x="327" y="213" font-size="11" fill="#212529" text-anchor="start" >properties: Persisting, Streaming, Normal</text>
+<text x="327" y="234" font-size="11" fill="#212529" text-anchor="start" font-family="Consolas, Menlo, monospace" >reset: cudaCtxResetPersistingL2Cache()</text>
+<line x1="460" y1="288" x2="460" y2="316" stroke="#495057" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="614" y="64" width="287" height="222" fill="#f8f9fa" stroke="#ced4da" stroke-width="1" />
+<text x="624" y="84" font-size="12" fill="#212529" text-anchor="start" font-weight="600" >per TMA copy (driver API, PTX)</text>
+<text x="624" y="108" font-size="11" fill="#212529" text-anchor="start" >L2 promotion in the tensor map:</text>
+<text x="624" y="129" font-size="11" fill="#212529" text-anchor="start" >  none, 64, 128 or 256 bytes per miss</text>
+<text x="624" y="150" font-size="11" fill="#212529" text-anchor="start" font-family="Consolas, Menlo, monospace" >.L2::cache_hint on the copy</text>
+<text x="624" y="171" font-size="11" fill="#212529" text-anchor="start" font-family="Consolas, Menlo, monospace" >cp.async.bulk.prefetch.tensor:</text>
+<text x="624" y="192" font-size="11" fill="#212529" text-anchor="start" >  bring a box into L2 ahead of time</text>
+<line x1="757" y1="288" x2="757" y2="316" stroke="#495057" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="20" y="318" width="880" height="70" fill="#d0ebff" stroke="#495057" stroke-width="1.5" />
+<rect x="30" y="328" width="300" height="50" fill="#a5d8ff" stroke="#2a78d6" stroke-width="1" />
+<text x="180" y="349" font-size="12" fill="#212529" text-anchor="middle" font-weight="600" >set-aside: persisting accesses</text>
+<text x="180" y="366" font-size="10" fill="#495057" text-anchor="middle" >others may use it while it is free</text>
+<text x="610" y="357" font-size="12" fill="#212529" text-anchor="middle" >the rest of L2: normal and streaming accesses</text>
+<text x="20" y="414" font-size="12" fill="#495057" text-anchor="start" >CUDA guide: hitRatio is the fraction of the window's accesses that get hitProp, picked at random. Under MIG the set-aside is disabled;</text>
+<text x="20" y="430" font-size="12" fill="#495057" text-anchor="start" >under MPS it is set by an environment variable at server start. PTX's createpolicy.cvt turns a CUDA access property into a PTX policy.</text>
+<text x="20" y="446" font-size="12" fill="#495057" text-anchor="start" >None of the sources here measured how much these controls gain on an H100.</text>
+</svg>

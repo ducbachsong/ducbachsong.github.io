@@ -1,0 +1,238 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 600" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#495057"/></marker><marker id="ar-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2a78d6"/></marker><marker id="ar-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#eb6834"/></marker><marker id="ar-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ae3ec9"/></marker><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#f8f9fa"/><line x1="0" y1="0" x2="0" y2="7" stroke="#ced4da" stroke-width="3"/></pattern></defs>
+<rect width="920" height="600" fill="#ffffff"/>
+<text x="20" y="26" font-size="15" font-weight="600" fill="#212529">The GH100 die, redrawn from NVIDIA's whitepaper (its Figure 6)</text>
+<text x="20" y="44" fill="#495057">Full die: 8 GPCs × 9 TPCs × 2 SMs = 144 SMs, 60 MB of L2, 6 HBM stacks on 12 memory controllers. An H100 SXM5 keeps 132 SMs, 50 MB, 5 stacks.</text>
+<rect x="130" y="60" width="660" height="20" fill="#e9ecef" stroke="#495057" stroke-width="1" />
+<text x="460" y="74" font-size="11" fill="#212529" text-anchor="middle" >PCI Express 5.0 host interface: 128 GB/s (64 each way)</text>
+<rect x="130" y="84" width="660" height="20" fill="#ffc078" stroke="#e8590c" stroke-width="1" />
+<text x="460" y="98" font-size="11" fill="#212529" text-anchor="middle" >GigaThread engine with MIG control: hands blocks (and clusters) to the GPCs</text>
+<rect x="130" y="112" width="157" height="140" fill="#fff4e6" stroke="#e8590c" stroke-width="2" />
+<text x="135" y="125" font-size="10" fill="#212529" text-anchor="start" font-weight="600" >GPC</text>
+<rect x="136.0" y="132" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="136.0" y="190" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="152.4" y="132" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="152.4" y="190" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="168.8" y="132" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="168.8" y="190" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="185.2" y="132" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="185.2" y="190" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="201.6" y="132" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="201.6" y="190" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="218.0" y="132" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="218.0" y="190" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="234.39999999999998" y="132" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="234.39999999999998" y="190" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="250.79999999999998" y="132" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="250.79999999999998" y="190" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="267.2" y="132" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="267.2" y="190" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<text x="283" y="125" font-size="9" fill="#e8590c" text-anchor="end" >9 TPCs × 2 SMs</text>
+<rect x="298" y="112" width="157" height="140" fill="#fff4e6" stroke="#495057" stroke-width="1" />
+<text x="303" y="125" font-size="10" fill="#212529" text-anchor="start" font-weight="600" >GPC</text>
+<rect x="304.0" y="132" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="304.0" y="190" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="320.4" y="132" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="320.4" y="190" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="336.8" y="132" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="336.8" y="190" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="353.2" y="132" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="353.2" y="190" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="369.6" y="132" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="369.6" y="190" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="386.0" y="132" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="386.0" y="190" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="402.4" y="132" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="402.4" y="190" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="418.79999999999995" y="132" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="418.79999999999995" y="190" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="435.2" y="132" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="435.2" y="190" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="466" y="112" width="157" height="140" fill="#fff4e6" stroke="#495057" stroke-width="1" />
+<text x="471" y="125" font-size="10" fill="#212529" text-anchor="start" font-weight="600" >GPC</text>
+<rect x="472.0" y="132" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="472.0" y="190" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="488.4" y="132" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="488.4" y="190" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="504.8" y="132" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="504.8" y="190" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="521.2" y="132" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="521.2" y="190" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="537.6" y="132" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="537.6" y="190" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="554.0" y="132" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="554.0" y="190" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="570.4" y="132" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="570.4" y="190" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="586.8" y="132" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="586.8" y="190" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="603.2" y="132" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="603.2" y="190" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="634" y="112" width="157" height="140" fill="#fff4e6" stroke="#495057" stroke-width="1" />
+<text x="639" y="125" font-size="10" fill="#212529" text-anchor="start" font-weight="600" >GPC</text>
+<rect x="640.0" y="132" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="640.0" y="190" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="656.4" y="132" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="656.4" y="190" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="672.8" y="132" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="672.8" y="190" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="689.2" y="132" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="689.2" y="190" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="705.6" y="132" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="705.6" y="190" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="722.0" y="132" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="722.0" y="190" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="738.4" y="132" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="738.4" y="190" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="754.8" y="132" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="754.8" y="190" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="771.2" y="132" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="771.2" y="190" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="130" y="312" width="157" height="140" fill="#fff4e6" stroke="#495057" stroke-width="1" />
+<text x="135" y="325" font-size="10" fill="#212529" text-anchor="start" font-weight="600" >GPC</text>
+<rect x="136.0" y="332" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="136.0" y="390" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="152.4" y="332" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="152.4" y="390" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="168.8" y="332" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="168.8" y="390" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="185.2" y="332" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="185.2" y="390" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="201.6" y="332" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="201.6" y="390" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="218.0" y="332" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="218.0" y="390" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="234.39999999999998" y="332" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="234.39999999999998" y="390" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="250.79999999999998" y="332" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="250.79999999999998" y="390" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="267.2" y="332" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="267.2" y="390" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="298" y="312" width="157" height="140" fill="#fff4e6" stroke="#495057" stroke-width="1" />
+<text x="303" y="325" font-size="10" fill="#212529" text-anchor="start" font-weight="600" >GPC</text>
+<rect x="304.0" y="332" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="304.0" y="390" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="320.4" y="332" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="320.4" y="390" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="336.8" y="332" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="336.8" y="390" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="353.2" y="332" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="353.2" y="390" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="369.6" y="332" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="369.6" y="390" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="386.0" y="332" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="386.0" y="390" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="402.4" y="332" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="402.4" y="390" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="418.79999999999995" y="332" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="418.79999999999995" y="390" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="435.2" y="332" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="435.2" y="390" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="466" y="312" width="157" height="140" fill="#fff4e6" stroke="#495057" stroke-width="1" />
+<text x="471" y="325" font-size="10" fill="#212529" text-anchor="start" font-weight="600" >GPC</text>
+<rect x="472.0" y="332" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="472.0" y="390" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="488.4" y="332" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="488.4" y="390" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="504.8" y="332" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="504.8" y="390" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="521.2" y="332" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="521.2" y="390" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="537.6" y="332" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="537.6" y="390" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="554.0" y="332" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="554.0" y="390" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="570.4" y="332" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="570.4" y="390" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="586.8" y="332" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="586.8" y="390" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="603.2" y="332" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="603.2" y="390" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="634" y="312" width="157" height="140" fill="#fff4e6" stroke="#495057" stroke-width="1" />
+<text x="639" y="325" font-size="10" fill="#212529" text-anchor="start" font-weight="600" >GPC</text>
+<rect x="640.0" y="332" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="640.0" y="390" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="656.4" y="332" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="656.4" y="390" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="672.8" y="332" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="672.8" y="390" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="689.2" y="332" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="689.2" y="390" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="705.6" y="332" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="705.6" y="390" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="722.0" y="332" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="722.0" y="390" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="738.4" y="332" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="738.4" y="390" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="754.8" y="332" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="754.8" y="390" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="771.2" y="332" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="771.2" y="390" width="14" height="54" fill="#ffd8a8" stroke="#adb5bd" stroke-width="0.8" />
+<rect x="130" y="258" width="325" height="46" fill="#d0ebff" stroke="#495057" stroke-width="1" />
+<rect x="465" y="258" width="325" height="46" fill="#d0ebff" stroke="#495057" stroke-width="1" />
+<text x="292" y="278" font-size="12" fill="#212529" text-anchor="middle" font-weight="600" >L2, half A</text>
+<text x="292" y="294" font-size="10" fill="#495057" text-anchor="middle" >near the GPCs wired to it</text>
+<text x="627" y="278" font-size="12" fill="#212529" text-anchor="middle" font-weight="600" >L2, half B</text>
+<text x="627" y="294" font-size="10" fill="#495057" text-anchor="middle" >near the GPCs wired to it</text>
+<line x1="455" y1="274" x2="465" y2="274" stroke="#495057" stroke-width="1.4" marker-end="url(#ar)"/>
+<line x1="465" y1="288" x2="455" y2="288" stroke="#495057" stroke-width="1.4" marker-end="url(#ar)"/>
+<rect x="88" y="112" width="34" height="52" fill="#e9ecef" stroke="#495057" stroke-width="1" />
+<text x="105" y="141" font-size="9" fill="#495057" text-anchor="middle" >MC</text>
+<rect x="88" y="169" width="34" height="52" fill="#e9ecef" stroke="#495057" stroke-width="1" />
+<text x="105" y="198" font-size="9" fill="#495057" text-anchor="middle" >MC</text>
+<rect x="88" y="226" width="34" height="52" fill="#e9ecef" stroke="#495057" stroke-width="1" />
+<text x="105" y="255" font-size="9" fill="#495057" text-anchor="middle" >MC</text>
+<rect x="88" y="283" width="34" height="52" fill="#e9ecef" stroke="#495057" stroke-width="1" />
+<text x="105" y="312" font-size="9" fill="#495057" text-anchor="middle" >MC</text>
+<rect x="88" y="340" width="34" height="52" fill="#e9ecef" stroke="#495057" stroke-width="1" />
+<text x="105" y="369" font-size="9" fill="#495057" text-anchor="middle" >MC</text>
+<rect x="88" y="397" width="34" height="52" fill="#e9ecef" stroke="#495057" stroke-width="1" />
+<text x="105" y="426" font-size="9" fill="#495057" text-anchor="middle" >MC</text>
+<rect x="30" y="112" width="50" height="108" fill="#f1f3f5" stroke="#868e96" stroke-width="1" />
+<text x="55" y="166" font-size="11" fill="#212529" text-anchor="middle" transform="rotate(-90 55 166)">HBM</text>
+<rect x="30" y="226" width="50" height="108" fill="#f1f3f5" stroke="#868e96" stroke-width="1" />
+<text x="55" y="280" font-size="11" fill="#212529" text-anchor="middle" transform="rotate(-90 55 280)">HBM</text>
+<rect x="30" y="340" width="50" height="108" fill="#f1f3f5" stroke="#868e96" stroke-width="1" />
+<text x="55" y="394" font-size="11" fill="#212529" text-anchor="middle" transform="rotate(-90 55 394)">HBM</text>
+<rect x="798" y="112" width="34" height="52" fill="#e9ecef" stroke="#495057" stroke-width="1" />
+<text x="815" y="141" font-size="9" fill="#495057" text-anchor="middle" >MC</text>
+<rect x="798" y="169" width="34" height="52" fill="#e9ecef" stroke="#495057" stroke-width="1" />
+<text x="815" y="198" font-size="9" fill="#495057" text-anchor="middle" >MC</text>
+<rect x="798" y="226" width="34" height="52" fill="#e9ecef" stroke="#495057" stroke-width="1" />
+<text x="815" y="255" font-size="9" fill="#495057" text-anchor="middle" >MC</text>
+<rect x="798" y="283" width="34" height="52" fill="#e9ecef" stroke="#495057" stroke-width="1" />
+<text x="815" y="312" font-size="9" fill="#495057" text-anchor="middle" >MC</text>
+<rect x="798" y="340" width="34" height="52" fill="#e9ecef" stroke="#495057" stroke-width="1" />
+<text x="815" y="369" font-size="9" fill="#495057" text-anchor="middle" >MC</text>
+<rect x="798" y="397" width="34" height="52" fill="#e9ecef" stroke="#495057" stroke-width="1" />
+<text x="815" y="426" font-size="9" fill="#495057" text-anchor="middle" >MC</text>
+<rect x="840" y="112" width="50" height="108" fill="#f1f3f5" stroke="#868e96" stroke-width="1" />
+<text x="865" y="166" font-size="11" fill="#212529" text-anchor="middle" transform="rotate(-90 865 166)">HBM</text>
+<rect x="840" y="226" width="50" height="108" fill="#f1f3f5" stroke="#868e96" stroke-width="1" />
+<text x="865" y="280" font-size="11" fill="#212529" text-anchor="middle" transform="rotate(-90 865 280)">HBM</text>
+<rect x="840" y="340" width="50" height="108" fill="#f1f3f5" stroke="#868e96" stroke-width="1" />
+<text x="865" y="394" font-size="11" fill="#212529" text-anchor="middle" transform="rotate(-90 865 394)">HBM</text>
+<rect x="130" y="460" width="660" height="18" fill="#dee2e6" stroke="#495057" stroke-width="1" />
+<text x="460" y="473" font-size="10" fill="#495057" text-anchor="middle" >high-speed hub</text>
+<rect x="131.0" y="482" width="34.6" height="18" fill="#b2f2bb" stroke="#2f9e44" stroke-width="0.8" />
+<rect x="167.67000000000002" y="482" width="34.6" height="18" fill="#b2f2bb" stroke="#2f9e44" stroke-width="0.8" />
+<rect x="204.34" y="482" width="34.6" height="18" fill="#b2f2bb" stroke="#2f9e44" stroke-width="0.8" />
+<rect x="241.01" y="482" width="34.6" height="18" fill="#b2f2bb" stroke="#2f9e44" stroke-width="0.8" />
+<rect x="277.68" y="482" width="34.6" height="18" fill="#b2f2bb" stroke="#2f9e44" stroke-width="0.8" />
+<rect x="314.35" y="482" width="34.6" height="18" fill="#b2f2bb" stroke="#2f9e44" stroke-width="0.8" />
+<rect x="351.02" y="482" width="34.6" height="18" fill="#b2f2bb" stroke="#2f9e44" stroke-width="0.8" />
+<rect x="387.69" y="482" width="34.6" height="18" fill="#b2f2bb" stroke="#2f9e44" stroke-width="0.8" />
+<rect x="424.36" y="482" width="34.6" height="18" fill="#b2f2bb" stroke="#2f9e44" stroke-width="0.8" />
+<rect x="461.03000000000003" y="482" width="34.6" height="18" fill="#b2f2bb" stroke="#2f9e44" stroke-width="0.8" />
+<rect x="497.70000000000005" y="482" width="34.6" height="18" fill="#b2f2bb" stroke="#2f9e44" stroke-width="0.8" />
+<rect x="534.37" y="482" width="34.6" height="18" fill="#b2f2bb" stroke="#2f9e44" stroke-width="0.8" />
+<rect x="571.04" y="482" width="34.6" height="18" fill="#b2f2bb" stroke="#2f9e44" stroke-width="0.8" />
+<rect x="607.71" y="482" width="34.6" height="18" fill="#b2f2bb" stroke="#2f9e44" stroke-width="0.8" />
+<rect x="644.38" y="482" width="34.6" height="18" fill="#b2f2bb" stroke="#2f9e44" stroke-width="0.8" />
+<rect x="681.0500000000001" y="482" width="34.6" height="18" fill="#b2f2bb" stroke="#2f9e44" stroke-width="0.8" />
+<rect x="717.72" y="482" width="34.6" height="18" fill="#b2f2bb" stroke="#2f9e44" stroke-width="0.8" />
+<rect x="754.39" y="482" width="34.6" height="18" fill="#b2f2bb" stroke="#2f9e44" stroke-width="0.8" />
+<text x="460" y="516" font-size="11" fill="#212529" text-anchor="middle" >18 NVLink 4 links: 900 GB/s in all</text>
+<text x="20" y="544" font-size="12" fill="#495057" text-anchor="start" >MC: a 512-bit memory controller. HBM: one stack, on the same package, beside the die. Each GPC's 18 small boxes are its SMs, in 9 pairs (TPCs).</text>
+<text x="20" y="560" font-size="12" fill="#495057" text-anchor="start" >The whitepaper draws the full die. Which SMs, stack and L2 slices an H100 has switched off is not drawn, and need not be the same from chip to chip.</text>
+</svg>

@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 660" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#495057"/></marker><marker id="ar-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2a78d6"/></marker><marker id="ar-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#eb6834"/></marker><marker id="ar-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ae3ec9"/></marker><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#f8f9fa"/><line x1="0" y1="0" x2="0" y2="7" stroke="#ced4da" stroke-width="3"/></pattern></defs>
+<rect width="920" height="660" fill="#ffffff"/>
+<text x="20" y="26" font-size="15" font-weight="600" fill="#212529">One H100 SM, redrawn from NVIDIA's whitepaper (its Figure 7)</text>
+<text x="20" y="44" fill="#495057">Four partitions, each a quarter of the SM with its own scheduler and registers; the instruction cache, TMA, L1 and texture units shared.</text>
+<rect x="20" y="58" width="880" height="20" fill="#a5d8ff" stroke="#495057" stroke-width="1" />
+<text x="460" y="72" font-size="11" fill="#212529" text-anchor="middle" >L1 instruction cache</text>
+<rect x="20" y="86" width="435" height="224" fill="#f8f9fa" stroke="#495057" stroke-width="1" />
+<text x="28" y="100" font-size="10" fill="#868e96" text-anchor="start" >partition 0</text>
+<rect x="28" y="106" width="419" height="18" fill="#a5d8ff" stroke="#495057" stroke-width="1" />
+<text x="237" y="119" font-size="11" fill="#212529" text-anchor="middle" >L0 instruction cache</text>
+<rect x="28" y="128" width="419" height="18" fill="#ffc078" stroke="#e8590c" stroke-width="1" />
+<text x="237" y="141" font-size="11" fill="#212529" text-anchor="middle" >warp scheduler: 1 warp instruction a clock (32 threads)</text>
+<rect x="28" y="150" width="419" height="18" fill="#e8a87c" stroke="#e8590c" stroke-width="1" />
+<text x="237" y="163" font-size="11" fill="#212529" text-anchor="middle" >dispatch unit (32 threads a clock)</text>
+<rect x="28" y="172" width="419" height="30" fill="#a5b4c4" stroke="#495057" stroke-width="1" />
+<text x="237" y="192" font-size="12" fill="#212529" text-anchor="middle" font-weight="600" >register file: 16,384 × 32-bit = 64 KB</text>
+<rect x="28" y="206" width="60" height="72" fill="#b2f2bb" stroke="#2f9e44" stroke-width="1" />
+<text x="58.0" y="238" font-size="12" fill="#212529" text-anchor="middle" font-weight="600" >16 ×</text>
+<text x="58.0" y="254" font-size="11" fill="#212529" text-anchor="middle" >INT32</text>
+<rect x="92" y="206" width="90" height="72" fill="#b2f2bb" stroke="#2f9e44" stroke-width="1" />
+<text x="137.0" y="238" font-size="12" fill="#212529" text-anchor="middle" font-weight="600" >32 ×</text>
+<text x="137.0" y="254" font-size="11" fill="#212529" text-anchor="middle" >FP32</text>
+<rect x="186" y="206" width="60" height="72" fill="#b2f2bb" stroke="#2f9e44" stroke-width="1" />
+<text x="216.0" y="238" font-size="12" fill="#212529" text-anchor="middle" font-weight="600" >16 ×</text>
+<text x="216.0" y="254" font-size="11" fill="#212529" text-anchor="middle" >FP64</text>
+<rect x="250" y="206" width="197" height="72" fill="#8ce99a" stroke="#2f9e44" stroke-width="1.5" />
+<text x="348.5" y="238" font-size="13" fill="#212529" text-anchor="middle" font-weight="600" >tensor core</text>
+<text x="348.5" y="254" font-size="11" fill="#212529" text-anchor="middle" >4th generation</text>
+<rect x="28" y="282" width="300" height="22" fill="#ffc9c9" stroke="#e03131" stroke-width="1" />
+<text x="178" y="297" font-size="11" fill="#212529" text-anchor="middle" >8 × LD/ST (load/store)</text>
+<rect x="332" y="282" width="115" height="22" fill="#ffc9c9" stroke="#e03131" stroke-width="1" />
+<text x="389" y="297" font-size="11" fill="#212529" text-anchor="middle" >SFU</text>
+<rect x="465" y="86" width="435" height="224" fill="#f8f9fa" stroke="#495057" stroke-width="1" />
+<text x="473" y="100" font-size="10" fill="#868e96" text-anchor="start" >partition 1</text>
+<rect x="473" y="106" width="419" height="18" fill="#a5d8ff" stroke="#495057" stroke-width="1" />
+<text x="682" y="119" font-size="11" fill="#212529" text-anchor="middle" >L0 instruction cache</text>
+<rect x="473" y="128" width="419" height="18" fill="#ffc078" stroke="#e8590c" stroke-width="1" />
+<text x="682" y="141" font-size="11" fill="#212529" text-anchor="middle" >warp scheduler: 1 warp instruction a clock (32 threads)</text>
+<rect x="473" y="150" width="419" height="18" fill="#e8a87c" stroke="#e8590c" stroke-width="1" />
+<text x="682" y="163" font-size="11" fill="#212529" text-anchor="middle" >dispatch unit (32 threads a clock)</text>
+<rect x="473" y="172" width="419" height="30" fill="#a5b4c4" stroke="#495057" stroke-width="1" />
+<text x="682" y="192" font-size="12" fill="#212529" text-anchor="middle" font-weight="600" >register file: 16,384 × 32-bit = 64 KB</text>
+<rect x="473" y="206" width="60" height="72" fill="#b2f2bb" stroke="#2f9e44" stroke-width="1" />
+<text x="503.0" y="238" font-size="12" fill="#212529" text-anchor="middle" font-weight="600" >16 ×</text>
+<text x="503.0" y="254" font-size="11" fill="#212529" text-anchor="middle" >INT32</text>
+<rect x="537" y="206" width="90" height="72" fill="#b2f2bb" stroke="#2f9e44" stroke-width="1" />
+<text x="582.0" y="238" font-size="12" fill="#212529" text-anchor="middle" font-weight="600" >32 ×</text>
+<text x="582.0" y="254" font-size="11" fill="#212529" text-anchor="middle" >FP32</text>
+<rect x="631" y="206" width="60" height="72" fill="#b2f2bb" stroke="#2f9e44" stroke-width="1" />
+<text x="661.0" y="238" font-size="12" fill="#212529" text-anchor="middle" font-weight="600" >16 ×</text>
+<text x="661.0" y="254" font-size="11" fill="#212529" text-anchor="middle" >FP64</text>
+<rect x="695" y="206" width="197" height="72" fill="#8ce99a" stroke="#2f9e44" stroke-width="1.5" />
+<text x="793.5" y="238" font-size="13" fill="#212529" text-anchor="middle" font-weight="600" >tensor core</text>
+<text x="793.5" y="254" font-size="11" fill="#212529" text-anchor="middle" >4th generation</text>
+<rect x="473" y="282" width="300" height="22" fill="#ffc9c9" stroke="#e03131" stroke-width="1" />
+<text x="623" y="297" font-size="11" fill="#212529" text-anchor="middle" >8 × LD/ST (load/store)</text>
+<rect x="777" y="282" width="115" height="22" fill="#ffc9c9" stroke="#e03131" stroke-width="1" />
+<text x="834" y="297" font-size="11" fill="#212529" text-anchor="middle" >SFU</text>
+<rect x="20" y="318" width="435" height="224" fill="#f8f9fa" stroke="#495057" stroke-width="1" />
+<text x="28" y="332" font-size="10" fill="#868e96" text-anchor="start" >partition 2</text>
+<rect x="28" y="338" width="419" height="18" fill="#a5d8ff" stroke="#495057" stroke-width="1" />
+<text x="237" y="351" font-size="11" fill="#212529" text-anchor="middle" >L0 instruction cache</text>
+<rect x="28" y="360" width="419" height="18" fill="#ffc078" stroke="#e8590c" stroke-width="1" />
+<text x="237" y="373" font-size="11" fill="#212529" text-anchor="middle" >warp scheduler: 1 warp instruction a clock (32 threads)</text>
+<rect x="28" y="382" width="419" height="18" fill="#e8a87c" stroke="#e8590c" stroke-width="1" />
+<text x="237" y="395" font-size="11" fill="#212529" text-anchor="middle" >dispatch unit (32 threads a clock)</text>
+<rect x="28" y="404" width="419" height="30" fill="#a5b4c4" stroke="#495057" stroke-width="1" />
+<text x="237" y="424" font-size="12" fill="#212529" text-anchor="middle" font-weight="600" >register file: 16,384 × 32-bit = 64 KB</text>
+<rect x="28" y="438" width="60" height="72" fill="#b2f2bb" stroke="#2f9e44" stroke-width="1" />
+<text x="58.0" y="470" font-size="12" fill="#212529" text-anchor="middle" font-weight="600" >16 ×</text>
+<text x="58.0" y="486" font-size="11" fill="#212529" text-anchor="middle" >INT32</text>
+<rect x="92" y="438" width="90" height="72" fill="#b2f2bb" stroke="#2f9e44" stroke-width="1" />
+<text x="137.0" y="470" font-size="12" fill="#212529" text-anchor="middle" font-weight="600" >32 ×</text>
+<text x="137.0" y="486" font-size="11" fill="#212529" text-anchor="middle" >FP32</text>
+<rect x="186" y="438" width="60" height="72" fill="#b2f2bb" stroke="#2f9e44" stroke-width="1" />
+<text x="216.0" y="470" font-size="12" fill="#212529" text-anchor="middle" font-weight="600" >16 ×</text>
+<text x="216.0" y="486" font-size="11" fill="#212529" text-anchor="middle" >FP64</text>
+<rect x="250" y="438" width="197" height="72" fill="#8ce99a" stroke="#2f9e44" stroke-width="1.5" />
+<text x="348.5" y="470" font-size="13" fill="#212529" text-anchor="middle" font-weight="600" >tensor core</text>
+<text x="348.5" y="486" font-size="11" fill="#212529" text-anchor="middle" >4th generation</text>
+<rect x="28" y="514" width="300" height="22" fill="#ffc9c9" stroke="#e03131" stroke-width="1" />
+<text x="178" y="529" font-size="11" fill="#212529" text-anchor="middle" >8 × LD/ST (load/store)</text>
+<rect x="332" y="514" width="115" height="22" fill="#ffc9c9" stroke="#e03131" stroke-width="1" />
+<text x="389" y="529" font-size="11" fill="#212529" text-anchor="middle" >SFU</text>
+<rect x="465" y="318" width="435" height="224" fill="#f8f9fa" stroke="#495057" stroke-width="1" />
+<text x="473" y="332" font-size="10" fill="#868e96" text-anchor="start" >partition 3</text>
+<rect x="473" y="338" width="419" height="18" fill="#a5d8ff" stroke="#495057" stroke-width="1" />
+<text x="682" y="351" font-size="11" fill="#212529" text-anchor="middle" >L0 instruction cache</text>
+<rect x="473" y="360" width="419" height="18" fill="#ffc078" stroke="#e8590c" stroke-width="1" />
+<text x="682" y="373" font-size="11" fill="#212529" text-anchor="middle" >warp scheduler: 1 warp instruction a clock (32 threads)</text>
+<rect x="473" y="382" width="419" height="18" fill="#e8a87c" stroke="#e8590c" stroke-width="1" />
+<text x="682" y="395" font-size="11" fill="#212529" text-anchor="middle" >dispatch unit (32 threads a clock)</text>
+<rect x="473" y="404" width="419" height="30" fill="#a5b4c4" stroke="#495057" stroke-width="1" />
+<text x="682" y="424" font-size="12" fill="#212529" text-anchor="middle" font-weight="600" >register file: 16,384 × 32-bit = 64 KB</text>
+<rect x="473" y="438" width="60" height="72" fill="#b2f2bb" stroke="#2f9e44" stroke-width="1" />
+<text x="503.0" y="470" font-size="12" fill="#212529" text-anchor="middle" font-weight="600" >16 ×</text>
+<text x="503.0" y="486" font-size="11" fill="#212529" text-anchor="middle" >INT32</text>
+<rect x="537" y="438" width="90" height="72" fill="#b2f2bb" stroke="#2f9e44" stroke-width="1" />
+<text x="582.0" y="470" font-size="12" fill="#212529" text-anchor="middle" font-weight="600" >32 ×</text>
+<text x="582.0" y="486" font-size="11" fill="#212529" text-anchor="middle" >FP32</text>
+<rect x="631" y="438" width="60" height="72" fill="#b2f2bb" stroke="#2f9e44" stroke-width="1" />
+<text x="661.0" y="470" font-size="12" fill="#212529" text-anchor="middle" font-weight="600" >16 ×</text>
+<text x="661.0" y="486" font-size="11" fill="#212529" text-anchor="middle" >FP64</text>
+<rect x="695" y="438" width="197" height="72" fill="#8ce99a" stroke="#2f9e44" stroke-width="1.5" />
+<text x="793.5" y="470" font-size="13" fill="#212529" text-anchor="middle" font-weight="600" >tensor core</text>
+<text x="793.5" y="486" font-size="11" fill="#212529" text-anchor="middle" >4th generation</text>
+<rect x="473" y="514" width="300" height="22" fill="#ffc9c9" stroke="#e03131" stroke-width="1" />
+<text x="623" y="529" font-size="11" fill="#212529" text-anchor="middle" >8 × LD/ST (load/store)</text>
+<rect x="777" y="514" width="115" height="22" fill="#ffc9c9" stroke="#e03131" stroke-width="1" />
+<text x="834" y="529" font-size="11" fill="#212529" text-anchor="middle" >SFU</text>
+<rect x="20" y="552" width="880" height="22" fill="#b2f2bb" stroke="#2f9e44" stroke-width="1.5" />
+<text x="460" y="567" font-size="12" fill="#212529" text-anchor="middle" font-weight="600" >Tensor Memory Accelerator (one per SM)</text>
+<rect x="20" y="578" width="880" height="26" fill="#a5d8ff" stroke="#495057" stroke-width="1" />
+<text x="460" y="595" font-size="12" fill="#212529" text-anchor="middle" font-weight="600" >256 KB: L1 data cache and shared memory (up to 228 KB of it shared)</text>
+<rect x="20" y="608" width="214" height="18" fill="#74c0fc" stroke="#495057" stroke-width="1" />
+<text x="127" y="621" font-size="11" fill="#212529" text-anchor="middle" >texture</text>
+<rect x="242" y="608" width="214" height="18" fill="#74c0fc" stroke="#495057" stroke-width="1" />
+<text x="349" y="621" font-size="11" fill="#212529" text-anchor="middle" >texture</text>
+<rect x="464" y="608" width="214" height="18" fill="#74c0fc" stroke="#495057" stroke-width="1" />
+<text x="571" y="621" font-size="11" fill="#212529" text-anchor="middle" >texture</text>
+<rect x="686" y="608" width="214" height="18" fill="#74c0fc" stroke="#495057" stroke-width="1" />
+<text x="793" y="621" font-size="11" fill="#212529" text-anchor="middle" >texture</text>
+<text x="20" y="648" font-size="11" fill="#495057" text-anchor="start" >Per SM: 128 FP32, 64 INT32 and 64 FP64 units, 4 tensor cores, 65,536 registers (256 KB), 32 LD/ST units. SFU: special functions (sine, reciprocal, ...).</text>
+</svg>
