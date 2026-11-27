@@ -15,12 +15,6 @@ GPU code myself and measuring it. This site is where that work ends up:
   backward passes, tensor cores, mixed precision, distributed training, GPU hardware, and optimizers.
 - **[CV](https://ducbachsong.github.io/cv/)** and **[Contact](https://ducbachsong.github.io/contact/)**.
 
-| The posts, by topic | A post, with its "On this page" rail |
-|---|---|
-| ![The posts page](images/readme/posts.png) | ![A post](images/readme/post.png) |
-| **Dark mode** | **Contact** |
-| ![A post in dark mode](images/readme/post-dark.png) | ![The contact page](images/readme/contact.png) |
-
 ---
 
 ## What changed in the November 2026 redesign
