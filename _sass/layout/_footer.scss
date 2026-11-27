@@ -17,8 +17,8 @@
   /* keep footer in normal document flow so custom widgets do not overlap content */
   height: auto;
 
-  /* keep the footer at the end of the page, after the content, instead of
-     pinned over the window; _main.js gives body a bottom margin of its height */
+  // At the end of the page, after the content, not pinned over the window: _main.js gives body a bottom
+  // margin of the footer's height.
   position: absolute;
   bottom: 0;
 

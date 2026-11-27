@@ -1,13 +1,8 @@
-/* ==========================================================================
-   MODERN LAYER
-   Loaded last: type, colour, cards, tables, figures, the reading aids
-   (contents rail, progress bar, back-to-top, heading links, copy buttons),
-   and the fixes that keep wide content from pushing a phone's page sideways.
-   Everything here only overrides; delete the import in main.scss to undo it.
-   ========================================================================== */
+// _modern.scss — the redesign's layer over the theme, loaded last; remove its import in main.scss to undo it.
 
-/* ---- colours ------------------------------------------------------------ */
+// ── colours ──────────────────────────────────────────────────────────────────
 
+/// The light theme's colours: the theme's own variables, and the redesign's (--m-*).
 :root {
   --global-bg-color               : #ffffff;
   --global-text-color             : #1f2328;
@@ -36,6 +31,7 @@
   --m-header-bg     : rgba(255, 255, 255, 0.82);
 }
 
+/// The dark theme's: the same names, darker and more neutral than the theme's.
 html[data-theme="dark"] {
   --global-bg-color               : #0f1216;
   --global-text-color             : #e6edf3;
@@ -63,12 +59,14 @@ html[data-theme="dark"] {
   --m-header-bg     : rgba(15, 18, 22, 0.78);
 }
 
-/* ---- type --------------------------------------------------------------- */
+// ── type ─────────────────────────────────────────────────────────────────────
 
+/// The page, scrolling to an anchor.
 html {
   scroll-padding-top: calc(#{$masthead-height} + 16px);   // anchors land below the sticky header
 }
 
+/// System fonts, in the theme's colours.
 body {
   padding-top: 0 !important;    // the theme's script pads the body for the old fixed header; it is sticky now
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -78,6 +76,7 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/// Headings in the body's font, set a little tighter.
 h1, h2, h3, h4, h5, h6 {
   font-family: inherit;
   color: var(--global-text-color);
@@ -85,10 +84,12 @@ h1, h2, h3, h4, h5, h6 {
   line-height: 1.25;
 }
 
+/// Code in the system's monospace font.
 code, kbd, pre, samp {
   font-family: ui-monospace, "SFMono-Regular", "Cascadia Code", Menlo, Consolas, monospace;
 }
 
+/// Links in the accent colour, underlined on hover.
 a {
   color: var(--global-link-color);
   text-decoration: none;
@@ -98,6 +99,7 @@ a {
   &:hover   { color: var(--global-link-color-hover); text-decoration: underline; text-underline-offset: 3px; }
 }
 
+/// The text column: roomier lines; links inside the text always underlined, lightly.
 .page__content {
   line-height: 1.72;
   overflow-wrap: break-word;
@@ -134,6 +136,7 @@ a {
   }
 }
 
+/// A page's title, growing with the window from 1.7 to 2.35 rem.
 .page__title {
   font-size: unquote("clamp(1.7rem, 1.2rem + 1.6vw, 2.35rem)");
   font-weight: 750;
@@ -142,8 +145,9 @@ a {
   margin-bottom: 0.4em;
 }
 
-/* ---- the header --------------------------------------------------------- */
+// ── the header ───────────────────────────────────────────────────────────────
 
+/// The header: stays at the top as the page scrolls, on a frosted background.
 .masthead {
   position: sticky;
   top: 0;
@@ -154,6 +158,7 @@ a {
   border-bottom: 1px solid var(--global-border-color);
 }
 
+/// The header's links, with the accent line under the current one.
 .greedy-nav {
   background: transparent;
 
@@ -181,8 +186,9 @@ a {
 }
 
 
-/* ---- the author sidebar ------------------------------------------------- */
+// ── the author sidebar ───────────────────────────────────────────────────────
 
+/// The sidebar's photo: square corners and a thin border.
 .author__avatar img {
   border-radius: 4px;
   padding: 0;
@@ -192,14 +198,15 @@ a {
 
 .author__name { font-weight: 700; letter-spacing: -0.01em; }
 
+/// The sidebar's links: in the text colour, the accent on hover.
 .author__urls {
   a { color: var(--global-text-color); &:hover { color: var(--global-link-color); text-decoration: none; } }
   li { margin-bottom: 4px; }
 }
 
-/* ---- topic links ---------------------------------------------------------- */
+// ── topic links ──────────────────────────────────────────────────────────────
 
-// tags and categories under a post: plain squared labels
+/// The tags and categories under a post: plain labels with square corners.
 .page__taxonomy-item {
   display: inline-block;
   padding: 0.15em 0.55em;
@@ -213,7 +220,7 @@ a {
   &:hover { border-color: var(--m-accent); color: var(--global-link-color) !important; }
 }
 
-// a count next to a topic: just a muted number
+/// A count beside a topic on the categories page: a plain, muted number.
 .topic-index__count {
   margin-left: 0.3em;
   font-size: 0.85em;
@@ -223,7 +230,7 @@ a {
   padding: 0;
 }
 
-// the posts page's topics, as a menu row like the header's
+/// The posts page's topics: a menu row like the header's, its label on the line above.
 .topic-nav {
   display: flex;
   flex-direction: column;     // the label on its own line, the topics below it
@@ -234,6 +241,7 @@ a {
   font-size: 0.92em;
 }
 
+/// "Follow a topic", small and in capitals.
 .topic-nav__label {
   flex: none;
   display: flex;
@@ -246,12 +254,14 @@ a {
   color: var(--global-text-color-light);
 }
 
+/// The topics, wrapping onto another line when they do not fit.
 .topic-nav__items {
   display: flex;
   flex-wrap: wrap;
   column-gap: 1.15em;
 }
 
+/// One topic: an accent line grows under it on hover.
 .topic-nav__item {
   flex: none;
   position: relative;
@@ -277,6 +287,7 @@ a {
   &:hover::after { transform: scaleX(1); }
 }
 
+/// The topic's number of posts.
 .topic-nav__count {
   margin-left: 0.4em;
   font-size: 0.8em;
@@ -284,6 +295,7 @@ a {
   color: var(--global-text-color-light);
 }
 
+/// On phones, the topics stay on one line and scroll sideways, fading out at the right.
 @media (max-width: 600px) {
   .topic-nav__item { padding: 0.55em 0 0.7em; }
   .topic-nav__items {
@@ -297,8 +309,9 @@ a {
   }
 }
 
-/* ---- post lists: cards -------------------------------------------------- */
+// ── post lists: cards ────────────────────────────────────────────────────────
 
+/// A year's heading in a list of posts.
 .archive__subtitle {
   color: var(--global-text-color-light);
   font-size: 0.8em;
@@ -309,6 +322,7 @@ a {
   margin-top: 2em;
 }
 
+/// A post in a list, as a card that lifts on hover.
 .list__item .archive__item {
   position: relative;
   margin-bottom: 1rem;
@@ -325,6 +339,7 @@ a {
   }
 }
 
+/// The card's title; its link covers the whole card.
 .archive__item-title {
   margin: 0 0 0.35em;
   font-size: 1.15em;
@@ -339,6 +354,7 @@ a {
   a[rel="permalink"]::after { content: ""; position: absolute; inset: 0; border-radius: var(--m-radius); }
 }
 
+/// The card's one meta line: date · updated · reading time · topics.
 .archive__item-meta {
   display: flex;
   flex-wrap: wrap;
@@ -357,6 +373,7 @@ a {
   }
 }
 
+/// The card's summary, cut to three lines.
 .archive__item-excerpt {
   margin-top: 0;
   font-size: 0.92em;
@@ -369,8 +386,9 @@ a {
   p { margin: 0; color: inherit; }
 }
 
-/* ---- a post's header ---------------------------------------------------- */
+// ── a post's header ──────────────────────────────────────────────────────────
 
+/// A post's one header line: date · updated · reading time.
 .page__meta-line {
   display: flex;
   flex-wrap: wrap;
@@ -382,8 +400,9 @@ a {
   i { margin-right: 0.35em; opacity: 0.8; }
 }
 
-/* ---- tables ------------------------------------------------------------- */
+// ── tables ───────────────────────────────────────────────────────────────────
 
+/// Tables: a header band, alternating rows, the row under the mouse marked; wide ones scroll.
 .page__content table {
   display: block;            // wide tables scroll inside themselves
   max-width: 100%;
@@ -416,8 +435,9 @@ a {
   tbody tr:hover td { background: var(--m-accent-soft); }
 }
 
-/* ---- figures and captions ----------------------------------------------- */
+// ── figures and captions ─────────────────────────────────────────────────────
 
+/// Figures (p.m-figure, from reader.js) framed on white, their captions (p.m-caption) under them.
 .page__content {
   img { max-width: 100%; height: auto; }
 
@@ -449,6 +469,7 @@ a {
   table + p > em:only-child { font-style: normal; font-size: 0.92em; color: var(--global-fig-caption-color); }
 }
 
+/// A figure full screen over the dimmed page; reader.js opens it on a click.
 .m-lightbox {
   position: fixed;
   inset: 0;
@@ -464,10 +485,12 @@ a {
   img { max-width: 96vw; max-height: 94vh; background: #fff; border-radius: 4px; }
 }
 
+/// The lightbox fading in.
 @keyframes m-fade { from { opacity: 0; } to { opacity: 1; } }
 
-/* ---- code --------------------------------------------------------------- */
+// ── code ─────────────────────────────────────────────────────────────────────
 
+/// Inline code in a light box; code blocks framed, scrolling sideways when wide.
 .page__content {
   p > code, li > code, td > code {
     padding: 0.12em 0.38em;
@@ -491,6 +514,7 @@ a {
   }
 }
 
+/// A code block's Copy button (reader.js adds it): shown on hover, always on touch screens.
 .m-copy {
   position: absolute;
   top: 8px;
@@ -511,8 +535,9 @@ a {
 div.highlighter-rouge:hover .m-copy, figure.highlight:hover .m-copy, .m-copy:focus { opacity: 1; }
 @media (hover: none) { .m-copy { opacity: 1; } }   // touch screens have no hover
 
-/* ---- equations ------------------------------------------------------------ */
+// ── equations ────────────────────────────────────────────────────────────────
 
+/// Display equations scroll sideways instead of widening the page.
 mjx-container[display="true"], .MathJax_Display, .katex-display {
   overflow-x: auto;
   overflow-y: hidden;
@@ -520,8 +545,9 @@ mjx-container[display="true"], .MathJax_Display, .katex-display {
   padding: 0.2em 0;
 }
 
-/* ---- headings you can link to ----------------------------------------------- */
+// ── heading links ────────────────────────────────────────────────────────────
 
+/// A heading's # link (reader.js adds it), shown on hover.
 .page__content :is(h2, h3, h4)[id] { position: relative; }
 
 .m-anchor {
@@ -535,8 +561,9 @@ mjx-container[display="true"], .MathJax_Display, .katex-display {
 
 .page__content :is(h2, h3, h4):hover .m-anchor, .m-anchor:focus { opacity: 1; }
 
-/* ---- the contents: a folding box in the post, a rail beside it ------------- */
+// ── the contents: a folding box in the post, a rail beside it ────────────────
 
+/// A post's contents folded into one line, "Contents · N sections" (reader.js wraps them).
 details.m-toc {
   margin: 1.5em 0 2em;
   border: 1px solid var(--global-border-color);
@@ -569,6 +596,7 @@ details.m-toc {
   }
 }
 
+/// The "On this page" rail beside the text, the current section marked (reader.js places it).
 .m-rail {
   position: fixed;
   top: calc(#{$masthead-height} + 28px);
@@ -606,8 +634,9 @@ details.m-toc {
   }
 }
 
-/* ---- progress bar and back-to-top -------------------------------------------- */
+// ── progress bar and back-to-top ─────────────────────────────────────────────
 
+/// The reading progress, a thin bar along the top of the window.
 .m-progress {
   position: fixed;
   top: 0;
@@ -621,6 +650,7 @@ details.m-toc {
   pointer-events: none;
 }
 
+/// The back-to-top button, shown once the page has scrolled 900 px.
 .m-top {
   position: fixed;
   right: 22px;
@@ -644,14 +674,16 @@ details.m-toc {
   &:hover { color: var(--m-accent); border-color: var(--m-accent); }
 }
 
-/* ---- post series box --------------------------------------------------------- */
+// ── the post series box ──────────────────────────────────────────────────────
 
+/// The series box, with square corners like the rest.
 .post-series, details.post-series {
   border-radius: var(--m-radius) !important;
 }
 
-/* ---- footer ----------------------------------------------------------------- */
+// ── the footer ───────────────────────────────────────────────────────────────
 
+/// The footer: a light band, its links muted.
 .page__footer {
   border-top: 1px solid var(--global-border-color);
   background: var(--global-footer-bg-color);
@@ -662,14 +694,16 @@ details.m-toc {
 
 .page__footer-follow .social-icons a { text-transform: none; font-weight: 500; }
 
-/* ---- the contact page ------------------------------------------------------ */
+// ── the contact page ─────────────────────────────────────────────────────────
 
+/// The contact page's first line, a little larger and muted.
 .contact-lead {
   font-size: 1.08em;
   color: var(--global-text-color-light) !important;
   max-width: 38em;
 }
 
+/// "Elsewhere", small and in capitals.
 .contact-heading {
   margin-top: 2em !important;
   border-bottom: 0 !important;
@@ -680,6 +714,7 @@ details.m-toc {
   color: var(--global-text-color-light) !important;
 }
 
+/// The email card and its Copy address button side by side, one above the other when narrow.
 .contact-primary {
   max-width: 40em;
   display: flex;
@@ -691,6 +726,7 @@ details.m-toc {
   .contact-card { flex: 1 1 22em; }
 }
 
+/// The other cards: GitHub, Hugging Face and LinkedIn.
 .contact-grid {
   max-width: 40em;
   display: grid;
@@ -698,6 +734,7 @@ details.m-toc {
   gap: 0.75em;
 }
 
+/// One card: an icon, a label over the address, an arrow that moves on hover.
 .page__content a.contact-card {
   display: flex;
   align-items: center;
@@ -718,11 +755,13 @@ details.m-toc {
   }
 }
 
+/// The email card, marked by an accent edge.
 .contact-card--primary {
   border-left: 3px solid var(--m-accent) !important;
   .contact-card__value { font-size: 1.05em; }
 }
 
+/// The card's icon, in a small square.
 .contact-card__icon {
   flex: none;
   display: inline-flex;
@@ -737,8 +776,10 @@ details.m-toc {
   color: var(--global-text-color);
 }
 
+/// The label over the address.
 .contact-card__text { display: flex; flex-direction: column; min-width: 0; }
 
+/// "Email", "GitHub", ...: small capitals.
 .contact-card__label {
   font-size: 0.72rem;
   font-weight: 700;
@@ -747,6 +788,7 @@ details.m-toc {
   color: var(--global-text-color-light);
 }
 
+/// The address, cut with … when it does not fit.
 .contact-card__value {
   font-weight: 600;
   overflow: hidden;
@@ -754,12 +796,14 @@ details.m-toc {
   white-space: nowrap;
 }
 
+/// The arrow at the card's right.
 .contact-card__go {
   margin-left: auto;
   color: var(--global-text-color-light);
   transition: color 0.15s ease, transform 0.15s ease;
 }
 
+/// The Copy address button; reader.js copies its data-copy.
 .contact-copy {
   flex: 0 0 auto;
   padding: 0 1.2em;
@@ -776,16 +820,19 @@ details.m-toc {
   &:hover { border-color: var(--m-accent); color: var(--m-accent); }
 }
 
-/* ---- small screens ---------------------------------------------------------- */
+// ── small screens ────────────────────────────────────────────────────────────
 
+/// The columns may shrink below their content's width, so wide content scrolls inside them, not the page.
 #main, .page, .page__inner-wrap, .page__content { min-width: 0; }
 
+/// Phones: less padding in the cards, smaller tables, back-to-top nearer the corner.
 @media (max-width: 600px) {
   .list__item .archive__item { padding: 1rem 1rem 0.3rem; }
   .page__content table { font-size: 0.8em; }
   .m-top { right: 14px; bottom: 14px; }
 }
 
+/// No movement for readers who ask for less.
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
   html { scroll-behavior: auto; }
