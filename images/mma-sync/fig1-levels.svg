@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 410" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">
+  <rect width="780" height="410" fill="#ffffff"/>
+  <text x="20" y="26" text-anchor="start" fill="#212529" font-size="15" font-weight="600">The pieces of mma_matmul_bf16, from a block down to one lane</text>
+  <text x="20" y="44" text-anchor="start" fill="#495057">Each panel zooms into the shaded part of the one before. Sizes are rows × columns of output.</text>
+  <text x="30" y="80" text-anchor="start" fill="#212529" font-weight="600">(a) a block: 128 × 128, 8 warps</text>
+  <rect x="30" y="96" width="56" height="112" fill="#f8f9fa" stroke="#ced4da" stroke-width="1"/>
+  <text x="58" y="156" text-anchor="middle" fill="#868e96" font-size="11">warp 0</text>
+  <rect x="86" y="96" width="56" height="112" fill="#e7f5ff" stroke="#1971c2" stroke-width="1"/>
+  <text x="114" y="156" text-anchor="middle" fill="#212529" font-size="11">warp 1</text>
+  <rect x="142" y="96" width="56" height="112" fill="#f8f9fa" stroke="#ced4da" stroke-width="1"/>
+  <text x="170" y="156" text-anchor="middle" fill="#868e96" font-size="11">warp 2</text>
+  <rect x="198" y="96" width="56" height="112" fill="#f8f9fa" stroke="#ced4da" stroke-width="1"/>
+  <text x="226" y="156" text-anchor="middle" fill="#868e96" font-size="11">warp 3</text>
+  <rect x="30" y="208" width="56" height="112" fill="#f8f9fa" stroke="#ced4da" stroke-width="1"/>
+  <text x="58" y="268" text-anchor="middle" fill="#868e96" font-size="11">warp 4</text>
+  <rect x="86" y="208" width="56" height="112" fill="#f8f9fa" stroke="#ced4da" stroke-width="1"/>
+  <text x="114" y="268" text-anchor="middle" fill="#868e96" font-size="11">warp 5</text>
+  <rect x="142" y="208" width="56" height="112" fill="#f8f9fa" stroke="#ced4da" stroke-width="1"/>
+  <text x="170" y="268" text-anchor="middle" fill="#868e96" font-size="11">warp 6</text>
+  <rect x="198" y="208" width="56" height="112" fill="#f8f9fa" stroke="#ced4da" stroke-width="1"/>
+  <text x="226" y="268" text-anchor="middle" fill="#868e96" font-size="11">warp 7</text>
+  <text x="142" y="338" text-anchor="middle" fill="#495057" font-size="11">4 warps across, 32 columns each</text>
+  <text x="142" y="353" text-anchor="middle" fill="#495057" font-size="11">2 down, 64 rows each</text>
+  <text x="330" y="80" text-anchor="start" fill="#212529" font-weight="600">(b) warp 1: 64 × 32, 16 mma tiles</text>
+  <rect x="330" y="96" width="32" height="64" fill="#f8f9fa" stroke="#ced4da" stroke-width="1"/>
+  <text x="346" y="132" text-anchor="middle" fill="#868e96" font-size="11">0,0</text>
+  <rect x="362" y="96" width="32" height="64" fill="#f8f9fa" stroke="#ced4da" stroke-width="1"/>
+  <text x="378" y="132" text-anchor="middle" fill="#868e96" font-size="11">0,1</text>
+  <rect x="394" y="96" width="32" height="64" fill="#fff4e6" stroke="#e8590c" stroke-width="1"/>
+  <text x="410" y="132" text-anchor="middle" fill="#212529" font-size="11">0,2</text>
+  <rect x="426" y="96" width="32" height="64" fill="#f8f9fa" stroke="#ced4da" stroke-width="1"/>
+  <text x="442" y="132" text-anchor="middle" fill="#868e96" font-size="11">0,3</text>
+  <rect x="330" y="160" width="32" height="64" fill="#f8f9fa" stroke="#ced4da" stroke-width="1"/>
+  <text x="346" y="196" text-anchor="middle" fill="#868e96" font-size="11">1,0</text>
+  <rect x="362" y="160" width="32" height="64" fill="#f8f9fa" stroke="#ced4da" stroke-width="1"/>
+  <text x="378" y="196" text-anchor="middle" fill="#868e96" font-size="11">1,1</text>
+  <rect x="394" y="160" width="32" height="64" fill="#f8f9fa" stroke="#ced4da" stroke-width="1"/>
+  <text x="410" y="196" text-anchor="middle" fill="#868e96" font-size="11">1,2</text>
+  <rect x="426" y="160" width="32" height="64" fill="#f8f9fa" stroke="#ced4da" stroke-width="1"/>
+  <text x="442" y="196" text-anchor="middle" fill="#868e96" font-size="11">1,3</text>
+  <rect x="330" y="224" width="32" height="64" fill="#f8f9fa" stroke="#ced4da" stroke-width="1"/>
+  <text x="346" y="260" text-anchor="middle" fill="#868e96" font-size="11">2,0</text>
+  <rect x="362" y="224" width="32" height="64" fill="#f8f9fa" stroke="#ced4da" stroke-width="1"/>
+  <text x="378" y="260" text-anchor="middle" fill="#868e96" font-size="11">2,1</text>
+  <rect x="394" y="224" width="32" height="64" fill="#f8f9fa" stroke="#ced4da" stroke-width="1"/>
+  <text x="410" y="260" text-anchor="middle" fill="#868e96" font-size="11">2,2</text>
+  <rect x="426" y="224" width="32" height="64" fill="#f8f9fa" stroke="#ced4da" stroke-width="1"/>
+  <text x="442" y="260" text-anchor="middle" fill="#868e96" font-size="11">2,3</text>
+  <rect x="330" y="288" width="32" height="64" fill="#f8f9fa" stroke="#ced4da" stroke-width="1"/>
+  <text x="346" y="324" text-anchor="middle" fill="#868e96" font-size="11">3,0</text>
+  <rect x="362" y="288" width="32" height="64" fill="#f8f9fa" stroke="#ced4da" stroke-width="1"/>
+  <text x="378" y="324" text-anchor="middle" fill="#868e96" font-size="11">3,1</text>
+  <rect x="394" y="288" width="32" height="64" fill="#f8f9fa" stroke="#ced4da" stroke-width="1"/>
+  <text x="410" y="324" text-anchor="middle" fill="#868e96" font-size="11">3,2</text>
+  <rect x="426" y="288" width="32" height="64" fill="#f8f9fa" stroke="#ced4da" stroke-width="1"/>
+  <text x="442" y="324" text-anchor="middle" fill="#868e96" font-size="11">3,3</text>
+  <text x="322" y="132" text-anchor="end" fill="#1971c2" font-size="11">A0</text>
+  <text x="322" y="196" text-anchor="end" fill="#1971c2" font-size="11">A1</text>
+  <text x="322" y="260" text-anchor="end" fill="#1971c2" font-size="11">A2</text>
+  <text x="322" y="324" text-anchor="end" fill="#1971c2" font-size="11">A3</text>
+  <text x="346" y="92" text-anchor="middle" fill="#2f9e44" font-size="11">B0</text>
+  <text x="378" y="92" text-anchor="middle" fill="#2f9e44" font-size="11">B1</text>
+  <text x="410" y="92" text-anchor="middle" fill="#2f9e44" font-size="11">B2</text>
+  <text x="442" y="92" text-anchor="middle" fill="#2f9e44" font-size="11">B3</text>
+  <text x="394" y="370" text-anchor="middle" fill="#495057" font-size="11">tile (i, j) = A fragment i × B fragment j</text>
+  <text x="394" y="385" text-anchor="middle" fill="#495057" font-size="11">4 A + 4 B reads feed 16 mma.sync</text>
+  <text x="560" y="80" text-anchor="start" fill="#212529" font-weight="600">(c) tile (0, 2): C 16 × 8, who holds it</text>
+  <text x="583" y="92" text-anchor="middle" fill="#495057" font-size="10">col 0,1</text>
+  <text x="629" y="92" text-anchor="middle" fill="#495057" font-size="10">col 2,3</text>
+  <text x="675" y="92" text-anchor="middle" fill="#495057" font-size="10">col 4,5</text>
+  <text x="721" y="92" text-anchor="middle" fill="#495057" font-size="10">col 6,7</text>
+  <text x="554" y="107.75" text-anchor="end" fill="#495057" font-size="10">0</text>
+  <rect x="560" y="96" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="583" y="107.75" text-anchor="middle" fill="#495057" font-size="10">lane 0</text>
+  <rect x="606" y="96" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="629" y="107.75" text-anchor="middle" fill="#495057" font-size="10">lane 1</text>
+  <rect x="652" y="96" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="675" y="107.75" text-anchor="middle" fill="#495057" font-size="10">lane 2</text>
+  <rect x="698" y="96" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="721" y="107.75" text-anchor="middle" fill="#495057" font-size="10">lane 3</text>
+  <text x="554" y="123.25" text-anchor="end" fill="#495057" font-size="10">1</text>
+  <rect x="560" y="111.5" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="583" y="123.25" text-anchor="middle" fill="#495057" font-size="10">lane 4</text>
+  <rect x="606" y="111.5" width="46" height="15.5" fill="#fff4e6" stroke="#e8590c" stroke-width="1"/>
+  <text x="629" y="123.25" text-anchor="middle" fill="#212529" font-size="10" font-weight="600">lane 5</text>
+  <rect x="652" y="111.5" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="675" y="123.25" text-anchor="middle" fill="#495057" font-size="10">lane 6</text>
+  <rect x="698" y="111.5" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="721" y="123.25" text-anchor="middle" fill="#495057" font-size="10">lane 7</text>
+  <text x="554" y="138.75" text-anchor="end" fill="#495057" font-size="10">2</text>
+  <rect x="560" y="127" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="583" y="138.75" text-anchor="middle" fill="#495057" font-size="10">lane 8</text>
+  <rect x="606" y="127" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="629" y="138.75" text-anchor="middle" fill="#495057" font-size="10">lane 9</text>
+  <rect x="652" y="127" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="675" y="138.75" text-anchor="middle" fill="#495057" font-size="10">lane 10</text>
+  <rect x="698" y="127" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="721" y="138.75" text-anchor="middle" fill="#495057" font-size="10">lane 11</text>
+  <text x="554" y="154.25" text-anchor="end" fill="#495057" font-size="10">3</text>
+  <rect x="560" y="142.5" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="583" y="154.25" text-anchor="middle" fill="#495057" font-size="10">lane 12</text>
+  <rect x="606" y="142.5" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="629" y="154.25" text-anchor="middle" fill="#495057" font-size="10">lane 13</text>
+  <rect x="652" y="142.5" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="675" y="154.25" text-anchor="middle" fill="#495057" font-size="10">lane 14</text>
+  <rect x="698" y="142.5" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="721" y="154.25" text-anchor="middle" fill="#495057" font-size="10">lane 15</text>
+  <text x="554" y="169.75" text-anchor="end" fill="#495057" font-size="10">4</text>
+  <rect x="560" y="158" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="583" y="169.75" text-anchor="middle" fill="#495057" font-size="10">lane 16</text>
+  <rect x="606" y="158" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="629" y="169.75" text-anchor="middle" fill="#495057" font-size="10">lane 17</text>
+  <rect x="652" y="158" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="675" y="169.75" text-anchor="middle" fill="#495057" font-size="10">lane 18</text>
+  <rect x="698" y="158" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="721" y="169.75" text-anchor="middle" fill="#495057" font-size="10">lane 19</text>
+  <text x="554" y="185.25" text-anchor="end" fill="#495057" font-size="10">5</text>
+  <rect x="560" y="173.5" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="583" y="185.25" text-anchor="middle" fill="#495057" font-size="10">lane 20</text>
+  <rect x="606" y="173.5" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="629" y="185.25" text-anchor="middle" fill="#495057" font-size="10">lane 21</text>
+  <rect x="652" y="173.5" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="675" y="185.25" text-anchor="middle" fill="#495057" font-size="10">lane 22</text>
+  <rect x="698" y="173.5" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="721" y="185.25" text-anchor="middle" fill="#495057" font-size="10">lane 23</text>
+  <text x="554" y="200.75" text-anchor="end" fill="#495057" font-size="10">6</text>
+  <rect x="560" y="189" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="583" y="200.75" text-anchor="middle" fill="#495057" font-size="10">lane 24</text>
+  <rect x="606" y="189" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="629" y="200.75" text-anchor="middle" fill="#495057" font-size="10">lane 25</text>
+  <rect x="652" y="189" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="675" y="200.75" text-anchor="middle" fill="#495057" font-size="10">lane 26</text>
+  <rect x="698" y="189" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="721" y="200.75" text-anchor="middle" fill="#495057" font-size="10">lane 27</text>
+  <text x="554" y="216.25" text-anchor="end" fill="#495057" font-size="10">7</text>
+  <rect x="560" y="204.5" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="583" y="216.25" text-anchor="middle" fill="#495057" font-size="10">lane 28</text>
+  <rect x="606" y="204.5" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="629" y="216.25" text-anchor="middle" fill="#495057" font-size="10">lane 29</text>
+  <rect x="652" y="204.5" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="675" y="216.25" text-anchor="middle" fill="#495057" font-size="10">lane 30</text>
+  <rect x="698" y="204.5" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="721" y="216.25" text-anchor="middle" fill="#495057" font-size="10">lane 31</text>
+  <text x="554" y="231.75" text-anchor="end" fill="#495057" font-size="10">8</text>
+  <rect x="560" y="220" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="583" y="231.75" text-anchor="middle" fill="#495057" font-size="10">lane 0</text>
+  <rect x="606" y="220" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="629" y="231.75" text-anchor="middle" fill="#495057" font-size="10">lane 1</text>
+  <rect x="652" y="220" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="675" y="231.75" text-anchor="middle" fill="#495057" font-size="10">lane 2</text>
+  <rect x="698" y="220" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="721" y="231.75" text-anchor="middle" fill="#495057" font-size="10">lane 3</text>
+  <text x="554" y="247.25" text-anchor="end" fill="#495057" font-size="10">9</text>
+  <rect x="560" y="235.5" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="583" y="247.25" text-anchor="middle" fill="#495057" font-size="10">lane 4</text>
+  <rect x="606" y="235.5" width="46" height="15.5" fill="#fff4e6" stroke="#e8590c" stroke-width="1"/>
+  <text x="629" y="247.25" text-anchor="middle" fill="#212529" font-size="10" font-weight="600">lane 5</text>
+  <rect x="652" y="235.5" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="675" y="247.25" text-anchor="middle" fill="#495057" font-size="10">lane 6</text>
+  <rect x="698" y="235.5" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="721" y="247.25" text-anchor="middle" fill="#495057" font-size="10">lane 7</text>
+  <text x="554" y="262.75" text-anchor="end" fill="#495057" font-size="10">10</text>
+  <rect x="560" y="251" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="583" y="262.75" text-anchor="middle" fill="#495057" font-size="10">lane 8</text>
+  <rect x="606" y="251" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="629" y="262.75" text-anchor="middle" fill="#495057" font-size="10">lane 9</text>
+  <rect x="652" y="251" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="675" y="262.75" text-anchor="middle" fill="#495057" font-size="10">lane 10</text>
+  <rect x="698" y="251" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="721" y="262.75" text-anchor="middle" fill="#495057" font-size="10">lane 11</text>
+  <text x="554" y="278.25" text-anchor="end" fill="#495057" font-size="10">11</text>
+  <rect x="560" y="266.5" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="583" y="278.25" text-anchor="middle" fill="#495057" font-size="10">lane 12</text>
+  <rect x="606" y="266.5" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="629" y="278.25" text-anchor="middle" fill="#495057" font-size="10">lane 13</text>
+  <rect x="652" y="266.5" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="675" y="278.25" text-anchor="middle" fill="#495057" font-size="10">lane 14</text>
+  <rect x="698" y="266.5" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="721" y="278.25" text-anchor="middle" fill="#495057" font-size="10">lane 15</text>
+  <text x="554" y="293.75" text-anchor="end" fill="#495057" font-size="10">12</text>
+  <rect x="560" y="282" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="583" y="293.75" text-anchor="middle" fill="#495057" font-size="10">lane 16</text>
+  <rect x="606" y="282" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="629" y="293.75" text-anchor="middle" fill="#495057" font-size="10">lane 17</text>
+  <rect x="652" y="282" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="675" y="293.75" text-anchor="middle" fill="#495057" font-size="10">lane 18</text>
+  <rect x="698" y="282" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="721" y="293.75" text-anchor="middle" fill="#495057" font-size="10">lane 19</text>
+  <text x="554" y="309.25" text-anchor="end" fill="#495057" font-size="10">13</text>
+  <rect x="560" y="297.5" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="583" y="309.25" text-anchor="middle" fill="#495057" font-size="10">lane 20</text>
+  <rect x="606" y="297.5" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="629" y="309.25" text-anchor="middle" fill="#495057" font-size="10">lane 21</text>
+  <rect x="652" y="297.5" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="675" y="309.25" text-anchor="middle" fill="#495057" font-size="10">lane 22</text>
+  <rect x="698" y="297.5" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="721" y="309.25" text-anchor="middle" fill="#495057" font-size="10">lane 23</text>
+  <text x="554" y="324.75" text-anchor="end" fill="#495057" font-size="10">14</text>
+  <rect x="560" y="313" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="583" y="324.75" text-anchor="middle" fill="#495057" font-size="10">lane 24</text>
+  <rect x="606" y="313" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="629" y="324.75" text-anchor="middle" fill="#495057" font-size="10">lane 25</text>
+  <rect x="652" y="313" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="675" y="324.75" text-anchor="middle" fill="#495057" font-size="10">lane 26</text>
+  <rect x="698" y="313" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="721" y="324.75" text-anchor="middle" fill="#495057" font-size="10">lane 27</text>
+  <text x="554" y="340.25" text-anchor="end" fill="#495057" font-size="10">15</text>
+  <rect x="560" y="328.5" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="583" y="340.25" text-anchor="middle" fill="#495057" font-size="10">lane 28</text>
+  <rect x="606" y="328.5" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="629" y="340.25" text-anchor="middle" fill="#495057" font-size="10">lane 29</text>
+  <rect x="652" y="328.5" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="675" y="340.25" text-anchor="middle" fill="#495057" font-size="10">lane 30</text>
+  <rect x="698" y="328.5" width="46" height="15.5" fill="#ffffff" stroke="#ced4da" stroke-width="1"/>
+  <text x="721" y="340.25" text-anchor="middle" fill="#495057" font-size="10">lane 31</text>
+  <line x1="560" y1="220" x2="744" y2="220" stroke="#e8590c" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="652" y="362" text-anchor="middle" fill="#495057" font-size="11">rows 8-15 repeat rows 0-7</text>
+  <text x="652" y="377" text-anchor="middle" fill="#495057" font-size="11">lane 5: rows 1 and 9, columns 2 and 3</text>
+</svg>
