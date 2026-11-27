@@ -93,8 +93,9 @@ sits in between:
 *Table 2. The five pieces [3, Thread Hierarchy; Hardware Implementation].*
 
 ![From the launch to the hardware](/images/gpu-threads-blocks-registers/fig1-hierarchy.svg)
-*Figure 1. The 2,048 blocks of the launch on a T4's 40 SMs. Each SM holds 4 blocks of 256 threads, 8
-warps each, which fill its 32 warp slots; a warp is 32 threads.*
+*Figure 1. The 2,048 blocks of the launch on a T4's 40 SMs. Each small box inside an SM is one block
+of 256 threads: every SM holds 4 of them at once, 8 warps each, which fill its 32 warp slots. A warp
+is 32 threads.*
 
 The Programming Guide describes the mapping in one paragraph: "When a CUDA program on the host CPU
 invokes a kernel grid, the blocks of the grid are enumerated and distributed to multiprocessors with
@@ -191,9 +192,10 @@ launched on the vacated multiprocessors" [3, Hardware Implementation]:
 at any moment.*
 
 On a T4, 160 blocks run at once, and the 2,048 blocks go through in 2,048 / 160 = 12.8 **waves**
-(arithmetic). In the last wave, blocks 1,920–2,047 fill 32 SMs and 8 SMs have nothing to do. A wave is
-a simplification, though: blocks do not start and end together, so an SM takes a new block whenever
-one of its four ends.
+(arithmetic). In the last wave, the last 128 blocks fill 32 SMs and 8 SMs have nothing to do. A wave
+is a simplification, though: blocks do not start and end together, and the order in which they start
+is not guaranteed [3, Thread Hierarchy], so an SM takes a new block from the queue whenever one of
+its four ends.
 
 ### 3.2 Sizing a launch: one thread per value, or a fixed grid and a loop
 
