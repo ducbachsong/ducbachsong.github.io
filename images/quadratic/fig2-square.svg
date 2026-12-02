@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">
+  <rect width="900" height="440" fill="#ffffff"/>
+  <text x="20.0" y="26.0" font-size="15" fill="#212529" text-anchor="start" font-weight="600">Completing the square: x² + 10x = 39, drawn</text>
+  <text x="20.0" y="44.0" font-size="13" fill="#495057" text-anchor="start">Left: a square of side x and the 10x split into two strips of x by 5, together 39. Right: the corner they leave,</text>
+  <text x="20.0" y="60.0" font-size="13" fill="#495057" text-anchor="start">5 by 5 = 25, completes a square of side x + 5 and area 39 + 25 = 64. So x + 5 = 8, and x = 3.</text>
+  <rect x="90.0" y="120.0" width="78.0" height="78.0" fill="#d0ebff" stroke="#1971c2" stroke-width="1.5"/>
+  <text x="129.0" y="164.0" font-size="15" fill="#1971c2" text-anchor="middle" font-weight="600">x²</text>
+  <rect x="168.0" y="120.0" width="130.0" height="78.0" fill="#ffe8cc" stroke="#e8590c" stroke-width="1.5"/>
+  <text x="233.0" y="164.0" font-size="15" fill="#e8590c" text-anchor="middle" font-weight="600">5x</text>
+  <rect x="90.0" y="198.0" width="78.0" height="130.0" fill="#ffe8cc" stroke="#e8590c" stroke-width="1.5"/>
+  <text x="129.0" y="268.0" font-size="15" fill="#e8590c" text-anchor="middle" font-weight="600">5x</text>
+  <rect x="168.0" y="198.0" width="130.0" height="130.0" fill="none" stroke="#868e96" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="233.0" y="268.0" font-size="12" fill="#868e96" text-anchor="middle">missing</text>
+  <text x="129.0" y="112.0" font-size="12" fill="#495057" text-anchor="middle">x</text>
+  <text x="233.0" y="112.0" font-size="12" fill="#495057" text-anchor="middle">5</text>
+  <text x="80.0" y="163.0" font-size="12" fill="#495057" text-anchor="end">x</text>
+  <text x="80.0" y="267.0" font-size="12" fill="#495057" text-anchor="end">5</text>
+  <rect x="520.0" y="120.0" width="78.0" height="78.0" fill="#d0ebff" stroke="#1971c2" stroke-width="1.5"/>
+  <text x="559.0" y="164.0" font-size="15" fill="#1971c2" text-anchor="middle" font-weight="600">x²</text>
+  <rect x="598.0" y="120.0" width="130.0" height="78.0" fill="#ffe8cc" stroke="#e8590c" stroke-width="1.5"/>
+  <text x="663.0" y="164.0" font-size="15" fill="#e8590c" text-anchor="middle" font-weight="600">5x</text>
+  <rect x="520.0" y="198.0" width="78.0" height="130.0" fill="#ffe8cc" stroke="#e8590c" stroke-width="1.5"/>
+  <text x="559.0" y="268.0" font-size="15" fill="#e8590c" text-anchor="middle" font-weight="600">5x</text>
+  <rect x="598.0" y="198.0" width="130.0" height="130.0" fill="#d3f9d8" stroke="#2f9e44" stroke-width="1.5"/>
+  <text x="663.0" y="268.0" font-size="15" fill="#2f9e44" text-anchor="middle" font-weight="600">25</text>
+  <text x="559.0" y="112.0" font-size="12" fill="#495057" text-anchor="middle">x</text>
+  <text x="663.0" y="112.0" font-size="12" fill="#495057" text-anchor="middle">5</text>
+  <text x="510.0" y="163.0" font-size="12" fill="#495057" text-anchor="end">x</text>
+  <text x="510.0" y="267.0" font-size="12" fill="#495057" text-anchor="end">5</text>
+  <text x="194.0" y="362.0" font-size="14" fill="#212529" text-anchor="middle" font-weight="600">x² + 5x + 5x = 39</text>
+  <text x="624.0" y="362.0" font-size="14" fill="#212529" text-anchor="middle" font-weight="600">(x + 5)² = 39 + 25 = 64</text>
+  <line x1="400.0" y1="224.0" x2="470.0" y2="224.0" stroke="#495057" stroke-width="2"/>
+  <line x1="470.0" y1="224.0" x2="462.8" y2="227.5" stroke="#495057" stroke-width="2"/>
+  <line x1="470.0" y1="224.0" x2="462.8" y2="220.5" stroke="#495057" stroke-width="2"/>
+  <text x="435.0" y="212.0" font-size="12" fill="#495057" text-anchor="middle">add 25</text>
+</svg>
