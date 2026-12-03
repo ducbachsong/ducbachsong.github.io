@@ -117,9 +117,20 @@ The probabilities are not a step of the forward. They come back by themselves in
 | $$p$$ | probabilities, $$e_j / S$$ | one per word |
 | $$[j = t]$$ | 1 if $$j$$ is the target's column, else 0 | — |
 | $$R$$ | number of rows = batch size × sequence length | 4 × 1024 = 4096 |
+| $$r$$ | a row, $$1 \ldots R$$: $$\ell_r$$ is the loss of row $$r$$ | — |
 | $$L$$ | the loss of the step: the mean of $$\ell$$ over the rows | 1 |
 | $$\partial$$ | partial derivative: change one variable, hold all others fixed | — |
+| $$b, b_k$$ | in the rules of Section 2: what a variable reaches $$L$$ through, once or in many places (there $$a$$ is any variable, not the shifted scores) | — |
+| $$x, y, c, h$$ | in the derivatives of Section 2: a variable, a value computed from it ($$y = \log S$$), a constant, and a small nudge to the variable. In the online softmax (Section 6.2), $$x$$ is the next value read | — |
+| $$s, m'$$ | the online softmax's running sum, measured against the running max $$m$$, and the new max (Section 6.2) | one per row |
+| $$\gamma, \beta, \mu, v, W$$ | in the comparison with the earlier notes (Section 3.8): LayerNorm's weight, bias, mean and variance [2], and the linear layer's weight [3]; $$dr$$ there is LayerNorm's rstd, not a row | — |
 | $$da$$ | short for $$\partial L / \partial a$$, for any variable $$a$$; same shape as $$a$$ | — |
+| $$\text{softmax}$$ | softmax: each value's exp divided by the sum of the exps of all the row's values | — |
+| $$\exp$$ | the exponential function: e, 2.718..., raised to the power of the input | — |
+| $$\log$$ | the natural logarithm: the inverse of exp | — |
+| $$\max$$ | the largest of the values listed, or of all the values the index under it runs over | — |
+| $$\tanh$$ | the hyperbolic tangent: an S-shaped curve from −1 to 1 | — |
+| $$\infty$$ | infinity: larger than every number | — |
 
 *Table 2. The job is to find $$dz$$. The classifier has no weight and no bias, so $$dz$$ is the only
 gradient.*

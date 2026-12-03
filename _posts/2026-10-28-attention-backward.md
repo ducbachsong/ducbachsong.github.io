@@ -82,16 +82,24 @@ something different. The 12 outputs of 64 are put side by side, 768 per token.
 | qkv | the qkv linear's output: per token, a $$q$$, a $$k$$ and a $$v$$ part of $$768 = 12 \times 64$$ columns each | `{4, 1024, 2304}` |
 | $$q, k, v$$ | query, key, value: per head, one row of $$d$$ per token | `{4, 12, 1024, 64}` each |
 | $$s, a$$ | scores and weights: one per pair $$j \le t$$ | `{4, 12, 1024, 1024}` |
-| $$m_t, S_t$$ | row $$t$$'s largest score, and the sum of its $$e$$ | one per row |
+| $$m_t, S_t, m$$ | row $$t$$'s largest score, and the sum of its $$e$$; $$m$$ is $$m_t$$ where the row is clear | one per row |
 | $$e$$ | $$\exp(s - m)$$: one per pair $$j \le t$$ | — |
 | $$y$$ | the head's output: one row of $$d$$ per token | `{4, 12, 1024, 64}` |
 | $$Q, K, V, Y$$ | one head's $$q, k, v, y$$ rows stacked as a matrix: row $$t$$ of $$Q$$ is $$q_t$$ | `{1024, 64}` per head |
 | $$S, A$$ | one head's $$s$$ and $$a$$ as a matrix: row $$t$$, column $$j$$ is $$s_{tj}$$, $$a_{tj}$$; the cells after the token ($$j > t$$) are masked. A capital with no index: not $$S_t$$, the sum | `{1024, 1024}` per head |
-| $$X^\top$$ | matrix $$X$$ read turned round: row $$j$$, column $$t$$ of $$X^\top$$ is row $$t$$, column $$j$$ of $$X$$ | — |
+| $$\top, X^\top, X$$ | transposed: matrix $$X$$ read turned round: row $$j$$, column $$t$$ of $$X^\top$$ is row $$t$$, column $$j$$ of $$X$$ | — |
 | $$\odot$$, rowsum | multiply two matrices of the same shape place by place; add up each row | — |
 | $$L$$ | the loss: one number, how wrong the model is | 1 |
 | $$\partial$$ | partial derivative: change one variable, hold all others fixed | — |
 | $$da$$ | short for $$\partial L / \partial a$$, for any variable $$a$$; same shape as $$a$$. So $$dS_t$$ is one number per row, the sum's gradient, and $$dS$$ is the matrix of $$ds$$ | — |
+| $$b, b_k$$ | in the rules of Section 2: what a variable reaches $$L$$ through, once or in many places (there $$a$$ is any variable, not the weights) | — |
+| $$x, w$$ | in the derivatives of Section 2: a variable, and a value held fixed that multiplies it | — |
+| $$\ell, p, z$$ | the classifier's loss of a row, probabilities and logits, from the classifier note [5] (Section 5) | — |
+| $$\gamma, \beta, \mu, r, v, W$$ | in the comparison with the earlier notes (Section 3.10): LayerNorm's weight, bias, mean, rstd and variance [2], and the linear layer's weight [3]. There $$x$$ and $$d$$ are LayerNorm's input and centered value, not a variable and the head size | — |
+| $$\text{rowsum}$$ | the sum of each row of a matrix: one number per row | — |
+| $$\exp$$ | the exponential function: e, 2.718..., raised to the power of the input | — |
+| $$\log$$ | the natural logarithm: the inverse of exp | — |
+| $$\max$$ | the largest of the values listed, or of all the values the index under it runs over | — |
 
 *Table 2. $$dy$$ is given: it is what the layer after sends back, cut into heads (B1). The job is to
 find $$dq$$, $$dk$$ and $$dv$$. Attention has no weight and no bias of its own: those are in the qkv

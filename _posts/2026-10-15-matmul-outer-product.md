@@ -48,6 +48,11 @@ product, that is $$x\, W^\top$$ [2].
 | $$x$$ | input, `{T, n_in}` | `{4096, 768}` |
 | $$W$$ | weight, `{n_out, n_in}`: row $$j$$ holds the weights of output $$j$$ | `{2304, 768}` |
 | $$y$$ | output, `{T, n_out}` | `{4096, 2304}` |
+| $$T,\ n_\text{in},\ n_\text{out}$$ | the number of rows, of input columns and of output columns | 4096, 768 and 2304 |
+| $$m, n$$ | the length of the column and of the row in an outer product (Section 3) | — |
+| $$a_1, a_2, b_1, b_2$$ | the column and the row of the outer product in Section 3's example | — |
+| $$a$$ | the side of the square of outputs one thread makes, $$a \times a$$ (Section 5) | — |
+| $$\top$$ | transposed: a matrix turned round, its rows made its columns | — |
 
 *Table 1. The names, as in the [note on the linear backward](/posts/linear-backward/) [2].*
 

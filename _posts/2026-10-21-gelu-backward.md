@@ -86,9 +86,20 @@ $$
 | $$p$$ | the gate, between 0 and 1 | one per value |
 | $$y$$ | output: one per value; the input of the MLP's second linear layer | `{4, 1024, 3072}` |
 | $$\kappa, \beta$$ | two constants, 0.044715 and $$\sqrt{2/\pi}$$; nothing is learned | — |
+| $$\pi$$ | the circle's constant, 3.14159… | — |
+| $$\Phi$$ | the exact gate: the chance that a value from the standard normal distribution is below $$x$$ [4] | — |
 | $$L$$ | the loss: one number, how wrong the model is | 1 |
 | $$\partial$$ | partial derivative: change one variable, hold all others fixed | — |
 | $$da$$ | short for $$\partial L / \partial a$$, for any variable $$a$$; same shape as $$a$$ | — |
+| $$a, b, b_k$$ | any variables, in the rules of Section 2: $$a$$ reaches $$L$$ through $$b$$, or through each of the $$b_k$$ | — |
+| $$k$$ | in the sum rule, counts the places a value is used | — |
+| $$\gamma, \mu, r, v$$ | in the comparison with the earlier notes (Section 3.8): LayerNorm's weight, mean, rstd and variance [2]. LayerNorm's bias is also called $$\beta$$ there, not this note's constant | — |
+| $$W$$ | in the same comparison: the linear layer's weight [3] | — |
+| $$\epsilon$$ | the small step of the finite difference that checks C2 (Section 6) | $$10^{-6}$$ |
+| $$\mathcal{N}(0,1)$$ | random numbers from the normal distribution with mean 0 and standard deviation 1 (Section 6) | — |
+| $$\text{gelu}$$ | the GELU function this post differentiates, as a function of one number; $$\text{gelu}'$$ is its slope | — |
+| $$\tanh$$ | the hyperbolic tangent: an S-shaped curve from −1 to 1, (e²ᵘ − 1) / (e²ᵘ + 1) of its input u | — |
+| $$\sinh, \cosh$$ | the hyperbolic sine and cosine: half of eᵘ − e⁻ᵘ and half of eᵘ + e⁻ᵘ, of their input u | — |
 
 *Table 1. $$dy$$ is given: it is what the layer after GELU sends back. The job is to find $$dx$$. GELU has
 no weight and no bias, so $$dx$$ is the only gradient.*

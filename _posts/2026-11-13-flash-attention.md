@@ -83,8 +83,31 @@ New names only; the rest are the attention note's Table 2 [1].
 | $$m^{(r)}_t, S^{(r)}_t, o^{(r)}_t$$ | row $$t$$'s running max, running sum and running (not yet divided) output after $$r$$ key tiles | one, one, $$d$$ per row |
 | $$c$$ | the correction factor $$\exp(m_\text{old} - m_\text{new})$$ | one per row per tile |
 | $$\text{lse}_t$$ | logsumexp of row $$t$$: $$m_t + \ln S_t$$ | one float per row |
+| $$o$$ | the running output, not yet divided: $$o^{(r)}$$ without its indices, $$o_t$$ row $$t$$'s | $$d$$ per row |
+| $$r$$ | key tiles seen so far (Section 3.2) | 1 .. 16 |
+| $$J, J_r$$ | the set of keys row $$t$$ has seen after $$r$$ tiles (Section 3.2); $$J_\text{new}$$ the tile that comes in, and in Section 7, $$J$$ is a key tile | — |
+| $$\tilde m, m'$$ | a new tile's own max, and the max with it, $$\max(m, \tilde m)$$; $$m_\text{old}$$ and $$m_\text{new}$$ in the correction factor are $$m$$ and $$m'$$ (Section 3.3) | one per row per tile |
+| $$P, P_{ij}$$ | a tile of weights not yet divided by the sum, $$\exp(S_{ij} - m')$$ (Section 6) | `{64, 64}`, in registers |
+| $$i$$ | a query tile, $$0 \ldots n - 1$$: $$t \in i$$ are its tokens | — |
+| $$T, t, j, k$$ | from the attention note [1]: tokens per sequence; the token that looks, a row; a token it looks at, $$j \le t$$, a column; $$k$$ another such column, as in $$a_{tk}$$ | 1024 |
+| $$d$$ | head size: columns per head [1] | 64 |
+| $$da$$ | short for $$\partial L / \partial a$$, for any value $$a$$ [1]; so $$dy$$, $$dS_{ij}$$ | — |
+| $$L$$ | the loss: one number, how wrong the model is [1] | 1 |
+| $$q, k, v, y$$ | one token's query, key, value and the head's output, rows of $$d$$ [1]. In $$a_{tk}$$ and $$s_{tk}$$, $$k$$ is a column instead | $$d$$ each |
+| $$Q, K, V, Y, A$$ | one head's $$q$$, $$k$$, $$v$$, $$y$$ rows stacked as matrices, and its weights as a $$T \times T$$ matrix [1] | `{1024, 64}`, $$A$$ `{1024, 1024}` |
+| $$s, a, e$$ | one pair's score, weight, and $$\exp(s - m)$$ (F2, F4) [1] | one per pair $$j \le t$$ |
+| $$m, S, m_t, S_t$$ | a row's max and its sum of $$e$$ (F4), or in Sections 3 and 6 the running ones. With two tile indices, $$S_{ij}$$, and in $$dS$$, $$S$$ is the scores instead | one per row |
+| $$x$$ | any number, in the rule $$\exp(x + y) = \exp(x)\, \exp(y)$$ (Section 3.3), where $$y$$ is any number too, not the output | — |
+| $$\exp$$ | the exponential function: e, 2.718..., raised to the power of the input | — |
+| $$\ln$$ | the natural logarithm: the inverse of exp | — |
+| $$\max$$ | the largest of the values listed, or of all the values the index under it runs over | — |
+| $$\partial$$ | partial derivative: how much one number changes when one of its inputs changes and all the others are held still | — |
+| $$\top$$ | transposed: a matrix turned round, its rows made its columns | — |
+| $$\infty$$ | infinity: larger than every number | — |
+| $$\odot$$ | the elementwise product: two tensors of the same shape multiplied value by value | — |
+| $$\mathrel{+}=$$ | add onto: the left side becomes itself plus the right side | — |
 
-*Table 2. The new names. A capital $$S$$ with two tile indices, $$S_{ij}$$, is a tile of scores; with one
+*Table 2. The new names, then those the attention note [1] defines. A capital $$S$$ with two tile indices, $$S_{ij}$$, is a tile of scores; with one
 token index, $$S_t$$, it is still a row's sum of $$e$$.*
 
 ### 1.3 The running example, now in tiles

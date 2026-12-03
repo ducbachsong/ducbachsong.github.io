@@ -461,6 +461,25 @@ nvcc -O3 -std=c++17 -arch=sm_75 -D_GLIBCXX_USE_CXX11_ABI=$ABI -Xcompiler -Wno-st
 are registered from inside it. On a GPU other than the T4, change `sm_75` (L4: `sm_89`,
 A100: `sm_80`).
 
+## Symbols
+
+| symbol | meaning |
+|---|---|
+| $$p, g$$ | a parameter and its gradient; $$p_i, g_i$$ are value $$i$$ of each |
+| $$m, v$$ | AdamW's first and second moments, the running averages of the gradient and of its square; $$m_i, v_i$$ are value $$i$$ |
+| $$i$$ | one value of the flat buffers |
+| $$t$$ | the step count |
+| $$\eta$$ | the learning rate |
+| $$\lambda$$ | the weight decay |
+| $$\beta_1, \beta_2$$ | how much of the old moment each step keeps |
+| $$\epsilon$$ | the small number added under the division |
+| $$c$$ | the clipping threshold: the largest gradient norm let through unchanged |
+| $$N$$ | how many values a buffer holds: every parameter of the model |
+| $$k$$ | a tensor's place in its group (Section 4), as in `tensor(g, k)`; there $$g$$ is the group, not a gradient |
+| $$\min$$ | the smallest of the values listed, or of all the values the index under it runs over |
+
+*Table 6. The symbols of the formulas.*
+
 ## References
 
 1. D. P. Kingma, J. Ba. *Adam: A Method for Stochastic Optimization.* ICLR 2015.

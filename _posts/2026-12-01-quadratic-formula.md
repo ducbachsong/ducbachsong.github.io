@@ -61,10 +61,16 @@ with $$+$$ giving one root and $$-$$ the other. The number under the root has it
 | $$x_1,\ x_2$$ | the two roots | $$x^2 - 5x + 6$$: 3 and 2 |
 | $$H$$ | a Hessian: the second derivatives of a loss, $$H_{ij} = \partial^2 L / \partial \theta_i \partial \theta_j$$; symmetric | $$\begin{pmatrix} 6 & 2 \\ 2 & 2 \end{pmatrix}$$, from $$L = 3x^2 + 2xy + y^2$$ |
 | $$p,\ s,\ r$$ | the entries of a 2×2 Hessian, $$\begin{pmatrix} p & s \\ s & r \end{pmatrix}$$ | 6, 2, 2 |
-| $$\operatorname{tr} H,\ \det H$$ | the trace $$p + r$$ and the determinant $$pr - s^2$$ | 8 and 8 |
+| $$\operatorname{tr},\ \det$$ | the trace, the sum of a square matrix's diagonal, and the determinant: for $$H$$, $$\operatorname{tr} H = p + r$$ and $$\det H = pr - s^2$$ | 8 and 8 |
 | $$\lambda_1,\ \lambda_2$$ | the eigenvalues of $$H$$: the curvatures along its two special directions, $$\lambda_1 \ge \lambda_2$$; also written $$h_{\max},\ h_{\min}$$ | 6.83 and 1.17 |
 | $$\kappa = \lambda_1 / \lambda_2$$ | the condition number: how many times steeper the steepest direction is than the flattest | 5.83 |
 | $$\eta$$ | the learning rate: gradient descent steps by $$-\eta$$ times the gradient | — |
+| $$L, \theta$$ | a loss and its weights; $$\theta_i$$ and $$\theta_j$$ are two of the weights, in $$H$$'s definition | $$L = 3x^2 + 2xy + y^2$$ |
+| $$y$$ | in Section 4, a loss's second weight, with $$x$$ the first; in Section 4.2, $$x$$ is instead the distance along one eigenvector | — |
+| $$\lambda, u, I$$ | an eigenvalue of $$H$$ not yet known, a direction $$H$$ only stretches ($$H u = \lambda u$$), and the identity matrix: 1 on the diagonal, 0 elsewhere (Section 4.1) | — |
+| $$h$$ | an eigenvalue as a curvature, in the parabola $$\tfrac{1}{2} h x^2$$ (Section 4.2) | — |
+| $$i, j$$ | $$i$$ is the imaginary unit, $$\sqrt{-1}$$, in the complex roots of Section 3.1; in $$H_{ij}$$, $$i$$ and $$j$$ are indices | — |
+| $$\partial$$ | partial derivative: how much one number changes when one of its inputs changes and all the others are held still | — |
 
 *Table 2. The symbols. The first four are the formula's; the rest are the Hessian's, for Section 4.*
 

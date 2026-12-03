@@ -755,6 +755,21 @@ If I come back to the hand kernel, as a study:
 4. **Measure the T4's register banks and reuse cache** with small test kernels, as Jia et al. did [4],
    then reorder the machine code with the real rules.
 
+## Symbols
+
+| symbol | meaning | qkv forward, GPT-2 small |
+|---|---|---|
+| $$x, x_{t,i}$$ | the layer's input; $$x_{t,i}$$ is row $$t$$, column $$i$$ | `{4096, 768}` |
+| $$W, W_{j,i}$$ | the weight; $$W_{j,i}$$ is output $$j$$'s row, column $$i$$ | `{2304, 768}` |
+| $$b, b_j$$ | the bias: one number per output column | `{2304}` |
+| $$y, y_{t,j}$$ | the output, $$x W^\top + b$$; $$y_{t,j}$$ is row $$t$$, column $$j$$ | `{4096, 2304}` |
+| $$t$$ | a row: one token of the batch | 0 .. 4095 |
+| $$i$$ | an input column: the sum runs over it | 0 .. 767 |
+| $$j$$ | an output column | 0 .. 2303 |
+| $$\top$$ | transposed: a matrix turned round, its rows made its columns | — |
+
+*Table 29. The symbols of Section 5's formula.*
+
 ## References
 
 1. D. B. Song. *gpt2-small*, branch `c-cuda-trainer`: GPT-2 small pre-training in C and CUDA.

@@ -454,6 +454,25 @@ python src/test/adamw-benchmark-torch.py
 Without `-p:TorchBackend=cuda-linux` the tests build against the CPU LibTorch and the benchmark
 runs on the CPU.
 
+## Symbols
+
+| symbol | meaning |
+|---|---|
+| $$p, g$$ | a parameter and its gradient |
+| $$m, v$$ | AdamW's first and second moments: the running averages of the gradient and of its square |
+| $$t$$ | the step count |
+| $$\eta$$ | the learning rate |
+| $$\lambda$$ | the weight decay |
+| $$\beta_1, \beta_2$$ | how much of the old moment each step keeps |
+| $$\epsilon$$ | the small number added under the division |
+| $$c$$ | the clipping threshold: the largest gradient norm let through unchanged |
+| $$d$$ | a scratch buffer: $$\sqrt{v}$$, divided and then added to (Table 1) |
+| $$N$$ | how many values a buffer holds: every parameter of the model |
+| $$L, p_i, g_i, i$$ | in the correctness test (Section 5), the loss $$\sum_i \langle p_i, g_i \rangle$$, made so that the gradient of parameter tensor $$p_i$$ is the chosen $$g_i$$ |
+| $$\min$$ | the smallest of the values listed, or of all the values the index under it runs over |
+
+*Table 6. The symbols of the formulas.*
+
 ## References
 
 1. D. P. Kingma, J. Ba. *Adam: A Method for Stochastic Optimization.* ICLR 2015.

@@ -506,6 +506,29 @@ The trainer's `Tensor` holds both; its kernels take bfloat16.
 5. **The trainer's rule.** Tensors in bfloat16, every sum in float, each result rounded once as it is
    stored; AdamW's $$m$$ and $$v$$, means, losses and the norm in float.
 
+## Symbols
+
+| symbol | meaning |
+|---|---|
+| $$s, E, f$$ | a float's three fields: the sign, the exponent and the fraction, read as whole numbers (Table 1) |
+| $$x, x_i$$ | the number a float stands for; in Sections 3 and 4.2 any number being rounded; $$x_i$$ the numbers added in Section 4.3 |
+| $$e$$ | the power of 2 itself: $$E - 127$$ for a float |
+| $$m, k$$ | a format's fraction bits and exponent bits (Section 2.1). In Section 4.2, $$m$$ is AdamW's moving average of the gradient instead |
+| $$p$$ | a format's significant bits: $$m + 1$$ |
+| $$u$$ | the most rounding can move a value, as a share of it: $$2^{-p}$$ (Section 3.2) |
+| $$b, r$$ | a float's 32 bits, read as one whole number, and its last 16 bits (Section 3.4) |
+| $$L, z, R$$ | the loss, the classifier's logits, and its rows (Section 4.1) |
+| $$S, \hat{S}$$ | the loss scale (Section 4.1). In Section 4.3, $$S$$ is a sum done exactly and $$\hat{S}$$ the same sum with every add rounded |
+| $$c, y$$ | a constant and any function, in the rule that $$c \cdot y$$ has $$c$$ times the derivative of $$y$$ (Section 4.1) |
+| $$w, \Delta$$ | a weight, and the update taken off it (Section 4.2) |
+| $$a, \delta$$ | the neighbour below a number, and the spacing to the one above, $$a + \delta$$ (Section 4.2) |
+| $$g, v$$ | a gradient, and AdamW's moving average of its square (Section 4.2) |
+| $$n, i$$ | how many numbers are added, and one of them (Section 4.3) |
+| $$\partial$$ | partial derivative: how much one number changes when one of its inputs changes and all the others are held still |
+| $$\lfloor, \rfloor$$ | rounded down to a whole number: ⌊7 / 4⌋ = 1 |
+
+*Table 15. The symbols of the formulas.*
+
 ## References
 
 1. D. B. Song. *gpt2-small*, branch `c-cuda-trainer`: GPT-2 small pre-training in C and CUDA;

@@ -561,6 +561,60 @@ mjx-container[display="true"], .MathJax_Display, .katex-display {
 
 .page__content :is(h2, h3, h4):hover .m-anchor, .m-anchor:focus { opacity: 1; }
 
+// ── links to definitions: citations and symbols ──────────────────────────────
+
+/// A citation's link to its reference, [2] (reader.js makes it): no underline until hovered.
+.page__content a.m-cite {
+  text-decoration: none;
+  &:hover { text-decoration: underline; }
+}
+
+/// A symbol's link to its row in the names table, a formula alone or a piece of one (reader.js marks it): the math
+/// in the text's colour over a light dotted line, drawn as a background so that MathJax's layout does not move;
+/// the accent on hover.
+.page__content a.m-sym, .page__content .m-sym-part {
+  --m-dots: var(--global-dark-border-color);
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  background: linear-gradient(to right, var(--m-dots) 50%, transparent 0) left bottom / 3px 1px repeat-x;
+  &:hover, &:focus-visible { --m-dots: var(--m-accent); color: var(--m-accent); }
+}
+
+/// The ↩ after a definition, back to the link last followed to it.
+.page__content a.m-back {
+  margin-left: 0.4em;
+  text-decoration: none;
+}
+
+/// The definition a link went to, and the link ↩ came back to: a light accent band, fading out.
+.page__content :is(li, a.m-cite, a.m-sym, .m-sym-part):target, .page__content tr:target > td {
+  animation: m-flash 2.4s ease-out;
+}
+
+@keyframes m-flash {
+  from { background: unquote("color-mix(in srgb, var(--m-accent) 20%, transparent)"); }
+  to { background: transparent; }
+}
+
+/// The preview of a definition, under the link hovered or focused (reader.js places it).
+.m-pop {
+  position: fixed;
+  z-index: 50;
+  max-width: min(440px, calc(100vw - 24px));
+  padding: 0.6em 0.85em;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--global-text-color);
+  background: var(--m-surface);
+  border: 1px solid var(--global-border-color);
+  border-radius: var(--m-radius);
+  box-shadow: var(--m-shadow-hover);
+
+  &[hidden] { display: none; }
+  .m-pop__symbol { font-weight: 650; }
+}
+
 // ── the contents: a folding box in the post, a rail beside it ────────────────
 
 /// A post's contents folded into one line, "Contents · N sections" (reader.js wraps them).

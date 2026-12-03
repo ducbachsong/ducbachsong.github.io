@@ -50,6 +50,20 @@ of GPT-2 small, and reads its own batches.
 | $$L_r$$ | | the loss of rank $$r$$'s batches in this step | |
 | $$L$$ | | the loss of the whole step, all ranks' batches | |
 | $$g^{(r)}$$ | `all_grads()` on rank $$r$$ | rank $$r$$'s gradients, $$\partial L_r / \partial w$$ for every $$w$$ | $$P$$ values |
+| $$\ell, \ell_\text{token}$$ | | the loss at one token | |
+| $$g, g_i$$ | | the gradients averaged over the ranks, and value $$i$$ of them; $$g_{[r]}$$ is slice $$r$$ of them | $$P$$ values |
+| $$q$$ | | a rank, like $$r$$, where two are in play: $$g^{(q)}$$ are the gradients rank $$q$$ holds (Section 4) | 0 .. 7 |
+| $$i, j$$ | | one value of the flat buffer, $$0 \ldots P - 1$$; $$j$$ another | |
+| $$p, m, v$$ | `params`, `m`, `v` | a parameter, and AdamW's two running averages for it: of the gradient and of its square; value $$i$$ of each is $$p_i, m_i, v_i$$ (Section 3) | $$P$$ values each |
+| $$\eta, \lambda, \beta, \beta_1, \beta_2, \epsilon, t$$ | | AdamW's learning rate, weight decay, the two averages' decay rates, the small number under the division, and the step count (Section 3) | |
+| $$c$$ | | the clip factor, which scales every gradient (Sections 3 and 5); in Section 2.2 a constant, $$c = 1/W$$; in Section 4.2 a chunk of the ring | |
+| $$f, f_0, f_1$$ | | any functions, in the two rules of Section 2.2 | |
+| $$a, b, e$$ | | in the tiny case of Section 2.2, $$a$$ is where a made-up loss $$(w - a)^2$$ is lowest; in the ring of Section 4.2, $$a_c, b_c, e_c$$ are ranks 0, 1 and 2's parts of chunk $$c$$ | |
+| $$k$$ | | a round of the ring, $$1 \ldots W - 1$$ (Section 4.2) | |
+| $$N_\text{max}$$ | `max_norm` | the largest norm the clip lets through (Section 5) | 1.0 |
+| $$x, x_r$$ | | one CPU number, such as the loss, on rank $$r$$ (Section 9) | |
+| $$\partial$$ | — | partial derivative: how much one number changes when one of its inputs changes and all the others are held still | — |
+| $$\min$$ | — | the smallest of the values listed, or of all the values the index under it runs over | — |
 
 *Table 1. $$P$$ is GPT-2 small's 124,439,808 [2] plus 36,096: the token table is padded from 50,257
 rows to 50,304, as llm.c does [8], so that $$P$$ splits into 8 slices that are each a multiple of 4,

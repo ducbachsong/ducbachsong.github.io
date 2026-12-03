@@ -1192,6 +1192,18 @@ for k in adamw attention classifier encoder gelu residual layer_norm grad_norm b
 done
 ```
 
+## Symbols
+
+| symbol | meaning | GPT-2 small |
+|---|---|---|
+| $$b$$ | a row of text: which of `batch_size` | 0 .. 3 |
+| $$t$$ | a token's place in its row: which of `seq_len` | 0 .. 1023 |
+| $$n$$ | a thread: its index among all the threads launched | |
+| $$N$$ | how many threads are launched | |
+| $$x$$ | in LayerNorm, one token's row of 768 numbers | |
+
+*Table 32. The symbols of the formulas. The $$\mu$$ in $$\mu\text{s}$$ is the unit, a microsecond.*
+
 ## References
 
 1. A. Radford, J. Wu, R. Child, D. Luan, D. Amodei, I. Sutskever. *Language Models are Unsupervised

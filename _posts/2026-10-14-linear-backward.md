@@ -66,9 +66,19 @@ inputs of its row.
 | $$W$$ | weight: row $$j$$ holds the $$n_\text{in}$$ weights of output $$j$$; shared by all rows | `{2304, 768}` |
 | $$b$$ | bias: one per output column, shared by all rows | `{2304}` |
 | $$y$$ | output: one per value | `{4, 1024, 2304}` |
+| $$z$$ | the output without its bias, $$z = x\, W^\top$$ (Section 5) | `{4, 1024, 2304}` |
+| $$x', W'$$ | the input with a 1 added to each row, and the weight with $$b$$ as its last column: the bias as one more weight (Section 5) | `{4, 1024, 769}` and `{2304, 769}` |
 | $$L$$ | the loss: one number, how wrong the model is | 1 |
 | $$\partial$$ | partial derivative: change one variable, hold all others fixed | — |
 | $$da$$ | short for $$\partial L / \partial a$$, for any variable $$a$$; same shape as $$a$$ | — |
+| $$a$$ | any variable, in the rules of Section 2; there $$b$$ and $$b_k$$ are what it reaches $$L$$ through, not the bias | — |
+| $$k$$ | another index: a place a value is used (the sum rule), another output column (Section 3.2), the summed index (C1) | — |
+| $$A, B, C$$ | any matrices, in C1: $$C = A\,B$$ | — |
+| $$r, c$$ | in C1: a row and a column of $$C$$ | — |
+| $$\gamma, \beta$$ | LayerNorm's weight and bias, for the comparison with LayerNorm's backward pass [2] | `{768}` |
+| $$\epsilon$$ | a small stretch, in the check of Section 5: $$x$$ or $$W$$ times $$1 + \epsilon$$ | — |
+| $$\mathcal{N}(0,1)$$ | random numbers from the normal distribution with mean 0 and standard deviation 1 (Section 6) | — |
+| $$\top$$ | transposed: a matrix turned round, its rows made its columns | — |
 
 *Table 1. $$dy$$ is given: it is what the layer after the linear layer sends back. The job is to find
 $$db$$, $$dW$$ and $$dx$$.*

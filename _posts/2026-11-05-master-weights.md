@@ -278,6 +278,30 @@ average is exact (stochastic rounding, as llm.c does [5]; the math is in [2], Se
 5. **With a master**, the model's weight is the true value rounded once: off by at most half a gap, at
    every step. Same 28 bytes per weight in the kernel, same 16 bytes of memory per weight as float.
 
+## Symbols
+
+| symbol | meaning |
+|---|---|
+| $$w, \hat{w}$$ | a master weight, in float, and the model's copy of it, in bfloat16 (Table 1) |
+| $$w_0, w_k, \hat{w}_k$$ | a weight at the start and after $$k$$ steps (Section 5) |
+| $$k$$ | steps taken (Section 5) |
+| $$\Delta, \Delta_1$$ | AdamW's step for one weight, without weight decay; $$\Delta_1$$ the first step's (Section 3) |
+| $$e$$ | the exponent: a bfloat16 between $$2^e$$ and $$2^{e+1}$$ (Section 2) |
+| $$x$$ | any number being rounded (Section 2) |
+| $$g$$ | the gradient of one weight |
+| $$m, \hat{m}, m_1$$ | the running average of the gradient; $$\hat{m}$$ with its bias corrected; $$m_1$$ after one step |
+| $$v, \hat{v}, v_1$$ | the running average of the squared gradient; $$\hat{v}$$ corrected; $$v_1$$ after one step |
+| $$\beta_1, \beta_2$$ | how much of the old average each step keeps: 0.9 for $$m$$, 0.95 for $$v$$ |
+| $$\epsilon$$ | the small number under the division, $$10^{-8}$$ |
+| $$t$$ | the step count |
+| $$\mu, \sigma$$ | the average and the spread of the gradients a weight gets (Section 3) |
+| $$p$$ | how much of the cosine decay is done, 0 to 1 (Section 4) |
+| $$\pi$$ | pi, 3.14159 |
+| $$\text{round}$$ | rounding a float to the nearest bfloat16 |
+| $$\cos$$ | the cosine, as in the learning rate's cosine decay |
+
+*Table 7. The symbols of the formulas.*
+
 ## References
 
 1. D. B. Song. *gpt2-small*, branch `c-cuda-trainer`: GPT-2 small pre-training in C and CUDA;

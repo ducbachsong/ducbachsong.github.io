@@ -669,6 +669,17 @@ nvcc -O3 -std=c++17 -arch=native tests/test_grad_norm.cu -o test_grad_norm \
 `--no-as-needed` keeps `libtorch_cuda` linked although no call names it: PyTorch's GPU operations
 are registered from inside it. `-arch=native` builds for the GPU in the machine.
 
+## Symbols
+
+| symbol | meaning |
+|---|---|
+| $$g, g_0, g_1, g_{N-1}$$ | the gradients: all the model's values as one long list, $$g_0$$ the first |
+| $$N$$ | how many gradient values there are |
+| $$c$$ | the clipping threshold: the largest norm let through unchanged |
+| $$\min$$ | the smallest of the values listed, or of all the values the index under it runs over |
+
+*Table 13. The symbols of the formulas. The $$\mu$$ in $$\mu\text{s}$$ is the unit, a microsecond.*
+
 ## References
 
 1. A. Radford, J. Wu, R. Child, D. Luan, D. Amodei, I. Sutskever. *Language Models are Unsupervised

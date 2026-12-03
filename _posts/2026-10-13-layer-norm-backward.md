@@ -62,10 +62,18 @@ $$\epsilon = 10^{-5}$$ only keeps a flat row (all values equal, $$v = 0$$) from 
 | $$n$$ | number of columns = embedding size | 768 |
 | $$x, d, \hat{x}, y$$ | input, centered, normalized, output: one per value | `{4, 1024, 768}` |
 | $$\mu, v, r$$ | mean, variance, rstd: one per row | `{4, 1024}` |
+| $$\sigma$$ | the standard deviation of a row, $$\sqrt{v + \epsilon}$$, so $$r = 1/\sigma$$ | `{4, 1024}` |
+| $$\epsilon$$ | a small number added to the variance, so that a flat row does not divide by 0 | $$10^{-5}$$ |
+| $$u$$ | the inside of F4, $$u = v + \epsilon$$ (Section 3.6) | `{4, 1024}` |
 | $$\gamma, \beta$$ | weight (starts at 1) and bias (starts at 0): one per column, shared by all rows | `{768}` |
+| $$m_1, m_2$$ | the two row means in the rebuilt formula: of $$d\hat{x}$$, and of $$d\hat{x}\,\hat{x}$$ (Section 4) | `{4, 1024}` |
 | $$L$$ | the loss: one number, how wrong the model is | 1 |
 | $$\partial$$ | partial derivative: change one variable, hold all others fixed | — |
 | $$da$$ | short for $$\partial L / \partial a$$, for any variable $$a$$; same shape as $$a$$ | — |
+| $$a, b, b_k$$ | any variables, in the rules of Section 2: $$a$$ reaches $$L$$ through $$b$$, or through each of the $$b_k$$ | — |
+| $$k$$ | in the sum rule, counts the places a value is used; in the power rule $$u^k$$, the power | — |
+| $$\Delta$$ | a small change: $$\Delta r$$ is a small change to $$r$$ (Section 3.5) | — |
+| $$\mathcal{N}(0,1)$$ | random numbers from the normal distribution with mean 0 and standard deviation 1 (Section 6) | — |
 
 *Table 1. $$dy$$ is given: it is what the layer after LayerNorm sends back. The job is to find
 $$d\beta$$, $$d\gamma$$ and $$dx$$.*

@@ -362,6 +362,34 @@ reference product is the only way to catch them.*
 6. **A descriptor counts bytes, not values**: bfloat16 and E4M3 share it; the transpose bit, not the
    descriptor, says a tile is turned.
 
+## Symbols
+
+| symbol | meaning |
+|---|---|
+| $$d$$ | the descriptor: one 64-bit number |
+| $$a$$ | where the tile starts in shared memory, in bytes (the field holds it ÷ 16) |
+| $$\ell$$ | the leading offset: from one core matrix to the next along $$k$$ |
+| $$\sigma$$ | the stride offset: from one core matrix to the next 8 lines down |
+| $$w$$ | the swizzle mode, 0 to 3 |
+| $$v, s$$ | a value put into a field, and the bit that field starts at (Section 2) |
+| $$n$$ | a field's width in bits: it holds $$2^n$$ values (Section 2) |
+| $$i, j$$ | a core matrix's place in the tile: $$i$$ down the lines, $$j$$ along $$k$$ |
+| $$q$$ | a line of a core matrix, 0 to 7 |
+| $$c$$ | a 16-byte cell of a line |
+| $$r$$ | a line of the tile (Table 11) |
+| $$k$$ | the summed index of the product |
+| $$Q, K, P, V$$ | flash attention's queries, keys, weights and values |
+| $$\top$$ | transposed: a matrix turned round, its rows made its columns |
+| $$\oplus$$ | XOR, bit by bit: each bit of the result is 1 where the two numbers' bits differ |
+| $$\bmod$$ | the remainder after a division: 13 mod 8 = 5 |
+| $$\ll$$ | shifted up by that many bits: the same as multiplying by 2 that many times |
+| $$\gg$$ | shifted down by that many bits: the same as dividing by 2 that many times, dropping the remainder |
+| $$\&$$ | AND, bit by bit: each bit of the result is 1 where both numbers' bits are 1 |
+| $$\vert$$ | OR, bit by bit: each bit of the result is 1 where either number's bit is 1 |
+| $$\lfloor, \rfloor$$ | rounded down to a whole number: ⌊7 / 4⌋ = 1 |
+
+*Table 12. The symbols of the formulas.*
+
 ## References
 
 1. D. B. Song. *WGMMA, broken down.* 2026. [/posts/wgmma/](/posts/wgmma/)

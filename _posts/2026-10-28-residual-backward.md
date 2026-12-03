@@ -111,9 +111,21 @@ own note (LayerNorm [2], linear [3], GELU [4]). Here it matters only that the br
 | $$f$$ | the branch: LayerNorm, then attention or the MLP, then a linear layer | — |
 | $$b$$ | branch output: $$b = f(r)$$ | `{4, 1024, 768}` |
 | $$y$$ | output: $$r + b$$, the next residual | `{4, 1024, 768}` |
+| $$t, t'$$ | a token: a row of the batch; $$t'$$ another token | — |
+| $$i, j$$ | a column: one of the row's values; $$j$$ another column | — |
+| $$w$$ | the example's stand-in branch: each value times its own number, $$b_i = w_i \cdot r_i$$ (Section 1.4) | 4 numbers |
 | $$L$$ | the loss: one number, how wrong the model is | 1 |
 | $$\partial$$ | partial derivative: change one variable, hold all others fixed | — |
 | $$da$$ | short for $$\partial L / \partial a$$, for any variable $$a$$; same shape as $$a$$ | — |
+| $$a$$ | any variable, in the rules of Section 2; there $$b$$ and $$b_k$$ are what it reaches $$L$$ through | — |
+| $$x, h$$ | in the derivatives of Section 2: a variable, and a small nudge to it | — |
+| $$k$$ | counts: the places a value is used (the sum rule), or the adds, 1 to $$N$$ (Section 4) | — |
+| $$N$$ | the number of residual adds (Section 4.3) | 24 |
+| $$s, s_k$$ | in C2's simplest case, the slope of branch $$k$$ (Section 4.2) | — |
+| $$\sigma$$ | the standard deviation of each branch output $$b_k$$, taken as random (Section 4.3) | — |
+| $$c$$ | a number moved from one input to the other, in the check of Section 5 | — |
+| $$R$$ | the number of rows, as in the classifier note [5] | 4 × 1024 = 4096 |
+| $$\gamma, \beta, \mu, v, W, m, z$$ | in the comparison with the earlier notes (Section 3.5): LayerNorm's weight, bias, mean and variance [2], the linear layer's weight [3], the classifier's max and logits [5]. There $$dr$$ is LayerNorm's rstd, and $$x$$ and $$d$$ are LayerNorm's input and centered value | — |
 
 *Table 3. $$dy$$ is given: it is what the layer after the add sends back. The job is to find $$db$$,
 which goes on into the branch's backward, and $$dr$$, which goes on to the block before. The add has
