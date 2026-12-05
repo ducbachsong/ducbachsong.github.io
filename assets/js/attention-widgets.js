@@ -14,12 +14,12 @@
   var V_ALL = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1], [1, 1, 0, 0], [0, 1, 0, 1], [0.5, 0, 0.5, 0], [1, 0, 0, 1]];
 
   var CSS = [
-    ".aw{--aw-fg:#212529;--aw-muted:#868e96;--aw-line:#dee2e6;--aw-soft:#f8f9fa;--aw-acc:#1971c2;--aw-acc-bg:#a5d8ff;",
+    ".aw{--aw-fg:#212529;--aw-muted:#6a737b;--aw-line:#dee2e6;--aw-soft:#f8f9fa;--aw-acc:#1971c2;--aw-acc-bg:#a5d8ff;",
     "--aw-acc-bg2:#e7f5ff;--aw-neg:#e8590c;--aw-mask:#e9ecef;--aw-cell:37px;",
     "border:1px solid var(--aw-line);border-radius:8px;padding:14px 16px;margin:1.2em 0 0.4em;color:var(--aw-fg);",
     "font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;line-height:1.45;overflow-x:auto}",
-    "html[data-theme='dark'] .aw{--aw-fg:#e9ecef;--aw-muted:#adb5bd;--aw-line:#495057;--aw-soft:#2b3035;--aw-acc:#4dabf7;",
-    "--aw-acc-bg:#1c4f80;--aw-acc-bg2:#1a2f45;--aw-neg:#ff922b;--aw-mask:#343a40}",
+    "@media screen{html[data-theme='dark'] .aw{--aw-fg:#d1d9e0;--aw-muted:#adb5bd;--aw-line:#495057;--aw-soft:#2b3035;--aw-acc:#4dabf7;",
+    "--aw-acc-bg:#1c4f80;--aw-acc-bg2:#1a2f45;--aw-neg:#ff922b;--aw-mask:#343a40}}",
     ".aw-title{font-weight:600;margin:0 0 2px}",
     ".aw-sub{color:var(--aw-muted);font-size:13px;margin:0 0 10px}",
     ".aw-ctl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:0 0 12px;font-size:13px}",

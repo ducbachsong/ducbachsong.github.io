@@ -2,8 +2,8 @@
 
 // ── colours ──────────────────────────────────────────────────────────────────
 
-/// The light theme's colours: the theme's own variables, and the redesign's (--m-*).
-:root {
+/// The light theme's colours: the theme's own variables, and the redesign's (--m-*). Also the paper's, in print.
+@mixin m-light {
   --global-bg-color               : #ffffff;
   --global-text-color             : #1f2328;
   --global-text-color-light       : #656d76;
@@ -31,26 +31,28 @@
   --m-header-bg     : rgba(255, 255, 255, 0.82);
 }
 
+:root { @include m-light; }
+
 /// The dark theme's: the same names, darker and more neutral than the theme's.
 html[data-theme="dark"] {
   --global-bg-color               : #0f1216;
-  --global-text-color             : #e6edf3;
+  --global-text-color             : #d1d9e0;   // 13:1 on the page: AAA, without the glare of near-white
   --global-text-color-light       : #9aa4af;
   --global-border-color           : #262c33;
   --global-dark-border-color      : #30363d;
   --global-footer-bg-color        : #0b0e11;
   --global-thead-color            : #161b22;
   --global-code-background-color  : #161b22;
-  --global-code-text-color        : #e6edf3;
+  --global-code-text-color        : #d1d9e0;
   --global-fig-caption-color      : #9aa4af;
-  --global-link-color             : #22d3ee;
-  --global-link-color-hover       : #67e8f9;
-  --global-link-color-visited     : #22d3ee;
+  --global-link-color             : #56c2d6;   // 9:1, a calmer cyan
+  --global-link-color-hover       : #7fd3e3;
+  --global-link-color-visited     : #56c2d6;
   --global-masthead-link-color    : #c9d1d9;
-  --global-masthead-link-color-hover: #22d3ee;
+  --global-masthead-link-color-hover: #56c2d6;
 
-  --m-accent        : #22d3ee;
-  --m-accent-soft   : rgba(34, 211, 238, 0.10);
+  --m-accent        : #56c2d6;
+  --m-accent-soft   : rgba(86, 194, 214, 0.10);
   --m-surface       : #13171c;
   --m-surface-2     : #161b22;
   --m-row-alt       : #12161b;
@@ -611,7 +613,6 @@ mjx-container[display="true"], .MathJax_Display, .katex-display {
   border-radius: var(--m-radius);
   box-shadow: var(--m-shadow-hover);
 
-  &[hidden] { display: none; }
   .m-pop__symbol { font-weight: 650; }
 }
 
@@ -872,6 +873,122 @@ details.m-toc {
   cursor: pointer;
 
   &:hover { border-color: var(--m-accent); color: var(--m-accent); }
+}
+
+// ── reading without the sidebar ──────────────────────────────────────────────
+
+/// Posts and research reports have no author sidebar (_config.yml): the text alone, in the middle of the window.
+#main.m-no-sidebar .page {
+  @include breakpoint($large) {
+    float: none;
+    width: auto;
+    max-width: 44rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+// ── the PDF ──────────────────────────────────────────────────────────────────
+
+/// The end of a post or research report: the View as PDF link (or Save as PDF button), a hint beside it.
+.m-pdf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5em 1em;
+  margin-top: 2.5em;
+  padding-top: 1.2em;
+  border-top: 1px solid var(--global-border-color);
+}
+
+.m-pdf__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.55em 1.1em;
+  border: 1px solid var(--global-border-color);
+  border-radius: var(--m-radius);
+  background: var(--m-surface-2);
+  color: var(--global-text-color);
+  font: inherit;
+  font-size: 0.9em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+
+  i { color: var(--m-accent); }
+  &:hover, &:focus-visible { border-color: var(--m-accent); color: var(--m-accent); }
+}
+
+// the View as PDF link, a button to look at: not the text's link colour and underline
+.page__content a.m-pdf__button { color: var(--global-text-color); text-decoration: none; }
+.page__content a.m-pdf__button:hover, .page__content a.m-pdf__button:focus-visible { color: var(--m-accent); }
+
+.m-pdf__hint {
+  font-size: 0.8em;
+  color: var(--global-text-color-light);
+}
+
+/// The page's address, under the title: shown only on paper.
+.m-print-source { display: none; }
+
+/// On paper (the PDF): the text alone, in the light colours, full width; nothing that only works on a screen.
+@media print {
+  @page { margin: 16mm 15mm 18mm; }
+
+  html[data-theme="dark"] { @include m-light; }
+  html, body { background: #fff !important; }
+  body { font-size: 10.5pt; }
+  *, *::before, *::after { transition: none !important; animation: none !important; box-shadow: none !important; }
+
+  // 1. what only works on a screen
+  .masthead, .breadcrumbs, .sidebar, .page__footer, .page__meta, .page__share, .page__related, .pagination,
+  .page__comments, .post-series, .post-series-nav, .m-pdf, .m-progress, .m-top, .m-rail, .m-pop, .m-copy, .m-anchor, .m-back,
+  .m-lightbox, .skip-links { display: none !important; }
+
+  // 2. the text across the page, the theme's columns and margins gone
+  #main, .page, .page__inner-wrap, .page__content {
+    float: none !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .page__title { font-size: 20pt; }
+  .m-print-source {
+    display: block;
+    margin: 0.2em 0 1.2em;
+    font-size: 8.5pt;
+    color: var(--global-text-color-light);
+  }
+
+  // 3. nothing scrolls on paper: wide code wraps, tables and equations take the page's width
+  .page__content {
+    pre, pre code { white-space: pre-wrap !important; overflow-wrap: anywhere; overflow: visible !important; }
+    div.highlighter-rouge, figure.highlight { overflow: visible; }
+    table { display: table; width: auto; max-width: 100%; overflow: visible; }
+    thead { display: table-header-group; }   // a long table's header again on each page
+    tbody tr:hover td { background: inherit; }
+    a.m-cite, a.m-sym, .m-sym-part { text-decoration: none; }
+  }
+  mjx-container[display="true"], .MathJax_Display, .katex-display { overflow: visible; }
+
+  // 4. where the pages break: not inside a figure, a row, an equation or a short block; not after a heading
+  h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+  p.m-figure, img, svg, tr, blockquote, mjx-container[display="true"] { break-inside: avoid; page-break-inside: avoid; }
+  p.m-caption { break-before: avoid; page-break-before: avoid; }
+  p, li { orphans: 3; widows: 3; }
+
+  // 5. the contents box: open (reader.js unfolds it), without its arrow
+  details.m-toc > summary::before { content: none; }
+
+  // 6. no gradients on paper: the browser prints each one as a picture, and a post with math has thousands (the
+  // symbols' dotted lines), 20 MB of them. The widgets' masked cells grey instead of striped.
+  .page__content * { background-image: none !important; }
+  .aw-c.m, .aw-tbl tr.m td { background-color: var(--aw-mask) !important; }
 }
 
 // ── small screens ────────────────────────────────────────────────────────────

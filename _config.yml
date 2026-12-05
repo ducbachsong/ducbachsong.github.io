@@ -9,6 +9,7 @@
 # Basic Site Settings
 locale                   : "en-US"
 site_theme               : "default" # The available themes options are "default", "air", "sunrise", "mint", "dirt" and "contrast"
+theme_mode               : "dark" # The mode a visitor gets until they pick one with the sun / moon button: "dark" or "light"
 title                    : "Duc Bach Song"
 title_separator          : "-"
 name                     : &name "Duc Bach Song"
@@ -187,6 +188,7 @@ exclude:
   - package.json*
   - Rakefile
   - README
+  - scripts
   - tmp
   - vendor
 keep_files:
@@ -231,7 +233,7 @@ defaults:
       type: posts
     values:
       layout: single
-      author_profile: true
+      author_profile: false # no sidebar while reading: the text in the middle
       read_time: true
       share: true
   # _pages
@@ -247,7 +249,7 @@ defaults:
       type: publications
     values:
       layout: single
-      author_profile: true
+      author_profile: false # no sidebar while reading: the text in the middle
       share: true
       comments: true
 

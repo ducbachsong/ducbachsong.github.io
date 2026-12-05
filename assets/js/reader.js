@@ -1,4 +1,4 @@
-// reader.js — the reading aids: figures, heading links, copy buttons; on posts, the contents, a rail, progress, back-to-top.
+// reader.js — the reading aids: figures, heading links, copy buttons, Save as PDF; on posts, the contents, a rail, progress, back-to-top.
 (function () {
   "use strict";
 
@@ -478,6 +478,67 @@
     window.addEventListener("scroll", function () { if (!pop.hidden) hidePreview(); }, { passive: true });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") hidePreview(); });
   }
+
+  // ── the PDF: the page on paper, through the browser's print dialog ─────────
+
+  // The paper's text column, in ems of the text: 180 mm (A4 less the margins of _modern.scss's @page) at 10.5 pt
+  // is 48.6 em; a little less, to be safe. An equation's width in these ems is the same on screen and on paper.
+  var PAPER_EM = 47;
+  var unfolded = [];      // the folded boxes opened for the paper, folded again after it
+  var shrunk = [];        // the display equations made smaller to fit the paper, their size given back after it
+  var screenTitle = "";   // the tab's title, given back after printing
+
+  /// Gives a file name from a title, safe on Windows: no ": / \ * ? \" < > |", which Windows refuses or (a colon)
+  /// turns into a hidden stream, leaving a file without .pdf; no dots, which a browser may take for the extension;
+  /// 90 characters at most, cut at a space.
+  ///
+  ///   title   the page's title, e.g. "mma.sync, part 1: what it is, ..."
+  function fileName(title) {
+    var name = title
+      .replace(/\s*:\s*/g, " - ")             // "AdamW: a step" -> "AdamW - a step"
+      .replace(/[\/\\*?"<>|.]+/g, " ")       // the rest of what Windows or the extension would trip on
+      .replace(/\s+/g, " ").trim();
+    if (name.length > 90) name = name.slice(0, 90).replace(/\s+\S*$/, "");
+    return name.replace(/[\s,;-]+$/, "") || "document";
+  }
+
+  /// Puts the file name in the document's title, which the browser offers as the PDF's name; keeps the tab's own.
+  function useFileName() {
+    var h1 = document.querySelector(".page__title");
+    if (!h1 || !h1.textContent.trim()) return;
+    if (!screenTitle) screenTitle = document.title;
+    document.title = fileName(h1.textContent);
+  }
+
+  // The Save as PDF button (posts and research reports, single.html): the title changed first, since the browser
+  // reads it the moment printing is asked for, before "beforeprint"; then the print dialog.
+  document.querySelectorAll("[data-print]").forEach(function (b) {
+    b.addEventListener("click", function () { useFileName(); window.print(); });
+  });
+
+  // Before printing, from the button or the browser's own Print: every folded box open, every equation within
+  // the paper's width, and the file name in the title (too late for some browsers' Print: then the button's).
+  window.addEventListener("beforeprint", function () {
+    unfolded = Array.prototype.slice.call(content.querySelectorAll("details:not([open])"));
+    unfolded.forEach(function (d) { d.open = true; });
+    var em = parseFloat(getComputedStyle(content).fontSize);
+    content.querySelectorAll("mjx-container[display='true']").forEach(function (eq) {
+      var math = eq.firstElementChild;   // mjx-math: the equation's own width, however much of it the box shows
+      var width = math ? math.getBoundingClientRect().width / em : 0;
+      if (width > PAPER_EM) { eq.style.zoom = (PAPER_EM / width).toFixed(3); shrunk.push(eq); }
+    });
+    useFileName();
+  });
+
+  // After printing: the boxes folded again, the equations their size, the tab's title back.
+  window.addEventListener("afterprint", function () {
+    unfolded.forEach(function (d) { d.open = false; });
+    unfolded = [];
+    shrunk.forEach(function (eq) { eq.style.zoom = ""; });
+    shrunk = [];
+    if (screenTitle) document.title = screenTitle;
+    screenTitle = "";
+  });
 
   if (!isPost) return;   // the rest is for posts only
 

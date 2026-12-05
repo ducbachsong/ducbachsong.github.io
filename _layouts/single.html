@@ -14,7 +14,7 @@ layout: default
   {% endunless %}
 {% endif %}
 
-<div id="main" role="main">
+<div id="main" role="main"{% unless page.author_profile or layout.author_profile or page.sidebar %} class="m-no-sidebar"{% endunless %}>
   {% include sidebar.html %}
 
   <article class="page" itemscope itemtype="http://schema.org/CreativeWork">
@@ -50,6 +50,10 @@ layout: default
         {% endif %}
         {% endif %}
         {% include post-series.html position="top" %}
+        {% if page.collection == 'posts' or page.collection == 'publications' %}
+          {% comment %}<!-- only on paper: where the PDF came from -->{% endcomment %}
+          <p class="m-print-source">{{ site.url }}{{ site.baseurl }}{{ page.url }}</p>
+        {% endif %}
         </header>
       {% endunless %}
 
@@ -85,6 +89,22 @@ layout: default
         {% if page.link %}<div><a href="{{ page.link }}" class="btn">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
 
         {% include post-series.html position="bottom" %}
+
+        {% comment %}<!-- posts and research reports: their PDF, files/pdf/<collection>/<name>.pdf (scripts/make-pdfs.mjs), opened
+             in a new tab; a page without one yet: the browser's print dialog (reader.js) -->{% endcomment %}
+        {% if page.collection == 'posts' or page.collection == 'publications' %}
+          {% assign pdf_path = page.url | remove_first: "/" | split: "/" | join: "/" | prepend: "/files/pdf/" | append: ".pdf" %}
+          {% assign pdf_file = site.static_files | where: "path", pdf_path | first %}
+          <div class="m-pdf">
+          {% if pdf_file %}
+            <a class="m-pdf__button" href="{{ base_path }}{{ pdf_path }}" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> View as PDF</a>
+            <span class="m-pdf__hint">Opens in a new tab, to read, download or link to.</span>
+          {% else %}
+            <button type="button" class="m-pdf__button" data-print><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Save as PDF</button>
+            <span class="m-pdf__hint">Opens the print dialog: choose <strong>Save as PDF</strong> as the printer.</span>
+          {% endif %}
+          </div>
+        {% endif %}
       </section>
 
       <footer class="page__meta">

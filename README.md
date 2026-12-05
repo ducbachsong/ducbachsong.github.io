@@ -86,6 +86,26 @@ A full build takes 30 to 80 seconds.
 
 There is also a `Dockerfile`: `docker compose up` serves the site at `http://localhost:4000`.
 
+## The PDFs
+
+Every post and research report has a PDF, `files/pdf/posts/<name>.pdf` or `files/pdf/research/<name>.pdf`, which the
+page's **View as PDF** button opens and anyone can link to. GitHub Pages cannot make them, so they are made on your
+machine and committed. After writing or changing a post, build the site for production and print the PDFs from it
+(Edge or Chrome, from Windows):
+
+```bash
+# in WSL: a production build, so the PDFs' links point to the real site
+JEKYLL_ENV=production bundle exec jekyll build -d /mnt/c/Users/<you>/site-build
+```
+
+```powershell
+# in Windows, from the repository
+node scripts/make-pdfs.mjs C:\Users\<you>\site-build
+```
+
+Only the pages that changed are printed again (`files/pdf/.made.json` keeps track); `--all` prints them all. A page
+with no PDF yet shows a **Save as PDF** button instead, which opens the browser's print dialog.
+
 ## Where things are
 
 | path | what it holds |
