@@ -1,0 +1,267 @@
+Learned tuner of 8 FP8 matrix products, one H100 PCIe (114 SMs, CUDA 12.8), SM clock locked at 900 MHz,
+16,384 tokens x width 1,536. Shares are of the nominal FP8 peak, 1,639 TFLOP/s at the 1,755 MHz boost clock.
+The file's setting is 'the default'. Four runs, each a separate set of processes, on 2026-12-04 (UTC):
+
+  run A        17:32  all 8 kernels; the model's loss became NaN in the 2nd kernel (an FP8 scale overflow, fixed
+                      after this run), so its ranks from attention_output on are meaningless; its timings are valid
+  run qkv-1    17:39  qkv, then attention_output until the NaN (before the fix)
+  run qkv-2    17:41  qkv and attention_output, after the fix
+  run B        17:47  all 8 kernels, after the fix: the run the report's results come from
+
+The 'default rank' is the model's rank of the default among all of the kernel's settings (1: its first pick); the
+default is never in the training data at this shape.
+
+
+================ run A, 17:32 (per round) ================
+── shape 1 of 1, kernel 1 of 8: qkv at 16384 tokens, width 1536 ──
+round 1: 16 timed, the best 34.0% of the FP8 peak (0.4166 ms), new
+  training: the loss 0.1860 first, 0.0001 last; the validation loss 2.5182 on this group's 4 held out, 2.5182 over every group's 4
+  the default (the known best here, never trained on): the model ranks it 152 of 1464 (top 10.4%), its loss as the best 6.587; predicted 23.9% of the FP8 peak, timed 34.0%
+round 2: 32 timed, the best 34.0% of the FP8 peak (0.4166 ms)
+  training: the loss 0.1073 first, 0.0018 last; the validation loss 0.1883 on this group's 7 held out, 0.1883 over every group's 7
+  the default (the known best here, never trained on): the model ranks it 38 of 1464 (top 2.6%), its loss as the best 5.093; predicted 28.5% of the FP8 peak, timed 34.0%
+round 3: 48 timed, the best 34.0% of the FP8 peak (0.4166 ms)
+  training: the loss 0.0228 first, 0.0014 last; the validation loss 0.0362 on this group's 9 held out, 0.0362 over every group's 9
+  the default (the known best here, never trained on): the model ranks it 5 of 1464 (top 0.3%), its loss as the best 3.401; predicted 33.3% of the FP8 peak, timed 34.0%
+round 4: 64 timed, the best 34.0% of the FP8 peak (0.4166 ms)
+the file's setting 34.0% of the FP8 peak (0.4166 ms); none is 1% faster: the file's setting stays; qkv: 64 of 1464 settings timed; for cuda/kernels/prod/qkv_8bit.cuh:
+── shape 1 of 1, kernel 2 of 8: attention_output at 16384 tokens, width 1536 ──
+round 1: 16 timed, the best 31.1% of the FP8 peak (0.1515 ms), new
+  training: the loss 0.0530 first, 0.0005 last; the validation loss 6.4122 on this group's 5 held out, 3.2133 over every group's 15
+  the default (the known best here, never trained on): the model ranks it 4 of 1464 (top 0.3%), its loss as the best 3.472; predicted 31.6% of the FP8 peak, timed 31.1%
+round 2: 32 timed, the best 31.1% of the FP8 peak (0.1515 ms)
+  training: the loss 0.0492 first, nan last; the validation loss nan on this group's 8 held out, nan over every group's 18
+  the default (the known best here, never trained on): the model ranks it 1 of 1464 (top 0.1%), its loss as the best -nan; predicted nan% of the FP8 peak, timed 31.1%
+round 3: 48 timed, the best 31.1% of the FP8 peak (0.1515 ms)
+  training: the loss nan first, nan last; the validation loss nan on this group's 10 held out, nan over every group's 20
+  the default (the known best here, never trained on): the model ranks it 1 of 1464 (top 0.1%), its loss as the best -nan; predicted nan% of the FP8 peak, timed 31.1%
+round 4: 64 timed, the best 31.1% of the FP8 peak (0.1515 ms)
+the file's setting 31.1% of the FP8 peak (0.1517 ms); none is 1% faster: the file's setting stays; attention_output: 64 of 1464 settings timed; for cuda/kernels/prod/attention_output_8bit.cuh:
+── shape 1 of 1, kernel 3 of 8: mlp_up at 16384 tokens, width 1536 ──
+round 1: 16 timed, the best 26.8% of the FP8 peak (0.7029 ms), new
+  training: the loss nan first, nan last; the validation loss nan on this group's 2 held out, nan over every group's 27
+  the default (the known best here, never trained on): the model ranks it 1 of 2136 (top 0.0%), its loss as the best -nan; predicted nan% of the FP8 peak, timed 26.8%
+round 2: 32 timed, the best 26.8% of the FP8 peak (0.7029 ms)
+  training: the loss nan first, nan last; the validation loss nan on this group's 5 held out, nan over every group's 30
+  the default (the known best here, never trained on): the model ranks it 1 of 2136 (top 0.0%), its loss as the best -nan; predicted nan% of the FP8 peak, timed 26.8%
+round 3: 48 timed, the best 26.8% of the FP8 peak (0.7029 ms)
+  training: the loss nan first, nan last; the validation loss nan on this group's 7 held out, nan over every group's 32
+  the default (the known best here, never trained on): the model ranks it 1 of 2136 (top 0.0%), its loss as the best -nan; predicted nan% of the FP8 peak, timed 26.8%
+round 4: 64 timed, the best 26.8% of the FP8 peak (0.7029 ms)
+the file's setting 26.8% of the FP8 peak (0.7029 ms); none is 1% faster: the file's setting stays; mlp_up: 64 of 2136 settings timed; for cuda/kernels/prod/mlp_up_8bit.cuh:
+── shape 1 of 1, kernel 4 of 8: mlp_down at 16384 tokens, width 1536 ──
+round 1: 16 timed, the best 37.7% of the FP8 peak (0.5007 ms), new
+  training: the loss nan first, nan last; the validation loss nan on this group's 3 held out, nan over every group's 38
+  the default (the known best here, never trained on): the model ranks it 1 of 1464 (top 0.1%), its loss as the best -nan; predicted nan% of the FP8 peak, timed 37.7%
+round 2: 32 timed, the best 37.7% of the FP8 peak (0.5007 ms)
+  training: the loss nan first, nan last; the validation loss nan on this group's 5 held out, nan over every group's 40
+  the default (the known best here, never trained on): the model ranks it 1 of 1464 (top 0.1%), its loss as the best -nan; predicted nan% of the FP8 peak, timed 37.7%
+round 3: 48 timed, the best 37.7% of the FP8 peak (0.5007 ms)
+  training: the loss nan first, nan last; the validation loss nan on this group's 9 held out, nan over every group's 44
+  the default (the known best here, never trained on): the model ranks it 1 of 1464 (top 0.1%), its loss as the best -nan; predicted nan% of the FP8 peak, timed 37.7%
+round 4: 64 timed, the best 37.7% of the FP8 peak (0.5007 ms)
+the file's setting 37.7% of the FP8 peak (0.5007 ms); none is 1% faster: the file's setting stays; mlp_down: 64 of 1464 settings timed; for cuda/kernels/prod/mlp_down_8bit.cuh:
+── shape 1 of 1, kernel 5 of 8: qkv_input_grad at 16384 tokens, width 1536 ──
+round 1: 16 timed, the best 37.7% of the FP8 peak (0.3752 ms), new
+  training: the loss nan first, nan last; the validation loss nan on this group's 2 held out, nan over every group's 50
+  the default (the known best here, never trained on): the model ranks it 1 of 1464 (top 0.1%), its loss as the best -nan; predicted nan% of the FP8 peak, timed 37.7%
+round 2: 32 timed, the best 37.7% of the FP8 peak (0.3752 ms)
+  training: the loss nan first, nan last; the validation loss nan on this group's 8 held out, nan over every group's 56
+  the default (the known best here, never trained on): the model ranks it 1 of 1464 (top 0.1%), its loss as the best -nan; predicted nan% of the FP8 peak, timed 37.7%
+round 3: 48 timed, the best 37.7% of the FP8 peak (0.3752 ms)
+  training: the loss nan first, nan last; the validation loss nan on this group's 10 held out, nan over every group's 58
+  the default (the known best here, never trained on): the model ranks it 1 of 1464 (top 0.1%), its loss as the best -nan; predicted nan% of the FP8 peak, timed 37.7%
+round 4: 64 timed, the best 37.7% of the FP8 peak (0.3752 ms)
+the file's setting 37.7% of the FP8 peak (0.3752 ms); none is 1% faster: the file's setting stays; qkv_input_grad: 64 of 1464 settings timed; for cuda/kernels/prod/qkv_input_grad_8bit.cuh:
+── shape 1 of 1, kernel 6 of 8: attention_output_input_grad at 16384 tokens, width 1536 ──
+round 1: 16 timed, the best 31.6% of the FP8 peak (0.1492 ms), new
+  training: the loss nan first, nan last; the validation loss nan on this group's 2 held out, nan over every group's 62
+  the default (the known best here, never trained on): the model ranks it 1 of 1464 (top 0.1%), its loss as the best -nan; predicted nan% of the FP8 peak, timed 31.6%
+round 2: 32 timed, the best 31.6% of the FP8 peak (0.1492 ms)
+  training: the loss nan first, nan last; the validation loss nan on this group's 3 held out, nan over every group's 63
+  the default (the known best here, never trained on): the model ranks it 1 of 1464 (top 0.1%), its loss as the best -nan; predicted nan% of the FP8 peak, timed 31.6%
+round 3: 48 timed, the best 31.6% of the FP8 peak (0.1492 ms)
+  training: the loss nan first, nan last; the validation loss nan on this group's 7 held out, nan over every group's 67
+  the default (the known best here, never trained on): the model ranks it 1 of 1464 (top 0.1%), its loss as the best -nan; predicted nan% of the FP8 peak, timed 31.6%
+round 4: 64 timed, the best 31.6% of the FP8 peak (0.1492 ms)
+the file's setting 31.6% of the FP8 peak (0.1492 ms); none is 1% faster: the file's setting stays; attention_output_input_grad: 64 of 1464 settings timed; for cuda/kernels/prod/attention_output_input_grad_8bit.cuh:
+── shape 1 of 1, kernel 7 of 8: mlp_up_input_grad at 16384 tokens, width 1536 ──
+round 1: 16 timed, the best 37.1% of the FP8 peak (0.5080 ms), new
+  training: the loss nan first, nan last; the validation loss nan on this group's 1 held out, nan over every group's 72
+  the default (the known best here, never trained on): the model ranks it 1 of 1464 (top 0.1%), its loss as the best -nan; predicted nan% of the FP8 peak, timed 37.1%
+round 2: 32 timed, the best 37.1% of the FP8 peak (0.5080 ms)
+  training: the loss nan first, nan last; the validation loss nan on this group's 6 held out, nan over every group's 77
+  the default (the known best here, never trained on): the model ranks it 1 of 1464 (top 0.1%), its loss as the best -nan; predicted nan% of the FP8 peak, timed 37.1%
+round 3: 48 timed, the best 37.1% of the FP8 peak (0.5080 ms)
+  training: the loss nan first, nan last; the validation loss nan on this group's 9 held out, nan over every group's 80
+  the default (the known best here, never trained on): the model ranks it 1 of 1464 (top 0.1%), its loss as the best -nan; predicted nan% of the FP8 peak, timed 37.1%
+round 4: 64 timed, the best 37.1% of the FP8 peak (0.5080 ms)
+the file's setting 37.1% of the FP8 peak (0.5080 ms); none is 1% faster: the file's setting stays; mlp_up_input_grad: 64 of 1464 settings timed; for cuda/kernels/prod/mlp_up_input_grad_8bit.cuh:
+── shape 1 of 1, kernel 8 of 8: mlp_down_input_grad at 16384 tokens, width 1536 ──
+round 1: 16 timed, the best 20.0% of the FP8 peak (0.9421 ms), new
+  training: the loss nan first, nan last; the validation loss nan on this group's 3 held out, nan over every group's 84
+  the default (the known best here, never trained on): the model ranks it 1 of 1464 (top 0.1%), its loss as the best -nan; predicted nan% of the FP8 peak, timed 20.0%
+round 2: 32 timed, the best 20.0% of the FP8 peak (0.9421 ms)
+  training: the loss nan first, nan last; the validation loss nan on this group's 4 held out, nan over every group's 85
+  the default (the known best here, never trained on): the model ranks it 1 of 1464 (top 0.1%), its loss as the best -nan; predicted nan% of the FP8 peak, timed 20.0%
+round 3: 48 timed, the best 20.0% of the FP8 peak (0.9421 ms)
+  training: the loss nan first, nan last; the validation loss nan on this group's 7 held out, nan over every group's 88
+  the default (the known best here, never trained on): the model ranks it 1 of 1464 (top 0.1%), its
+
+================ run qkv-1, 17:39 ================
+round 0 times the file's setting and 15 random
+round 1: 16 timed, the best 32.9% of the FP8 peak (0.4296 ms), new
+  training: the loss 0.1805 over the round's first tenth, 0.0001 over its last; the validation loss 3.3990 on this group's 4 held out, 3.3990 over every group's 4
+  the default (the known best here, never trained on): the model ranks it 97 of 1464 (top 6.6%), its loss as the best 5.886; predicted 24.6% of the FP8 peak, timed 32.9%
+round 2: 32 timed, the best 32.9% of the FP8 peak (0.4296 ms)
+  training: the loss 0.1202 over the round's first tenth, 0.0017 over its last; the validation loss 1.7779 on this group's 7 held out, 1.7779 over every group's 7
+  the default (the known best here, never trained on): the model ranks it 47 of 1464 (top 3.2%), its loss as the best 5.157; predicted 31.3% of the FP8 peak, timed 32.9%
+round 3: 48 timed, the best 32.9% of the FP8 peak (0.4296 ms)
+  training: the loss 0.0744 over the round's first tenth, 0.0015 over its last; the validation loss 0.0043 on this group's 9 held out, 0.0043 over every group's 9
+  the default (the known best here, never trained on): the model ranks it 7 of 1464 (top 0.5%), its loss as the best 3.935; predicted 31.9% of the FP8 peak, timed 32.9%
+round 4: 64 timed, the best 32.9% of the FP8 peak (0.4296 ms)
+round 0 times the file's setting, the model's best and 8 random: 15 (the model trained on 1 groups)
+round 1: 16 timed, the best 30.8% of the FP8 peak (0.1530 ms), new
+the loss is not a number at step 130 of the round (2 groups); the steps before it:
+  step  122  loss 0.002685  grad norm 0.406547  learning-rate share 0.691
+  step  123  loss 0.006437  grad norm 0.67267  learning-rate share 0.686
+  step  124  loss 0.000088  grad norm 0.0434445  learning-rate share 0.680
+  step  125  loss 0.002428  grad norm 0.380337  learning-rate share 0.675
+  step  126  loss 0.004887  grad norm 0.377521  learning-rate share 0.670
+  step  127  loss 0.003439  grad norm 0.200647  learning-rate share 0.665
+  step  128  loss 0.004168  grad norm 0.83398  learning-rate share 0.660
+  step  129  loss 0.001659  grad norm nan  learning-rate share 0.655
+  scores not a number: 256 of 256
+
+================ run qkv-2, 17:41 ================
+round 0 times the file's setting and 15 random
+round 1: 16 timed, the best 33.1% of the FP8 peak (0.4280 ms), new
+  training: the loss 0.1805 over the round's first tenth, 0.0000 over its last; the validation loss 2.5137 on this group's 4 held out, 2.5137 over every group's 4
+  the default (the known best here, never trained on): the model ranks it 85 of 1464 (top 5.8%), its loss as the best 5.881; predicted 24.6% of the FP8 peak, timed 33.1%
+round 2: 32 timed, the best 33.1% of the FP8 peak (0.4280 ms)
+  training: the loss 0.1075 over the round's first tenth, 0.0022 over its last; the validation loss 0.0143 on this group's 8 held out, 0.0143 over every group's 8
+  the default (the known best here, never trained on): the model ranks it 7 of 1464 (top 0.5%), its loss as the best 3.758; predicted 31.6% of the FP8 peak, timed 33.1%
+round 3: 48 timed, the best 33.1% of the FP8 peak (0.4280 ms)
+  training: the loss 0.0363 over the round's first tenth, 0.0016 over its last; the validation loss 0.0498 on this group's 10 held out, 0.0498 over every group's 10
+  the default (the known best here, never trained on): the model ranks it 4 of 1464 (top 0.3%), its loss as the best 3.414; predicted 33.4% of the FP8 peak, timed 33.1%
+round 4: 64 timed, the best 33.1% of the FP8 peak (0.4280 ms)
+the file's setting 33.1% of the FP8 peak (0.4280 ms); none is 1% faster: the file's setting stays; qkv: 64 of 1464 settings timed; for cuda/kernels/prod/qkv_8bit.cuh:
+round 0 times the file's setting, the model's best and 8 random: 15 (the model trained on 1 groups)
+round 1: 16 timed, the best 30.8% of the FP8 peak (0.1530 ms), new
+  training: the loss 0.0215 over the round's first tenth, 0.0009 over its last; the validation loss 0.4675 on this group's 7 held out, 0.2453 over every group's 18
+  the default (the known best here, never trained on): the model ranks it 4 of 1464 (top 0.3%), its loss as the best 3.560; predicted 29.3% of the FP8 peak, timed 30.8%
+round 2: 32 timed, the best 30.9% of the FP8 peak (0.1528 ms), new
+  training: the loss 0.0516 over the round's first tenth, 0.0014 over its last; the validation loss 0.0171 on this group's 9 held out, 0.0152 over every group's 20
+  the default (the known best here, never trained on): the model ranks it 2 of 1464 (top 0.1%), its loss as the best 3.023; predicted 31.3% of the FP8 peak, timed 30.8%
+round 3: 48 timed, the best 30.9% of the FP8 peak (0.1528 ms)
+  training: the loss 0.0039 over the round's first tenth, 0.0014 over its last; the validation loss 0.0087 on this group's 11 held out, 0.0221 over every group's 22
+  the default (the known best here, never trained on): the model ranks it 2 of 1464 (top 0.1%), its loss as the best 3.096; predicted 31.1% of the FP8 peak, timed 30.8%
+round 4: 64 timed, the best 30.9% of the FP8 peak (0.1528 ms)
+  training: the loss 0.0039 over the round's first tenth, 0.0010 over its last; the validation loss 0.0309 on this group's 14 held out, 0.0412 over every group's 25
+  the default (the known best here, never trained on): the model ranks it 3 of 1464 (top 0.2%), its loss as the best 3.015; predicted 31.3% of the FP8 peak, timed 30.8%
+round 5: 80 timed, the best 30.9% of the FP8 peak (0.1528 ms)
+the file's setting 30.8% of the FP8 peak (0.1530 ms); none is 1% faster: the file's setting stays; attention_output: 80 of 1464 settings timed; for cuda/kernels/prod/attention_output_8bit.cuh:
+   16384 x  1536     64 timed  the file's setting stays, 33.1% of the FP8 peak (0.4280 ms)
+   16384 x  1536     80 timed  the file's setting stays, 30.8% of the FP8 peak (0.1530 ms)
+
+================ run B, 17:47: the summary ================
+the search's clock: --clock-mhz 900
+the ladder, the smallest shape first (one model: cuda/tuner/model.bin; the test against cuBLAS: cuda/tests/test_vs_cublas_8bit.cu):
+qkv
+   16384 x  1536     64 timed  the file's setting stays, 33.9% of the FP8 peak (0.4176 ms)
+attention_output
+   16384 x  1536     64 timed  the file's setting stays, 31.1% of the FP8 peak (0.1518 ms)
+mlp_up
+   16384 x  1536    112 timed  the winner 27.0% of the FP8 peak (0.6976 ms)
+mlp_down
+   16384 x  1536     64 timed  the winner 38.1% of the FP8 peak (0.4947 ms)
+qkv_input_grad
+   16384 x  1536     64 timed  the winner 38.4% of the FP8 peak (0.3684 ms)
+attention_output_input_grad
+   16384 x  1536     64 timed  the winner 32.3% of the FP8 peak (0.1460 ms)
+mlp_up_input_grad
+   16384 x  1536     64 timed  the file's setting stays, 38.9% of the FP8 peak (0.4853 ms)
+mlp_down_input_grad
+   16384 x  1536    128 timed  the winner 20.2% of the FP8 peak (0.9348 ms)
+
+================ run B: each kernel's rounds (training loss first->last tenth; validation loss on this group's held-out lines (count), on every group's (count); the default's rank) ================
+== qkv
+  train 0.1917->0.0000 val 2.3313 (4) all 2.3313 (4)
+  default rank 77/1464 pred 24.8 timed 33.9
+  train 0.1220->0.0030 val 0.0020 (6) all 0.0020 (6)
+  default rank 6/1464 pred 31.9 timed 33.9
+  train 0.0274->0.0013 val 0.0143 (7) all 0.0143 (7)
+  default rank 3/1464 pred 32.9 timed 33.9
+== attention_output
+  train 0.0388->0.0012 val 0.0989 (6) all 0.0523 (15)
+  default rank 4/1464 pred 29.8 timed 31.1
+  train 0.0269->0.0026 val 0.0693 (10) all 0.0675 (19)
+  default rank 3/1464 pred 31.5 timed 31.1
+  train 0.0452->0.0028 val 0.1268 (11) all 0.0656 (20)
+  default rank 2/1464 pred 31.8 timed 31.1
+== mlp_up
+  train 0.4714->0.0065 val 0.0000 (1) all 0.0706 (25)
+  default rank 290/2136 pred 22.4 timed 26.5
+  train 0.4375->0.0182 val 0.0051 (2) all 0.0367 (26)
+  default rank 104/2136 pred 23.6 timed 26.5
+  train 0.0717->0.0133 val 0.0156 (3) all 0.0538 (27)
+  default rank 53/2136 pred 24.4 timed 26.5
+  train 0.0679->0.0038 val 0.0094 (5) all 0.0321 (29)
+  default rank 44/2136 pred 25.3 timed 26.5
+  train 0.0759->0.0033 val 0.0308 (9) all 0.0560 (33)
+  default rank 3/2136 pred 29.2 timed 26.5
+  train 0.0071->0.0012 val 0.0420 (14) all 0.0252 (38)
+  default rank 3/2136 pred 27.8 timed 26.5
+== mlp_down
+  train 0.0160->0.0015 val 0.0970 (6) all 0.0546 (46)
+  default rank 4/1464 pred 34.0 timed 37.0
+  train 0.0071->0.0015 val 0.0997 (8) all 0.0634 (48)
+  default rank 3/1464 pred 34.5 timed 37.0
+  train 0.0565->0.0013 val 0.0329 (12) all 0.0450 (52)
+  default rank 3/1464 pred 35.0 timed 37.0
+== qkv_input_grad
+  train 0.0269->0.0026 val 0.1595 (4) all 0.0562 (60)
+  default rank 2/1464 pred 34.9 timed 37.8
+  train 0.0059->0.0010 val 0.0783 (11) all 0.0460 (67)
+  default rank 2/1464 pred 36.3 timed 37.8
+  train 0.0073->0.0017 val 0.0180 (13) all 0.0271 (69)
+  default rank 3/1464 pred 35.4 timed 37.8
+== attention_output_input_grad
+  train 0.0096->0.0013 val 0.0630 (6) all 0.0448 (77)
+  default rank 2/1464 pred 32.8 timed 31.8
+  train 0.0062->0.0012 val 0.0310 (11) all 0.0257 (82)
+  default rank 5/1464 pred 32.3 timed 31.8
+  train 0.0035->0.0010 val 0.0834 (14) all 0.0325 (85)
+  default rank 5/1464 pred 32.7 timed 31.8
+== mlp_up_input_grad
+  train 0.0036->0.0008 val 0.0013 (5) all 0.0300 (92)
+  default rank 3/1464 pred 36.3 timed 38.9
+  train 0.0027->0.0009 val 0.0257 (8) all 0.0406 (95)
+  default rank 2/1464 pred 36.7 timed 38.9
+  train 0.0025->0.0007 val 0.0298 (12) all 0.0343 (99)
+  default rank 2/1464 pred 37.1 timed 38.9
+== mlp_down_input_grad
+  train 0.0144->0.0010 val 0.0021 (2) all 0.0233 (104)
+  default rank 37/1464 pred 21.0 timed 19.9
+  train 0.0423->0.0013 val 0.0662 (8) all 0.0311 (110)
+  default rank 9/1464 pred 21.3 timed 19.9
+  train 0.0076->0.0013 val 0.0487 (10) all 0.0265 (112)
+  default rank 2/1464 pred 21.2 timed 19.9
+  train 0.0135->0.0017 val 0.0290 (13) all 0.0268 (115)
+  default rank 4/1464 pred 21.4 timed 19.9
+  train 0.0050->0.0010 val 0.0281 (17) all 0.0275 (119)
+  default rank 5/1464 pred 20.8 timed 19.9
+  train 0.0044->0.0012 val 0.0315 (19) all 0.0254 (121)
+  default rank 6/1464 pred 20.8 timed 19.9
+  train 0.0153->0.0012 val 0.0250 (23) all 0.0254 (125)
+  default rank 7/1464 pred 21.1 timed 19.9
+
+================ run B: the default against the fastest timed ================
+the file's setting 33.9% of the FP8 peak (0.4176 ms); none is 1% faster: the file's setting stays; qkv: 64 of 1464 settings timed
+the file's setting 31.1% of the FP8 peak (0.1518 ms); none is 1% faster: the file's setting stays; attention_output: 64 of 1464 settings timed
+the file's setting 26.5% of the FP8 peak (0.7115 ms); the winner 27.0% (0.6976 ms); mlp_up: 112 of 2136 settings timed
+the file's setting 37.0% of the FP8 peak (0.5103 ms); the winner 38.1% (0.4947 ms); mlp_down: 64 of 1464 settings timed
+the file's setting 37.8% of the FP8 peak (0.3740 ms); the winner 38.4% (0.3684 ms); qkv_input_grad: 64 of 1464 settings timed
+the file's setting 31.8% of the FP8 peak (0.1484 ms); the winner 32.3% (0.1460 ms); attention_output_input_grad: 64 of 1464 settings timed
+the file's setting 38.9% of the FP8 peak (0.4853 ms); none is 1% faster: the file's setting stays; mlp_up_input_grad: 64 of 1464 settings timed
+the file's setting 19.9% of the FP8 peak (0.9466 ms); the winner 20.2% (0.9348 ms); mlp_down_input_grad: 128 of 1464 settings timed

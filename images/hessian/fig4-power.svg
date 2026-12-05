@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">
+  <rect width="900" height="420" fill="#ffffff"/>
+  <text x="20.0" y="26.0" font-size="15" fill="#212529" text-anchor="start" font-weight="600">Power iteration: λ_max from Hessian-vector products alone, never forming H</text>
+  <text x="20.0" y="44.0" font-size="13" fill="#495057" text-anchor="start">The 99-weight network after training. Each product v ← Hv / ‖Hv‖ turns v toward the steepest direction; vᵀHv is the estimate.</text>
+  <text x="20.0" y="60.0" font-size="13" fill="#495057" text-anchor="start">It is within 0.1% of λ_max = 0.8922 after 7 products, since the next eigenvalue is 0.76 of it (my simulation).</text>
+  <line x1="110.0" y1="356.0" x2="810.0" y2="356.0" stroke="#e9ecef" stroke-width="1"/>
+  <text x="102.0" y="360.0" font-size="11" fill="#868e96" text-anchor="end">0</text>
+  <line x1="110.0" y1="302.0" x2="810.0" y2="302.0" stroke="#e9ecef" stroke-width="1"/>
+  <text x="102.0" y="306.0" font-size="11" fill="#868e96" text-anchor="end">0.2</text>
+  <line x1="110.0" y1="248.0" x2="810.0" y2="248.0" stroke="#e9ecef" stroke-width="1"/>
+  <text x="102.0" y="252.0" font-size="11" fill="#868e96" text-anchor="end">0.4</text>
+  <line x1="110.0" y1="194.0" x2="810.0" y2="194.0" stroke="#e9ecef" stroke-width="1"/>
+  <text x="102.0" y="198.0" font-size="11" fill="#868e96" text-anchor="end">0.6</text>
+  <line x1="110.0" y1="140.0" x2="810.0" y2="140.0" stroke="#e9ecef" stroke-width="1"/>
+  <text x="102.0" y="144.0" font-size="11" fill="#868e96" text-anchor="end">0.8</text>
+  <line x1="110.0" y1="86.0" x2="810.0" y2="86.0" stroke="#e9ecef" stroke-width="1"/>
+  <text x="102.0" y="90.0" font-size="11" fill="#868e96" text-anchor="end">1</text>
+  <line x1="110.0" y1="86.0" x2="110.0" y2="356.0" stroke="#e9ecef" stroke-width="1"/>
+  <text x="110.0" y="372.0" font-size="11" fill="#868e96" text-anchor="middle">0</text>
+  <line x1="226.7" y1="86.0" x2="226.7" y2="356.0" stroke="#e9ecef" stroke-width="1"/>
+  <text x="226.7" y="372.0" font-size="11" fill="#868e96" text-anchor="middle">5</text>
+  <line x1="343.3" y1="86.0" x2="343.3" y2="356.0" stroke="#e9ecef" stroke-width="1"/>
+  <text x="343.3" y="372.0" font-size="11" fill="#868e96" text-anchor="middle">10</text>
+  <line x1="460.0" y1="86.0" x2="460.0" y2="356.0" stroke="#e9ecef" stroke-width="1"/>
+  <text x="460.0" y="372.0" font-size="11" fill="#868e96" text-anchor="middle">15</text>
+  <line x1="576.7" y1="86.0" x2="576.7" y2="356.0" stroke="#e9ecef" stroke-width="1"/>
+  <text x="576.7" y="372.0" font-size="11" fill="#868e96" text-anchor="middle">20</text>
+  <line x1="693.3" y1="86.0" x2="693.3" y2="356.0" stroke="#e9ecef" stroke-width="1"/>
+  <text x="693.3" y="372.0" font-size="11" fill="#868e96" text-anchor="middle">25</text>
+  <line x1="810.0" y1="86.0" x2="810.0" y2="356.0" stroke="#e9ecef" stroke-width="1"/>
+  <text x="810.0" y="372.0" font-size="11" fill="#868e96" text-anchor="middle">30</text>
+  <text x="460.0" y="390.0" font-size="12" fill="#495057" text-anchor="middle">Hessian-vector products</text>
+  <text x="66.0" y="221.0" font-size="12" fill="#495057" text-anchor="middle" transform="rotate(-90 66.0 221.0)">estimate of λ_max</text>
+  <line x1="110.0" y1="115.1" x2="810.0" y2="115.1" stroke="#2f9e44" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <path d="M133.3,352.0 L156.7,269.2 L180.0,143.5 L203.3,117.5 L226.7,115.7 L250.0,115.4 L273.3,115.3 L296.7,115.2 L320.0,115.2 L343.3,115.1 L366.7,115.1 L390.0,115.1 L413.3,115.1 L436.7,115.1 L460.0,115.1 L483.3,115.1 L506.7,115.1 L530.0,115.1 L553.3,115.1 L576.7,115.1 L600.0,115.1 L623.3,115.1 L646.7,115.1 L670.0,115.1 L693.3,115.1 L716.7,115.1 L740.0,115.1 L763.3,115.1 L786.7,115.1 L810.0,115.1" stroke="#1971c2" stroke-width="2" fill="none"/>
+  <circle cx="133.3" cy="352.0" r="2.8" fill="#1971c2"/>
+  <circle cx="156.7" cy="269.2" r="2.8" fill="#1971c2"/>
+  <circle cx="180.0" cy="143.5" r="2.8" fill="#1971c2"/>
+  <circle cx="203.3" cy="117.5" r="2.8" fill="#1971c2"/>
+  <circle cx="226.7" cy="115.7" r="2.8" fill="#1971c2"/>
+  <circle cx="250.0" cy="115.4" r="2.8" fill="#1971c2"/>
+  <circle cx="273.3" cy="115.3" r="2.8" fill="#1971c2"/>
+  <circle cx="296.7" cy="115.2" r="2.8" fill="#1971c2"/>
+  <circle cx="320.0" cy="115.2" r="2.8" fill="#1971c2"/>
+  <circle cx="343.3" cy="115.1" r="2.8" fill="#1971c2"/>
+  <circle cx="366.7" cy="115.1" r="2.8" fill="#1971c2"/>
+  <circle cx="390.0" cy="115.1" r="2.8" fill="#1971c2"/>
+  <circle cx="413.3" cy="115.1" r="2.8" fill="#1971c2"/>
+  <circle cx="436.7" cy="115.1" r="2.8" fill="#1971c2"/>
+  <circle cx="460.0" cy="115.1" r="2.8" fill="#1971c2"/>
+  <circle cx="483.3" cy="115.1" r="2.8" fill="#1971c2"/>
+  <circle cx="506.7" cy="115.1" r="2.8" fill="#1971c2"/>
+  <circle cx="530.0" cy="115.1" r="2.8" fill="#1971c2"/>
+  <circle cx="553.3" cy="115.1" r="2.8" fill="#1971c2"/>
+  <circle cx="576.7" cy="115.1" r="2.8" fill="#1971c2"/>
+  <circle cx="600.0" cy="115.1" r="2.8" fill="#1971c2"/>
+  <circle cx="623.3" cy="115.1" r="2.8" fill="#1971c2"/>
+  <circle cx="646.7" cy="115.1" r="2.8" fill="#1971c2"/>
+  <circle cx="670.0" cy="115.1" r="2.8" fill="#1971c2"/>
+  <circle cx="693.3" cy="115.1" r="2.8" fill="#1971c2"/>
+  <circle cx="716.7" cy="115.1" r="2.8" fill="#1971c2"/>
+  <circle cx="740.0" cy="115.1" r="2.8" fill="#1971c2"/>
+  <circle cx="763.3" cy="115.1" r="2.8" fill="#1971c2"/>
+  <circle cx="786.7" cy="115.1" r="2.8" fill="#1971c2"/>
+  <circle cx="810.0" cy="115.1" r="2.8" fill="#1971c2"/>
+  <text x="798.3" y="133.1" font-size="11" fill="#2f9e44" text-anchor="end">λ_max = 0.8922 (from the full H)</text>
+</svg>
