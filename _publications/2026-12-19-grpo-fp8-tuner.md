@@ -1,10 +1,10 @@
 ---
-title: "A small transformer that writes FP8 kernel settings: masked pretraining and GRPO on five Hopper matrix products reach 82–99% of the hand-tuned speed, with one setting for all of them"
+title: "Learning to write matrix-product kernel settings with masked pretraining and GRPO"
 collection: publications
 date: 2026-12-19
 version: 1
 permalink: /research/grpo-fp8-tuner/
-excerpt: "Instead of predicting how fast a kernel setting runs, a three-block transformer of 656 thousand parameters, trained in FP8, writes the setting: it reads a setting as a row of 38 tokens and fills in the knobs that are hidden, as a masked language model fills in words. It is pretrained on randomly drawn settings timed once each, then trained with GRPO on four completions of each partial setting, rewarded by their share of the FP8 peak. One model was trained for each of five forward and input-gradient products of a GPT-style layer on an H100 PCIe, 11 to 25 minutes each. At each product's tuned shape, the model's setting runs at 0.82 to 0.99 times the speed of the hand-tuned setting; none is faster. The five models, trained apart, write the same setting for every product; their validation stops rising by step 100 or 200; and the pretraining ran only 11 or 23 of its 1,348 planned steps, never past 12% of its peak learning rate."
+excerpt: "We train a transformer of 656 thousand parameters to write the settings of hand-written matrix-product kernels for the H100. It is pretrained to fill in hidden knobs, then trained with GRPO on its own completions, timed on the GPU. On five products of a GPT-style layer, its settings run at 0.82 to 0.99 times the speed of the hand-tuned ones. The five models write the same setting for every product, their validation score stops improving after 100 to 200 steps, and the pretraining ran only 11 or 23 of its 1,348 planned steps."
 read_time: true
 tags:
   - cuda
@@ -17,71 +17,73 @@ tags:
   - performance
 ---
 
-**Abstract.** A hand-written FP8 matrix-product kernel for Hopper has a dozen knobs, and their fastest values move with
-the product's shape. Rather than predict a setting's time and search, we train a model to write the setting: a
-three-block transformer of 655,924 parameters, itself trained in FP8, reads a setting as a row of 38 tokens and fills in
-the knobs that are hidden, one at a time, the surest first, as masked language models fill in words [Devlin et al.,
-2019; Nie et al., 2025]. It is trained in two stages: masked pretraining on settings drawn at random and timed once
-each, then GRPO, which completes each partial setting four times, times the four on the GPU and makes the faster
-completions likelier [Shao et al., 2024; Liu et al., 2025]. We trained one model for each of five forward and
-input-gradient products of a GPT-style layer of width 1,536 on an H100 PCIe, in 11 to 25 minutes each, and stopped each
-run once its validation, the model's own setting at 10 shapes it never trained on, stopped rising. At each product's own
-tuned shape, **the model's setting runs at 0.82 to 0.99 times the speed of the hand-tuned setting** the kernel ships
-with; none is faster, and in every product the two settings' timings, five rounds each, do not overlap. Three findings
-account for most of the gap. The five models, trained apart, write **the same setting for every product**, which
-differs from the hand-tuned ones mostly in the producer warpgroup's registers (96 against 24) and the grid (2,048
-blocks against as many as fit at once). Their validation stops rising by step 100 or 200, while the speed of the
-settings they sample keeps rising to the end. And **the pretraining never ran**: a data set of 3,000 settings, each used
-once, filled 11 of the 1,348 steps that Chinchilla's rule plans [Hoffmann et al., 2022], at most 5.5% of the peak
-learning rate, and its loss closed 16–28% of the gap between guessing and the data set's own entropy. On mlp_up, three
-quarters of the compiled copies, and two thirds of the data set's rows, cannot be built with an 8-bit GELU output, and the model never learned the ping-pong
-schedule the hand-tuned setting uses. We list the experiments that would separate these causes.
+**Abstract.** The matrix-product kernels we tune for the H100 have about a dozen knobs each, and the fastest values
+depend on the product's shape. We train a model that writes the setting directly. It is a transformer of 655,924
+parameters, trained in FP8, that reads a setting as a row of 38 tokens and fills in the hidden knobs one at a time,
+starting with the one it is most sure of, the way masked language models fill in words [Devlin et al., 2019; Nie et
+al., 2025]. Training has two stages. Masked pretraining uses settings drawn at random and timed once each. GRPO then
+completes each partial setting four times, times the four completions on the GPU and raises the probability of the
+faster ones [Shao et al., 2024; Liu et al., 2025]. We trained one model for each of five forward and input-gradient
+products of a GPT-style layer of width 1,536 on an H100 PCIe, in 11 to 25 minutes each, and stopped each run when its
+validation score, measured at 10 shapes the model never trained on, stopped improving. At the shape each hand-tuned
+setting was tuned for, the model's setting runs at 0.82 to 0.99 times the hand-tuned setting's speed. None is faster,
+and for every product the two settings' timings over five rounds do not overlap. The five models, trained separately,
+write the same setting for every product. It differs from the hand-tuned settings mainly in the producer warpgroup's
+registers (96 against 24) and in the grid (2,048 blocks against as many as fit at once). The validation score stops
+improving by step 100 or 200, while the average speed of the sampled settings keeps rising until the run stops. The
+pretraining hardly ran: a data set of 3,000 settings, each used once, filled 11 of the 1,348 steps that Chinchilla's
+rule plans [Hoffmann et al., 2022], and the learning rate never rose above 5.5% of its peak. Its loss closed 16–28% of
+the gap between uniform guessing and the data set's entropy. For mlp_up, three quarters of the compiled copies and two
+thirds of the data set's rows cannot be built with the kernel's 8-bit GELU output, and the model never learned the
+ping-pong schedule that the hand-tuned setting uses. We end with the experiments needed to tell these causes apart.
 
 * TOC
 {:toc}
 
 ## 1. Introduction
 
-The fastest settings of a matrix-product kernel are found, not derived. On Hopper, an FP8 product built on warpgroup MMA
-and the Tensor Memory Accelerator takes a tile shape, a pipeline depth, a cluster, a split of the registers between the
-warpgroup that loads and those that multiply, the number of MMA steps left in flight, how often the tensor cores' sums
-move into float registers, and the grid and the order it walks the output in [NVIDIA, 2022; NVIDIA, 2024; Thakkar et
-al., 2023]. The best combination moves with the product's shape, and a model trained in FP8 runs each of its products at
-a shape of its own.
+On Hopper, an FP8 matrix product built on warpgroup MMA and the Tensor Memory Accelerator has many knobs: the tile
+shape, the pipeline depth, the cluster size, how the registers are split between the warpgroup that loads and the
+warpgroups that multiply, how many MMA steps stay in flight, how often the tensor cores' partial sums move into float
+registers, and the size of the grid and the order in which it covers the output [NVIDIA, 2022; NVIDIA, 2024; Thakkar
+et al., 2023]. The best values change with the product's shape, and they are found by timing, since no formula
+predicts them well. A model trained in FP8 runs each of its products at a different shape, so each product needs its
+own setting.
 
 Learned cost models decide what to time. AutoTVM ranks a template's schedules with a model retrained on each batch of
 timings [Chen et al., 2018]; Ansor widens the space it searches [Zheng et al., 2020]; TenSet pretrains such models on 52
 million timed programs [Zheng et al., 2021]; TLP and ATFormer read a program with attention [Zhai et al., 2023; Bai et
 al., 2023]; and a model of TPU kernels learns the order of tile choices with a ranking loss [Kaufman et al., 2021]. In all
-of them the model is a judge: a search proposes settings, and the model says which to time.
+of them, a search proposes settings and the model chooses which ones to time.
 
-Language models suggest a different arrangement, in which the model writes the answer. Masked language models learn to
-fill in hidden words from the words around them [Devlin et al., 2019]; masked diffusion models fill a whole sequence in
-over several passes, the token they are surest of first [Nie et al., 2025]; and GRPO trains a model on its own samples,
-scoring each against the others drawn for the same prompt, with no learned value function [Shao et al., 2024]. A
-kernel setting fits that frame: it is a short row of discrete choices, and the GPU scores any completion in a fraction
-of a millisecond.
+Language models are trained differently: the model produces the answer itself. Masked language models learn to fill
+in hidden words from the words around them [Devlin et al., 2019]; masked diffusion models fill in a whole sequence over
+several passes, the token they are most sure of first [Nie et al., 2025]; and GRPO trains a model on its own samples,
+scoring each against the others drawn for the same prompt, with no learned value function [Shao et al., 2024]. A kernel
+setting suits this approach. It is a short row of discrete choices, and the GPU can score any completion in less than a
+millisecond.
 
-This report applies that arrangement to the knobs of hand-written FP8 product kernels and asks how far it gets in its
-first runs. We make the following contributions:
+This report applies the approach to the knobs of hand-written FP8 matrix-product kernels and describes what the first
+runs show:
 
-- A knob-filling model: a setting as a row of 38 tokens with a hidden token for every knob and field, the sizes entered
-  as numbers so that an unseen shape lands between its neighbors, and one softmax per knob over that knob's values. The
-  model is trained in FP8 on the GPU it tunes (Section 4).
-- A two-stage training: masked pretraining on settings timed once each, then GRPO on groups of four completions of the
-  same partial setting, rewarded by their share of the FP8 peak, with failures rewarded 0 (Section 4).
-- Five models trained on an H100 PCIe, one per product, compared at each product's tuned shape with its hand-tuned
-  setting: 0.82 to 0.99 times its speed (Section 5.2, Figure 1).
-- Three diagnoses: the five models converge on one setting for every product (Section 5.4); their validation saturates
-  within 100 to 200 steps while sampling keeps improving (Section 5.3); and the pretraining ran 11 or 23 of 1,348 steps,
-  so its learning rate never warmed up (Section 5.5, Figure 4). From them, a list of experiments (Section 6).
+- Section 4 describes the model and its training. A setting is a row of 38 tokens, with a hidden token for every knob
+  and field; the sizes enter as numbers, so a shape the model has not seen falls between its neighbours; and each knob
+  has its own softmax over its values. The model is pretrained on settings timed once each, then trained with GRPO on
+  groups of four completions of the same partial setting, rewarded by their share of the FP8 peak, with 0 for a
+  setting that fails.
+- Section 5.2 compares five models, one per product, with the hand-tuned settings at the shapes those settings were
+  tuned for: the models' settings run at 0.82 to 0.99 times their speed (Figure 1).
+- Sections 5.3 to 5.6 look for the reasons. The five models converge on one setting for every product; their
+  validation score stops improving within 100 to 200 steps while the sampled settings keep getting faster; and the
+  pretraining ran only 11 or 23 of its 1,348 steps, before its learning-rate warmup was a tenth done (Figure 4).
+  Section 6 lists the experiments that follow from these results.
 
 ![The model's setting against the hand-tuned one](/images/grpo-fp8-tuner/fig1-against-hand-tuned.svg)
 
 *Figure 1: The speed of each model's setting as a fraction of the hand-tuned setting's, at the hand-tuned setting's own
 shape (Table 4). The dot is the ratio of the two settings' medians over 5 rounds, the two taking turns, 3 warmup and 10
-timed runs a round; the bar spans the ratio from the slowest round to the fastest. **Takeaway:** no model beats the
-hand-tuned setting; attention_output comes within 1%, mlp_up is 18% slower. H100 PCIe, SM clock free.*
+timed runs a round; the bar spans the ratio from the slowest round to the fastest. No model beats the hand-tuned
+setting: attention_output comes within 1%, and mlp_up is 18% slower. H100 PCIe, SM clock free.*
 
 ## 2. Background and related work
 
@@ -116,8 +118,8 @@ combinations, a kernel has 89,600 to 268,800 settings at each shape.*
 
 The cost models above share a shape: a featurization of the program, a model trained on timings to predict a time or an
 order, and a search that proposes candidates and times the model's best [Chen et al., 2018; Zheng et al., 2020; Zhai et
-al., 2023; Bai et al., 2023]. Their models are judges; the space is explored by the search, and transfer to a new
-workload or device comes from pretraining on many timed programs [Zheng et al., 2021; Bai et al., 2023].
+al., 2023; Bai et al., 2023]. In each, a search explores the space and the model ranks the candidates; transfer to a
+new workload or device comes from pretraining on many timed programs [Zheng et al., 2021; Bai et al., 2023].
 
 A masked language model is trained to fill in a random share of hidden tokens from the rest [Devlin et al., 2019]. LLaDA
 draws that share anew for each sequence, from 0 to 1, so the model learns to fill in from any amount of context, and
@@ -127,9 +129,9 @@ each answer's reward less the group's mean as its advantage, with no value netwo
 advantage by the group's spread, as GRPO first did, biases the update, and Dr. GRPO drops the division [Liu et al.,
 2025].
 
-Our model joins the two: it is a masked model of settings, and GRPO turns it from a model of what the data set holds
-into a model of what runs fast. It writes the setting itself. There is no search beyond its own samples, and no data
-beyond what it times while it trains.
+Our model combines the two ideas. It is a masked model of settings, and GRPO moves it from reproducing the data set
+toward writing fast settings. It proposes settings itself, without a separate search, and it uses no data except the
+timings it collects while it trains.
 
 ## 3. Problem formulation
 
@@ -158,17 +160,17 @@ $$
 \qquad (2)
 $$
 
-which is above 1 when the model's setting is faster. The second is the hand-tuned setting's home ground, the shape it
-was tuned for, and a shape the model never trained on (Section 5.1), so $$\rho > 1$$ there is the hardest test the
-model can be given.
+which is above 1 when the model's setting is faster. The second comparison uses the shape the hand-tuned setting was
+tuned for, which the model never trained on (Section 5.1). That shape favours the hand-tuned setting, so a value of
+$$\rho$$ above 1 there would be strong evidence for the model.
 
 ## 4. The method
 
 ### 4.1 Overview
 
 A setting is a row of tokens: the kernel, its knobs, and fields measured around a run. Some tokens are hidden. The model
-fills the hidden knobs in; it never fills in a field. The kernel and the sizes are never hidden. Which knobs and fields
-are hidden is what tells the three uses of the model apart (Figure 2): the pretraining hides a random share of each, so
+fills the hidden knobs in; it never fills in a field. The kernel and the sizes are never hidden. The three uses of the
+model differ only in what is hidden (Figure 2): the pretraining hides a random share of each, so
 the model learns to complete a setting from whatever is left; GRPO hides a random share of the knobs and every field,
 since its settings have not run; and the validation hides every knob but the sizes, so the model writes the whole
 setting.
@@ -176,9 +178,9 @@ setting.
 ![A row of tokens, hidden three ways](/images/grpo-fp8-tuner/fig2-rows.svg)
 
 *Figure 2: One qkv setting as the model reads it, hidden three ways. The 25 fields are drawn as four groups: the copy's
-compile numbers, the product's operations and bytes, the GPU, and the run's result. **Takeaway:** the same model, with
-the same weights, completes a setting (stage 1), proposes completions to be timed (stage 2) and writes a setting from
-the shape alone (validation); only what is hidden changes.*
+compile numbers, the product's operations and bytes, the GPU, and the run's result. The same weights complete a
+setting in stage 1, propose completions to be timed in stage 2 and write a setting from the shape alone in the
+validation; only what is hidden changes.*
 
 ### 4.2 A setting as a row of tokens
 
@@ -203,7 +205,7 @@ same two rows, so a size never seen lands between the sizes beside it; a token f
 at its random start. A numeric field enters the same way, as $$(\log_2(1 + v) - \mu)/\sigma$$, with $$\mu$$ and
 $$\sigma$$ taken over the first pretraining batch.
 
-Each knob (but the sizes), each category and each number has a **hidden token**, whose id says which knob or field it
+Each knob (but the sizes), each category and each number has a hidden token, whose id says which knob or field it
 is and nothing of its value. A hidden knob or field, and a field with no value (a failed run's milliseconds), enters as
 it. A number needs one too: a shown number of 0 means its mean, so 0 cannot also mean "unknown".
 
@@ -212,7 +214,7 @@ it. A number needs one too: a shown number of 0 means its mean, so 0 cannot also
 The tokens pass through 3 pre-norm transformer blocks of width 128: a layer norm, attention with one head of 128, a
 residual, a layer norm, an MLP of 512 with GELU, a residual [Vaswani et al., 2017]. The attention is bidirectional and
 the tokens carry no positions: a setting is a set, and every token sees every other. After the last block, a final
-layer norm and a readout layer (128 to 128, GELU) feed a **category head**, a linear layer with one logit for each of
+layer norm and a readout layer (128 to 128, GELU) feed a category head, a linear layer with one logit for each of
 the 52 knob values in the dictionary. At a hidden knob, the softmax runs over that knob's own values only, so the
 model's answer for stages is a distribution over 1, 2, 3 and 4.
 
@@ -229,7 +231,7 @@ The model trains in FP8 itself: every product of its forward and backward passes
 operands with float scales, attention's query, key and value are rounded to E4M3 too, and AdamW keeps its two moments in
 E4M3 with one scale per warp and the master weights in float [Loshchilov and Hutter, 2019; Micikevicius et al., 2022].
 
-**Filling in.** The model fills a row's hidden knobs in one at a time. Each pass runs the model over the row as it
+The model fills a row's hidden knobs in one at a time. Each pass runs the model over the row as it
 stands and writes the hidden knob whose likeliest value it is surest of; the next pass sees it [Nie et al., 2025]. A knob
 that depends on another, as in flight does on stages, is so written after it.
 
@@ -261,7 +263,7 @@ with a learning rate warmed up linearly over 200 steps to $$10^{-3}$$, then half
 
 Each GRPO step makes 64 groups of $$G$$ = 4 settings. A group starts from one data-set setting drawn at random; it hides
 a random share of the setting's knobs, at least one, and every field. The model fills the hidden knobs in four times,
-drawing each value from its softmax rather than taking the likeliest, so the four completions differ. The 256 settings
+sampling each value from its softmax, so the four completions differ. The 256 settings
 are timed, one run each, and each one's reward and advantage are
 
 $$
@@ -271,7 +273,7 @@ r_i = \begin{cases} s_i & \text{if the setting ran} \\ 0 & \text{if it failed or
 $$
 
 with $$s$$ the share of the peak (1). The advantage is not divided by the group's spread [Liu et al., 2025]: each setting
-is timed once, and in a group whose four settings run alike the division would blow the timing's noise up into full-size
+is timed once, and in a group whose four settings run alike the division would scale timing noise up to full-size
 updates. Each choice the model made is trained on the row as it stood when it made it, its cross entropy scaled by its
 setting's advantage,
 
@@ -291,21 +293,21 @@ The training program never runs a tuned kernel itself. It runs the kernel's timi
 process that receives a setting through one pipe and answers through another, so that a kernel that crashes the GPU,
 which breaks its process's CUDA context for good, costs only the worker. The worker makes the kernel's inputs once, at
 the largest shape the data set holds, and runs smaller shapes on views of them. A copy's first launch, which also loads
-its code, is not timed. A setting is timed with one run in either training stage. One that does not build, fails to
-launch, crashes the GPU or gives no answer within 10 s is data, not an error: the pretraining trains on it with its
-status and no time, and GRPO rewards it 0. The SM clock is left free, as it is when the kernels run in training.
+its code, is not timed. A setting is timed with one run in either training stage. A setting that does not build,
+fails to launch, crashes the GPU or gives no answer within 10 s is kept as a training example: the pretraining trains
+on it with its status and no time, and GRPO gives it a reward of 0. The SM clock is left free, as it is when the kernels run in training.
 
 ### 4.7 Validation and stopping
 
 Before training, 10 validation shapes are drawn for the kernel: $$N$$ and $$K$$ each a multiple of 64 between its list's
 smallest and largest value but not on the list, $$M$$ = 16,384. Every 100 steps of either stage, the model writes a
 setting for each shape, every knob but the sizes hidden, the likeliest value each time. The 10 settings are timed with 3
-warmup and 10 timed runs each, and the validation reports their mean share of the peak. It reports nothing else: a
-shape's best setting is unknown without timing all of its settings.
+warmup and 10 timed runs each, and the validation reports their mean share of the peak. It cannot say how far the
+settings are from the best ones, because a shape's best setting is unknown unless every setting is timed.
 
 After each validation, the model is saved. A run was stopped once it had at least two validations in stage 2 and the
-newest was no higher than the best before it. Each save replaces the one before, so a stopped run keeps the model of its
-last validation, not of its best.
+newest was no higher than the best before it. Each save replaces the one before, so a stopped run keeps the model from its
+last validation, which is not always the best one.
 
 ## 5. Evaluation
 
@@ -350,21 +352,22 @@ fastest and slowest round.
 hand-tuned one at the tuned shape: the median time over 5 rounds, the fastest and slowest round in brackets, and their
 ratio (2). attention_output ran to the end; the others were stopped by the rule of Section 4.7, and compared with the
 model of their last validation (step 200; attention_output's of step 311). The validation shapes differ from product to
-product, so the validation column is not comparable across rows. **Takeaway:** $$\rho$$ = 0.82 to 0.99; no model is
-faster than the hand-tuned setting at its shape, and no product's two time ranges overlap.*
+product, so the validation column is not comparable across rows. $$\rho$$ is between 0.82 and 0.99: no model is faster than
+the hand-tuned setting at its shape, and for no product do the two time ranges overlap.*
 
 No model wrote a faster setting than the hand-tuned one at its tuned shape. The closest is attention_output, whose model
-wrote the hand-tuned setting but for one knob and is 0.9% slower; the farthest is mlp_up, 18% slower. The gap is not
-noise: in every product, the model's fastest round is slower than the hand-tuned setting's slowest.
+wrote the hand-tuned setting but for one knob and is 0.9% slower; the farthest is mlp_up, 18% slower. The differences
+are larger than the timing noise: for every product, the model's fastest round is slower than the hand-tuned
+setting's slowest round.
 
-### 5.3 Training: the sampled settings improve, the model's own pick does not
+### 5.3 Training curves
 
 ![Training curves](/images/grpo-fp8-tuner/fig3-training.svg)
 
 *Figure 3: For each product, the mean share of the FP8 peak of each GRPO step's 256 sampled settings (a failed setting
-counted as 0), and the validation, the model's own setting at 10 unseen shapes. **Takeaway:** the sampled settings'
-speed roughly doubles over stage 2 and is still rising when the run stops; the validation is at its best by step 100
-or 200 and then flat or lower.*
+counted as 0), and the validation, the model's own setting at 10 unseen shapes. The sampled settings' speed roughly
+doubles over stage 2 and is still rising when the run stops; the validation reaches its best value by step 100 or 200
+and then stays level or falls.*
 
 Over stage 2, the mean share of the sampled settings roughly doubles: from 10.4% of the peak in attention_output's first
 10 GRPO steps to 22.1% in its last 10, from 11.2% to 23.8% in qkv, 12.8% to 26.9% in mlp_down, 12.9% to 25.8% in
@@ -374,9 +377,9 @@ is the best; the one later rise, attention_output's from 42.5% to 45.0% at step 
 The two curves measure different things. The sampled settings keep a random share of the knobs of a data-set setting,
 whose values are drawn around the middle of each list, and draw the rest from the model's softmax; as the softmax
 sharpens, more of each sample comes from the model's preferred values and the mean rises. The validation takes the
-likeliest value of every knob, which can settle long before the softmax is sharp; once it has, GRPO changes how sure
-the model is but not what it writes. That reading fits both curves, but we did not log the validation's settings step
-by step to confirm it.
+likeliest value of every knob, and the likeliest value can stop changing well before the softmax is sharp. After that
+point, GRPO only makes the model more certain of the same setting. This explanation fits both curves, but we did not log
+the validation's settings at each step, so we cannot confirm it.
 
 ### 5.4 What the models write
 
@@ -393,11 +396,11 @@ by step to confirm it.
 | ping-pong | 0 (mlp_up) | | | 1 | | |
 | promotion | 0 | 0 | 0 | 0 | 0 | 8 |
 
-*Table 5: The models' settings at the tuned shapes, beside the hand-tuned ones. **Takeaway:** the five models, each
-trained from its own random start on its own product, write one setting; it differs from the hand-tuned settings of
-attention_output, qkv and mlp_down only in the producer's registers and the grid.*
+*Table 5: The models' settings at the tuned shapes, beside the hand-tuned ones. The five models, each trained from its
+own random start on its own product, write one setting, which differs from the hand-tuned settings of attention_output,
+qkv and mlp_down only in the producer's registers and the grid.*
 
-The five models were trained apart, each from its own random start, on its own product and data set, and they write the
+The five models were trained separately, each from its own random start, on its own product and data set, and they write the
 same setting, but for the grid of attention_output. The hand-tuned settings of three of the products are also one
 setting, and the two agree on seven of nine knobs: two row groups of 128 columns, four stages, no cluster, nothing left
 in flight, no promotion, and the tiles walked row by row. They differ in the producer warpgroup's registers, 96 against
@@ -412,18 +415,18 @@ down, since no target holds them, but GRPO's samples still reach them, and every
 group, the value the hand tuning chose for three products. GRPO can thus move the model outside its data set; it did
 not move it to as many blocks as fit at once, the grid every hand-tuned setting uses, except in attention_output.
 
-A model that writes the same setting everywhere is the fixed point one would expect from a reward averaged over many
-shapes: a setting that is near the best at most shapes earns a steady positive advantage, and the softmax sharpens on
-it. The validation, at 27% to 45% of the peak, says the setting is good at the unseen shapes. Whether a model trained
-longer, or with a sharper signal, learns to change it with the shape is the first question of Section 6.
+This is the outcome we would expect from a reward averaged over many shapes. A setting that is close to the best at
+most shapes earns a positive advantage in most groups, and the softmax concentrates on it. The validation score of 27%
+to 45% of the peak shows that the setting works reasonably at the unseen shapes. Section 6 asks whether longer
+training, or a reward that depends on the shape, would teach the model to change its setting with the shape.
 
-### 5.5 Stage 1 never ran
+### 5.5 Stage 1 barely trained
 
 ![Stage 1's learning rate](/images/grpo-fp8-tuner/fig4-stage-one-rate.svg)
 
 *Figure 4: Stage 1's learning rate as planned: 1,348 steps by Chinchilla's rule (5), 200 of warmup, then half a cosine.
-The data set of 3,000 settings ran out after 11 steps of 256; the 6,000 of qkv_input_grad after 23. **Takeaway:** stage
-1 ended at 5.5% or 11.5% of its peak learning rate, before its warmup was a tenth done.*
+The data set of 3,000 settings ran out after 11 steps of 256, and the 6,000 of qkv_input_grad after 23. Stage 1
+ended at 5.5% or 11.5% of its peak learning rate, before its warmup was a tenth done.*
 
 Stage 1 uses each timed setting for one step, so the data set bounds it: 3,000 settings make 11 steps of 256, and
 6,000 make 23. Chinchilla's rule asks for 345,088. The learning rate warms up over 200 steps, so stage 1 ended while it was still at
@@ -439,18 +442,18 @@ Stage 1 uses each timed setting for one step, so the data set bounds it: 3,000 s
 
 *Table 6: Stage 1's loss (4). Guessing uniformly over each knob's values in the dictionary gives the mean of their logs;
 the data set's entropy is the mean entropy of the Gaussian each knob's value was drawn from. The gap closed is the share
-of the way from the first loss to the entropy. **Takeaway:** each run starts where uniform guessing does and closes 16%
-to 28% of the way to the data set's entropy.*
+of the way from the first loss to the entropy. Each run starts at the uniform guess and closes 16% to 28% of the gap
+to the data set's entropy.*
 
 Table 6 gives two references for the loss. A model that knows nothing guesses each knob's values uniformly, and every run
 starts there. A model that has learned how the data set draws each knob, but nothing else, reaches the mean entropy of
 those draws. Since the data set draws each knob on its own, a shown knob says nothing about a hidden one; only the fields
 do, through what a knob does to the copy's registers and shared memory, to the time and to whether the setting ran. The
-entropy is therefore not a floor, but it is a point any useful pretraining passes. No run got a third of the way to it.
-Stage 2 thus starts from a model that has learned little more than which values the data set leaves out, and all that
-the models know about speed comes from GRPO.
+entropy is therefore not a lower bound on the loss. Still, a pretraining that learned anything useful would get below
+it, and no run got a third of the way there. Stage 2 starts from a model that has learned little beyond which values the
+data set never uses, and almost everything the models know about speed comes from GRPO.
 
-### 5.6 mlp_up: a space mostly unbuildable
+### 5.6 mlp_up: most settings do not build
 
 mlp_up writes its GELU output in E4M3, in the layout the next product reads, and that output path builds only for some
 tiles: a tile of 64 columns does not build, 256 columns builds only without promotion, and the ping-pong schedule only
@@ -461,9 +464,9 @@ setting is.
 The data set draws each knob on its own, by its chances, so about two thirds of mlp_up's rows are settings that do not
 build: the pretraining learns them as failures, and in stage 2 a completion that lands on one is rewarded 0. The sampled settings'
 mean share starts at 3.3% of the peak (Figure 3), against 10% to 13% in the other products. The model settles on the
-cooperative 128-column tile its other products also choose, which always builds, and does not find the ping-pong
-schedule: 3.4% of the buildable copies, under a softmax that the failed 256-column samples push away from that tile. Its
-setting is 18% slower than the hand-tuned one.
+cooperative 128-column tile its other products also choose, which always builds, and never finds the ping-pong
+schedule, which is 3.4% of the copies that build. Samples with 256-column tiles mostly fail, and each failure lowers
+the chance of that tile. The model's setting is 18% slower than the hand-tuned one.
 
 ### 5.7 Cost
 
@@ -476,8 +479,8 @@ setting is 18% slower than the hand-tuned one.
 | qkv_input_grad | 10 min 53 s | beside mlp_down's training, at low priority | about 19.5 min | step 225 | about 5.2 s |
 
 *Table 7: Wall-clock time. The training includes building the training program and the validations; a stopped run's
-time ends at its stop. **Takeaway:** a product takes about half an hour from source to model on one H100 PCIe, build
-included, and timing, not the model, is the cost.*
+time ends at its stop. A product takes about half an hour from source to model on one H100 PCIe, including the build,
+and most of that time is spent timing settings.*
 
 The model's own step, its forward, backward and AdamW, takes about 50 ms in stage 2 (57 ms for mlp_up) and 7 ms in
 stage 1. A stage 2 step takes about 5 s, so 99% of the time is spent timing the step's 256 settings: the pipe's round trip,
@@ -487,35 +490,35 @@ priority, which is how the four products of the second machine went from the fir
 
 ### 5.8 Checking for confounders
 
-**The free clock.** The timings were taken with the SM clock free, which moves with power and heat. The comparisons of
-Table 4 interleave the two settings over 5 rounds, so a drift of the clock touches both, and no product's two ranges
-overlap. The comparison is one per product, in one process; we did not repeat it in fresh processes.
+The SM clock was left free during all timings, and it moves with power and heat. The comparisons in Table 4
+interleave the two settings over 5 rounds, so a drift of the clock affects both, and for no product do the two ranges
+overlap. Each comparison ran once, in one process; we did not repeat it in fresh processes.
 
-**A busy CPU.** Four of the five trainings ran while the next product's copies were built on all 28 CPU threads, at the
-lowest priority. A timing that brackets one launch with CUDA events also counts any delay of the launch on the CPU, so a
-busy CPU adds noise to stage 2's rewards; it would not change the comparison, since four of the five comparisons ran on
-an idle machine. The one that did not is qkv's, which ran beside a build: its model's slowest round is 1.3% slower than
-its fastest, the widest spread of the five, while the hand-tuned setting's is 0.4%.
+Four of the five trainings ran while the next product's copies were being built on all 28 CPU threads at the lowest
+priority. Each timing brackets a single launch with CUDA events, so any delay in issuing the launch is counted, and a
+busy CPU adds noise to the stage 2 rewards. It does not affect the comparisons, four of which ran on an idle machine.
+The exception is qkv's, which ran during a build: its model's slowest round is 1.3% slower than its fastest, the widest
+spread of the five, against 0.4% for the hand-tuned setting.
 
-**Two machines.** attention_output was trained on a different machine of the same kind as the others. Its result is the
-closest to the hand-tuned setting, but it is also the only run that reached its full 300 steps of stage 2, and its
-product is the smallest; we cannot tell these apart.
+attention_output was trained on a different machine of the same type. Its result is the closest to the hand-tuned
+setting, but it is also the only run that completed all 300 stage 2 steps, and its product is the smallest, so we
+cannot say which of these explains its result.
 
-**The kept model.** The stopping rule keeps the model of the last validation, which was below the best in mlp_up (27.0%
-against 29.1%) and qkv_input_grad (39.7% against 40.7%). The comparisons used the kept models.
+The stopping rule keeps the model from the last validation. For mlp_up (27.0% against 29.1%) and qkv_input_grad
+(39.7% against 40.7%), that model was not the best one, and the comparisons used it.
 
-**The home ground.** The comparison runs at the hand-tuned setting's own shape, which the model never trained on. At
-the other shapes of a product, the hand-tuned setting is not tuned, and the model's may be faster there. We did not time the hand-tuned setting at the
-validation shapes.
+All comparisons ran at the shape each hand-tuned setting was tuned for, which the model never trained on. At other
+shapes the hand-tuned setting is not tuned, and the model's setting might be faster there; we did not time the
+hand-tuned setting at the validation shapes.
 
 ## 6. Discussion and next experiments
 
-The arrangement works as far as its first runs could show. A model trained for 11 to 25 minutes, with no data but its own
-timings, writes settings that run at 27% to 45% of the FP8 peak, on average, at shapes it never trained on, and within
-1% to 18% of a hand-tuned setting's speed at that setting's own shape. It does not yet beat the hand tuning anywhere we looked,
-and Section 5 points to three reasons that are not yet separated: stage 1 hardly trained the model, GRPO's validation
-settled within 100 to 200 steps on a single setting, and mlp_up's space is mostly settings that cannot be built. The
-experiments below would separate them.
+After 11 to 25 minutes of training, using only its own timings, each model writes settings that run at 27% to 45% of
+the FP8 peak, on average, at shapes it never trained on, and at 82% to 99% of the hand-tuned setting's speed at that
+setting's own shape. It has not beaten the hand-tuned settings anywhere we measured. Section 5 points to three possible
+reasons, which these runs cannot tell apart: stage 1 barely trained the model, GRPO's validation settled on a single
+setting within 100 to 200 steps, and most of mlp_up's settings do not build. The experiments in Table 8 would separate
+them.
 
 | experiment | the change | the question |
 |---|---|---|
@@ -531,11 +534,12 @@ experiments below would separate them.
 
 *Table 8: The next experiments, each with the change it makes and the question it answers.*
 
-The convergence on one setting deserves the most attention. It is what a reward on the share of the FP8 peak, averaged
-over about 100 shapes, makes likely: a setting that does well everywhere earns a steady advantage and the softmax
-sharpens on it, and nothing in the reward asks for a different setting at a different shape. The hand tuning found
-almost the same setting at three products, which says the setting is a strong default. Whether the model can go past a
-strong default is the question this work was built for, and the runs reported here end before they could answer it.
+We consider the convergence on one setting the most important result. A reward based on the share of the FP8 peak,
+averaged over about 100 shapes, favours it: a setting that does well everywhere earns a positive advantage in most
+groups, the softmax concentrates on it, and nothing in the reward asks for a different setting at a different shape.
+The hand-tuned settings of three products are almost the same setting, which suggests it is a good general choice.
+Whether the model can find settings that beat it at particular shapes is the question we built this tuner to answer,
+and these runs stopped before they could.
 
 ## 7. Conclusion
 
@@ -545,9 +549,9 @@ timed on the GPU. On five products of a GPT-style layer it learned, in under hal
 run at 27% to 45% of the FP8 peak on shapes it never trained on, and at 0.82 to 0.99 times the speed of the hand-tuned
 settings at their own shapes. All five models write one setting, close to the hand-tuned one of three of the products,
 and their own pick stops improving within 100 to 200 steps. The pretraining, bound by a data set of 3,000 settings used
-once each, ran 11 of its 1,348 steps. For anyone building such a tuner, our recommendation is to size the pretraining's
-data to its schedule before reading anything into the reinforcement stage, and to compare the model with the hand-tuned
-setting away from that setting's own shape, where a single good default has the least claim to be the best.
+once each, ran 11 of its 1,348 steps. Two lessons apply to similar tuners. The pretraining data should be large enough for the planned
+schedule before any conclusion is drawn from the reinforcement stage, and the model should also be compared with the
+hand-tuned setting at shapes other than the one that setting was tuned for.
 
 ## Symbols
 

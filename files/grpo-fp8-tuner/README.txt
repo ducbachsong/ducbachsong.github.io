@@ -1,4 +1,5 @@
-Data for "A small FP8 transformer that writes Hopper GEMM settings" (research report, December 2026).
+Data for "Learning to write matrix-product kernel settings with masked pretraining and GRPO" (research report,
+December 2026).
 
 Five kernels, each trained on its own, on an H100 PCIe (114 SMs, SM clock free, FP8 peak 1,639 TFLOP/s at 1,755 MHz):
 attention_output on 2026-12-17, the other four on 2026-12-18 on a second machine of the same kind.
