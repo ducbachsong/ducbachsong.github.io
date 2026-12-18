@@ -1,0 +1,13 @@
+kernel,step,pick_share_of_fp8_peak_percent
+attention_output,100,42.5
+attention_output,200,45.0
+attention_output,300,44.8
+attention_output,311,44.6
+qkv,100,36.4
+qkv,200,36.4
+mlp_up,100,29.1
+mlp_up,200,27.0
+mlp_down,100,39.6
+mlp_down,200,39.6
+qkv_input_grad,100,40.7
+qkv_input_grad,200,39.7

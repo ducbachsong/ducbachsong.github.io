@@ -1,0 +1,40 @@
+attention_output_8bit_baseline at m 16384 n 1536 k 1536, the model of step 311
+each setting timed 5 times, 3 warmup + 10 timed runs each, the two taking turns
+model      block_rows_per_group 1 | blocks 0 | row_groups 2 | columns 128 | stages 4 | cluster 1 | producer_registers 96 | in_flight 0 | promotion_steps 0
+           0.1060 ms, from 0.1060 to 0.1066 | 729.2 TFLOP/s | 44.5% of the FP8 peak
+hand-tuned block_rows_per_group 1 | blocks 0 | row_groups 2 | columns 128 | stages 4 | cluster 1 | producer_registers 24 | in_flight 0 | promotion_steps 0
+           0.1051 ms, from 0.1049 to 0.1051 | 735.8 TFLOP/s | 44.9% of the FP8 peak
+the model's setting runs 0.99 times as fast as the hand-tuned setting's
+
+qkv_8bit_baseline at m 16384 n 4608 k 1536, the model of step 200
+each setting timed 5 times, 3 warmup + 10 timed runs each, the two taking turns
+model      block_rows_per_group 1 | blocks 2048 | row_groups 2 | columns 128 | stages 4 | cluster 1 | producer_registers 96 | in_flight 0 | promotion_steps 0
+           0.3300 ms, from 0.3265 to 0.3309 | 702.9 TFLOP/s | 42.9% of the FP8 peak
+hand-tuned block_rows_per_group 1 | blocks 0 | row_groups 2 | columns 128 | stages 4 | cluster 1 | producer_registers 24 | in_flight 0 | promotion_steps 0
+           0.2987 ms, from 0.2984 to 0.2995 | 776.4 TFLOP/s | 47.4% of the FP8 peak
+the model's setting runs 0.91 times as fast as the hand-tuned setting's
+
+mlp_up_8bit_baseline at m 16384 n 6144 k 1536, the model of step 200
+each setting timed 5 times, 3 warmup + 10 timed runs each, the two taking turns
+model      block_rows_per_group 1 | blocks 2048 | row_groups 2 | columns 128 | stages 4 | cluster 1 | producer_registers 96 | in_flight 0 | pingpong 0 | promotion_steps 0
+           0.6622 ms, from 0.6594 to 0.6651 | 467.0 TFLOP/s | 28.5% of the FP8 peak
+hand-tuned block_rows_per_group 4 | blocks 0 | row_groups 2 | columns 256 | stages 4 | cluster 1 | producer_registers 48 | in_flight 1 | pingpong 1 | promotion_steps 0
+           0.5442 ms, from 0.5432 to 0.5473 | 568.2 TFLOP/s | 34.7% of the FP8 peak
+the model's setting runs 0.82 times as fast as the hand-tuned setting's
+
+mlp_down_8bit_baseline at m 16384 n 1536 k 6144, the model of step 200
+each setting timed 5 times, 3 warmup + 10 timed runs each, the two taking turns
+model      block_rows_per_group 1 | blocks 2048 | row_groups 2 | columns 128 | stages 4 | cluster 1 | producer_registers 96 | in_flight 0 | promotion_steps 0
+           0.3835 ms, from 0.3832 to 0.3838 | 806.4 TFLOP/s | 49.2% of the FP8 peak
+hand-tuned block_rows_per_group 1 | blocks 0 | row_groups 2 | columns 128 | stages 4 | cluster 1 | producer_registers 24 | in_flight 0 | promotion_steps 0
+           0.3657 ms, from 0.3650 to 0.3674 | 845.5 TFLOP/s | 51.6% of the FP8 peak
+the model's setting runs 0.95 times as fast as the hand-tuned setting's
+
+qkv_input_grad_8bit_baseline at m 16384 n 1536 k 4608, the model of step 200
+each setting timed 5 times, 3 warmup + 10 timed runs each, the two taking turns
+model      block_rows_per_group 1 | blocks 2048 | row_groups 2 | columns 128 | stages 4 | cluster 1 | producer_registers 96 | in_flight 0 | promotion_steps 0
+           0.2857 ms, from 0.2854 to 0.2858 | 811.7 TFLOP/s | 49.5% of the FP8 peak
+hand-tuned block_rows_per_group 4 | blocks 0 | row_groups 2 | columns 128 | stages 4 | cluster 1 | producer_registers 24 | in_flight 0 | promotion_steps 8
+           0.2744 ms, from 0.2741 to 0.2755 | 845.2 TFLOP/s | 51.6% of the FP8 peak
+the model's setting runs 0.96 times as fast as the hand-tuned setting's
+

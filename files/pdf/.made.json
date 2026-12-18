@@ -33,6 +33,7 @@
   "/research/flat-buffers-adamw/": "44a1155f6301f92d",
   "/research/fused-adamw-cuda/": "44409a168a948e1d",
   "/research/grad-norm-cuda/": "1daa4831cf313c51",
+  "/research/grpo-fp8-tuner/": "db4e70bc8b31da41",
   "/research/learned-fp8-tuner/": "ee600189c52f8603",
   "/research/tma-reuse/": "addfe0d94703587f"
 }
